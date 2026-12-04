@@ -18,11 +18,11 @@ type Tab = 'login' | 'register';
 const ADMIN_EMAILS = ['daenen.stan@gmail.com', 'contact@treasureshirt.com'];
 
 const ADMIN_LINKS = [
-  { href: '/kassa',              label: '🧾 Kassa' },
-  { href: '/kassa#klant',        label: '📱 Klantscherm (iPad)' },
-  { href: '/kassa#bestellingen', label: '✂️ Te maken bestellingen' },
-  { href: '/admin',              label: '🛒 Webshopbestellingen (admin)' },
-  { href: '/admin#voorraad',     label: '📦 Voorraad (webshop + kassa)' },
+  { href: '/kassa.html',              label: '🧾 Kassa' },
+  { href: '/kassa.html#klant',        label: '📱 Klantscherm (iPad)' },
+  { href: '/kassa.html#bestellingen', label: '✂️ Te maken bestellingen' },
+  { href: '/admin',                   label: '🛒 Webshopbestellingen (admin)' },
+  { href: '/admin#voorraad',          label: '📦 Voorraad (webshop + kassa)' },
 ];
 
 function translateError(code: string): string {
