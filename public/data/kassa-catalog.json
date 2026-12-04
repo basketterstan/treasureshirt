@@ -1054,11 +1054,13 @@
    ],
    "colors": [
     "naturel",
-    "navy"
+    "navy",
+    "rood"
    ],
    "stock": {
     "One size|naturel": 1,
-    "One size|navy": 1
+    "One size|navy": 1,
+    "One size|rood": 0
    },
    "designs": [
     {
@@ -1067,7 +1069,8 @@
      "img": "images/kerst/kersttas-naturel.jpg",
      "imgs": {
       "naturel": "images/kerst/kersttas-naturel.jpg",
-      "navy": "images/kerst/kersttas-navy.jpg"
+      "navy": "images/kerst/kersttas-navy.jpg",
+      "rood": "images/kerst/kersttas-rood.jpg"
      }
     }
    ],
@@ -1120,7 +1123,7 @@
  "mailFrom": "Treasureshirt <bestelling@treasureshirt.com>",
  "namePrice": 5,
  "nameCost": 1,
- "version": 8,
+ "version": 9,
  "priceUpdates": {
   "tee": 24.99,
   "shopper": 3.99
@@ -1169,6 +1172,9 @@
  "colorsUpdates": {
   "beer": [
    "bruin"
+  ],
+  "kersttas": [
+   "rood"
   ]
  },
  "designUpdates": [
