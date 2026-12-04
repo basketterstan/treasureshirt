@@ -1,0 +1,91 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { collection, query, orderBy, onSnapshot } from 'firebase/firestore';
+import { db } from '@/lib/firebase';
+import ProductModal, { Product } from '@/components/ProductModal';
+
+export default function ShopPage() {
+  const [products, setProducts] = useState<Product[]>([]);
+  const [activeFilter, setActiveFilter] = useState('Alles');
+  const [modalProduct, setModalProduct] = useState<Product | null>(null);
+
+  useEffect(() => {
+    const q = query(collection(db, 'products'), orderBy('createdAt', 'asc'));
+    return onSnapshot(q, snap => {
+      setProducts(snap.docs.map(d => ({ id: d.id, ...d.data() } as Product)));
+    });
+  }, []);
+
+  const categories = ['Alles', ...new Set(products.map(p => p.category).filter(Boolean) as string[])];
+  const filtered = activeFilter === 'Alles' ? products : products.filter(p => p.category === activeFilter);
+
+  return (
+    <>
+      <div className="page-hero">
+        <p className="section-label">Treasureshirt</p>
+        <h1 className="section-title">De <em>Collectie</em></h1>
+        <div className="divider" style={{ margin: '2rem auto' }} />
+        <p style={{ color: 'var(--gray)', fontStyle: 'italic', maxWidth: '500px', margin: '0 auto' }}>
+          Premium stukken voor elk seizoen — van klassieke essentials tot exclusieve limited editions.
+        </p>
+      </div>
+
+      <section>
+        <div className="filter-bar">
+          {categories.map(cat => (
+            <button
+              key={cat}
+              className={`filter-btn${activeFilter === cat ? ' active' : ''}`}
+              onClick={() => setActiveFilter(cat)}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        {filtered.length === 0 ? (
+          <p style={{ color: 'var(--gray)', fontStyle: 'italic', padding: '2rem 0' }}>
+            Geen producten gevonden.
+          </p>
+        ) : (
+          <div className="products-grid">
+            {filtered.map(p => (
+              <div
+                key={p.id}
+                className="product-card"
+                onClick={() => setModalProduct(p)}
+              >
+                <div
+                  className="product-image"
+                  style={p.imageUrl ? { backgroundImage: `url('${p.imageUrl}')`, backgroundSize: 'cover', backgroundPosition: 'center', fontSize: 0 } : undefined}
+                >
+                  {p.badge && <span className="product-badge">{p.badge}</span>}
+                  {!p.imageUrl && (p.emoji || '👕')}
+                  <div className="product-img-overlay">Bekijk Product</div>
+                </div>
+                <div className="product-info">
+                  <h3 className="product-name">{p.name}</h3>
+                  <p className="product-desc">{p.description}</p>
+                  <div className="product-footer">
+                    <p className="product-price">€ {p.price}</p>
+                    <button
+                      className="btn-add-cart"
+                      onClick={e => { e.stopPropagation(); setModalProduct(p); }}
+                    >
+                      Voeg toe →
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
+      {modalProduct && (
+        <ProductModal product={modalProduct} onClose={() => setModalProduct(null)} />
+      )}
+    </>
+  );
+}
