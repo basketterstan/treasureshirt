@@ -22,15 +22,11 @@ jobs:
       - name: Build Next.js (static export)
         run: npm run build
 
-      - name: Deploy naar cPanel via FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          port: 21
-          local-dir: ./out/
-          server-dir: ./treasureshirt.com/
-          dangerous-clean-slate: false
-          protocol: ftp
-          security: loose
+      - name: Installeer lftp
+        run: sudo apt-get install -y lftp
+
+      - name: Deploy naar cPanel via lftp
+        run: |
+          lftp -u "${{ secrets.FTP_USERNAME }},${{ secrets.FTP_PASSWORD }}" \
+            -e "set ftp:ssl-allow yes; set ssl:verify-certificate no; set ftp:passive-mode yes; mirror -R --delete --no-perms ./out/ /treasureshirt.com/; quit" \
+            ${{ secrets.FTP_SERVER }}
