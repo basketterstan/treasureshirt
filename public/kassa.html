@@ -1666,7 +1666,7 @@ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+s+' '+s+'" shape-
       const cat = await (await fetch('data/kassa-catalog.json', { cache: 'no-cache' })).json();
       if (!snap.exists) {
         await ref.set(cat);
-      } else if ((snap.data().version || 1) < (cat.version || 1) || (() => { const su = cat.sizeUpdates||{}; const list2 = snap.data().products||[]; return Object.keys(su).some(id => { const p = list2.find(x=>x.id===id); return p && !su[id].every(s=>(p.sizes||[]).includes(s)); }); })()) {
+      } else if ((snap.data().version || 1) < (cat.version || 1) || (() => { const list2 = snap.data().products||[]; const su = cat.sizeUpdates||{}; const cu = cat.colorsUpdates||{}; return Object.keys(su).some(id => { const p = list2.find(x=>x.id===id); return p && !su[id].every(s=>(p.sizes||[]).includes(s)); }) || Object.keys(cu).some(id => { const p = list2.find(x=>x.id===id); return p && !cu[id].every(c=>(p.colors||[]).includes(c)); }); })()) {
         // Update an existing catalog without touching stock or own edits: new products
         // are added, and only the prices listed in priceUpdates are changed.
         const cur = snap.data(), list = cur.products || [];
