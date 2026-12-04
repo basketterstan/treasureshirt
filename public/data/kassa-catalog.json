@@ -1125,7 +1125,7 @@
  "mailFrom": "Treasureshirt <bestelling@treasureshirt.com>",
  "namePrice": 5,
  "nameCost": 1,
- "version": 10,
+ "version": 11,
  "priceUpdates": {
   "tee": 24.99,
   "shopper": 3.99
@@ -1168,9 +1168,7 @@
    "3XL"
   ]
  },
- "removeColors": [
-  "rood"
- ],
+ "removeColors": [],
  "colorsUpdates": {
   "beer": [
    "bruin"
