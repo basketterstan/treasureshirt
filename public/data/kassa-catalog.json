@@ -1013,13 +1013,17 @@
     "naturel",
     "zwart",
     "navy",
-    "wit"
+    "wit",
+    "groen",
+    "roos"
    ],
    "stock": {
     "One size|naturel": 1,
     "One size|zwart": 1,
     "One size|navy": 1,
-    "One size|wit": 1
+    "One size|wit": 1,
+    "One size|groen": 0,
+    "One size|roos": 0
    }
   },
   {
@@ -1125,7 +1129,7 @@
  "mailFrom": "Treasureshirt <bestelling@treasureshirt.com>",
  "namePrice": 5,
  "nameCost": 1,
- "version": 11,
+ "version": 12,
  "priceUpdates": {
   "tee": 24.99,
   "shopper": 3.99
@@ -1178,6 +1182,10 @@
   ],
   "turnzakje": [
    "blauw"
+  ],
+  "shopper": [
+   "groen",
+   "roos"
   ]
  },
  "designUpdates": [
