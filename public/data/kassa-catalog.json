@@ -17,7 +17,9 @@
    "colors": [
     "zwart",
     "navy",
-    "groen"
+    "groen",
+    "wit",
+    "grijs"
    ],
    "stock": {
     "S|zwart": 1,
@@ -1132,7 +1134,7 @@
  "mailFrom": "Treasureshirt <bestelling@treasureshirt.com>",
  "namePrice": 5,
  "nameCost": 1,
- "version": 15,
+ "version": 16,
  "priceUpdates": {
   "tee": 24.99,
   "shopper": 3.99
@@ -1180,6 +1182,10 @@
  },
  "removeColors": [],
  "colorsUpdates": {
+  "tee": [
+   "wit",
+   "grijs"
+  ],
   "beer": [
    "bruin"
   ],
