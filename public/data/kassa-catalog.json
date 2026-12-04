@@ -1087,18 +1087,22 @@
     "L"
    ],
    "colors": [
-    "creme"
+    "creme",
+    "bruin"
    ],
    "stock": {
     "M|creme": 1,
-    "L|creme": 1
+    "L|creme": 1,
+    "M|bruin": 0,
+    "L|bruin": 0
    },
    "designs": [
     {
      "id": "beer",
      "img": "images/kerst/beer.jpg",
      "imgs": {
-      "creme": "images/kerst/beer.jpg"
+      "creme": "images/kerst/beer.jpg",
+      "bruin": "images/kerst/beer.jpg"
      },
      "name": "Beer met bedrukt shirtje"
     }
@@ -1116,7 +1120,7 @@
  "mailFrom": "Treasureshirt <bestelling@treasureshirt.com>",
  "namePrice": 5,
  "nameCost": 1,
- "version": 7,
+ "version": 8,
  "priceUpdates": {
   "tee": 24.99,
   "shopper": 3.99
@@ -1134,14 +1138,49 @@
    "9-11 jaar",
    "12-14 jaar"
   ],
-  "tee": ["S", "M", "L", "XL", "XXL", "3XL"],
-  "hoodie": ["S", "M", "L", "XL", "XXL", "3XL"],
-  "trui": ["S", "M", "L", "XL", "XXL", "3XL"]
+  "tee": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL",
+   "3XL"
+  ],
+  "hoodie": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL",
+   "3XL"
+  ],
+  "trui": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL",
+   "3XL"
+  ]
  },
  "removeColors": [
   "rood"
  ],
+ "colorsUpdates": {
+  "beer": [
+   "bruin"
+  ]
+ },
  "designUpdates": [
-  "tee", "kidtee", "kidshoodie", "kidstrui", "hoodie", "trui", "schort", "kinderschort", "kersttas", "beer"
+  "tee",
+  "kidtee",
+  "kidshoodie",
+  "kidstrui",
+  "hoodie",
+  "trui",
+  "schort",
+  "kinderschort",
+  "kersttas",
+  "beer"
  ]
 }
