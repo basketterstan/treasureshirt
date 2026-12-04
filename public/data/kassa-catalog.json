@@ -1035,12 +1035,14 @@
    "colors": [
     "naturel",
     "zwart",
-    "navy"
+    "navy",
+    "blauw"
    ],
    "stock": {
     "One size|naturel": 1,
     "One size|zwart": 1,
-    "One size|navy": 1
+    "One size|navy": 1,
+    "One size|blauw": 0
    }
   },
   {
@@ -1123,7 +1125,7 @@
  "mailFrom": "Treasureshirt <bestelling@treasureshirt.com>",
  "namePrice": 5,
  "nameCost": 1,
- "version": 9,
+ "version": 10,
  "priceUpdates": {
   "tee": 24.99,
   "shopper": 3.99
@@ -1175,6 +1177,9 @@
   ],
   "kersttas": [
    "rood"
+  ],
+  "turnzakje": [
+   "blauw"
   ]
  },
  "designUpdates": [
