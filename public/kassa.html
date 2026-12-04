@@ -1978,6 +1978,7 @@ function render(){
   else if(S.view==="bestellingen") app.innerHTML = ro + bestellingenHTML();
   else app.innerHTML = ro + kassaHTML();
 }
+window.render = render;
 
 /* ---- kassa ---- */
 function kassaHTML(){
