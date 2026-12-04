@@ -1116,7 +1116,7 @@
  "mailFrom": "Treasureshirt <bestelling@treasureshirt.com>",
  "namePrice": 5,
  "nameCost": 1,
- "version": 6,
+ "version": 7,
  "priceUpdates": {
   "tee": 24.99,
   "shopper": 3.99
@@ -1142,6 +1142,6 @@
   "rood"
  ],
  "designUpdates": [
-  "kidtee"
+  "tee", "kidtee", "kidshoodie", "kidstrui", "hoodie", "trui", "schort", "kinderschort", "kersttas", "beer"
  ]
 }
