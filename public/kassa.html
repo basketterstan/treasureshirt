@@ -1607,6 +1607,15 @@ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+s+' '+s+'" shape-
     const amt = `<div class="eyebrow" style="color:inherit;opacity:.8">Te betalen</div><div class="amt num">${euroTxt(total)}</div>`;
     if (mode === 'kaart') return `<div class="k-pay"><div><div class="arrow"><span>↑</span>Houd je kaart of gsm tegen de iPhone</div>${amt}<p style="font-size:18px;margin-top:16px">Cash kan ook.</p>${back}</div></div>`;
     if (mode === 'eigen') return ''; // de kassa toont je eigen (geüploade) Payconiq/Bancontact-QR
+    if (mode === 'payconiq') {
+      const pid = S.catalog?.payconiqId;
+      if (!pid) return `<div class="k-pay"><div>${amt}<p style="font-size:18px;margin-top:16px">Geen Payconiq product-ID ingesteld.</p>${back}</div></div>`;
+      const cents = Math.round(Number(c.total) * 100);
+      const url = `https://payconiq.com/pay/3/${pid}?amount=${cents}&currency=EUR`;
+      return `<div class="k-pay"><div><div class="paygrid">
+        <div class="qrcard">${window.tsQR(url)}<b>Scan met Payconiq of Bancontact</b><span style="font-size:15px">Bedrag staat al ingevuld</span></div>
+        <div>${amt}<p style="font-size:18px;margin-top:16px">Scan de QR met je bank-app.</p></div></div>${back}</div></div>`;
+    }
     if (!mode) return `<div class="k-pay"><div>${amt}<p style="font-size:18px;margin-top:16px">Een moment, we kiezen hoe je betaalt.</p>${back}</div></div>`;
     const sp = matchPay(total);
     if (!sp || sp.mode !== mode || sp.status === 'creating') return `<div class="k-pay"><div>${amt}<p style="font-size:18px;margin-top:16px">Even geduld, de QR-code wordt gemaakt…</p>${back}</div></div>`;
@@ -1621,11 +1630,12 @@ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+s+' '+s+'" shape-
   window.__tsPayBanner = total => {
     const mode = window.__payMode;
     const opt = (m, label) => `<button type="button" class="btn ${mode === m ? '' : 'ghost'}" data-tsmode="${m}" style="margin:6px 6px 0 0;padding:6px 12px;font-size:13px">${label}</button>`;
-    const choose = `<div style="margin-top:8px">${opt('qr', '📷 QR: Bancontact / Apple Pay / Google Pay')}${opt('bc', '⚡ QR: meteen Bancontact (geen e-mail)')}${opt('app', '🅱️ Bancontact-QR op de iPad')}${opt('eigen', '🔳 Eigen Payconiq-QR')}${opt('kaart', '💳 Kaart / cash')}</div>`;
+    const choose = `<div style="margin-top:8px">${opt('payconiq', '🔵 Payconiq (Bancontact Pro)')}${opt('qr', '📷 QR: Bancontact / Apple Pay / Google Pay')}${opt('bc', '⚡ QR: meteen Bancontact (geen e-mail)')}${opt('app', '🅱️ Bancontact-QR op de iPad')}${opt('eigen', '🔳 Eigen Payconiq-QR')}${opt('kaart', '💳 Kaart / cash')}</div>`;
     let txt = '';
     if (!mode) txt = 'Kies hoe de klant betaalt:';
     else if (mode === 'kaart') txt = 'Klantscherm toont alleen het bedrag. Tik het in Revolut voor een kaart, of neem cash aan.';
     else if (mode === 'eigen') txt = 'Klantscherm toont je eigen Payconiq/Bancontact-QR; de klant typt het bedrag. Kijk in het Bancontact Pro-portaal of het binnen is.';
+    else if (mode === 'payconiq') txt = S.catalog?.payconiqId ? 'Klantscherm toont een Payconiq QR met het exacte bedrag. Tik op "Betaald" als de klant betaald heeft.' : '⚠️ Vul eerst het Bancontact Pro Display product-ID in bij Voorraad & verkoop.';
     else {
       const sp = matchPay(total);
       if (!sp || sp.mode !== mode || sp.status === 'creating') txt = 'QR-code wordt gemaakt…';
@@ -1728,7 +1738,7 @@ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+s+' '+s+'" shape-
     }
     async function ensurePay2(c) {
       const mode = window.__payMode;
-      if (!['qr', 'bc', 'app'].includes(mode)) return;       // eigen QR of kaart/cash: geen Stripe nodig
+      if (!['qr', 'bc', 'app'].includes(mode)) return;       // eigen QR, payconiq of kaart/cash: geen Stripe nodig
       const amount = Math.round(Number(c.total) * 100) / 100;
       if (!(amount >= 0.5)) return;
       const sp = window.__stripePay;
@@ -2039,7 +2049,9 @@ function bonHTML(){
     ${S.status==="paid"?`<div class="paybanner" style="background:var(--ok);color:#fff">Verkoop opgeslagen.</div>`:""}
     <div class="row">
       ${pay
-        ? `<button class="btn grow" style="background:#2B6CB0;color:#fff" data-act="paid" data-m="bancontact">Betaald met Bancontact</button><button class="btn pri grow" data-act="paid" data-m="kaart">Betaald met kaart</button><button class="btn grow" style="background:var(--gold);color:#1a1405" data-act="paid" data-m="cash">Betaald cash</button><button class="btn ghost" data-act="unpay">Terug</button>`
+        ? (window.__payMode === 'payconiq'
+          ? `<button class="btn grow" style="background:#FF4B55;color:#fff;font-size:17px" data-act="paid" data-m="bancontact">✅ Betaald met Payconiq</button><button class="btn ghost" data-act="unpay">Terug</button>`
+          : `<button class="btn grow" style="background:#2B6CB0;color:#fff" data-act="paid" data-m="bancontact">Betaald met Bancontact</button><button class="btn pri grow" data-act="paid" data-m="kaart">Betaald met kaart</button><button class="btn grow" style="background:var(--gold);color:#1a1405" data-act="paid" data-m="cash">Betaald cash</button><button class="btn ghost" data-act="unpay">Terug</button>`)
         : `<button class="btn berry grow" data-act="pay" ${!S.cart.length||!S.canWrite?"disabled":""}>Toon bedrag op iPad</button><button class="btn ghost" data-act="clear" ${!S.cart.length?"disabled":""}>Leegmaken</button>`}
     </div>
     ${!pay?`<div class="row"><button class="btn grow" style="background:#2B6CB0;color:#fff" data-act="paid" data-m="bancontact" ${!S.cart.length||!S.canWrite?"disabled":""}>Betaald met Bancontact</button><button class="btn pri grow" data-act="paid" data-m="kaart" ${!S.cart.length||!S.canWrite?"disabled":""}>Betaald met kaart</button><button class="btn grow" style="background:var(--gold);color:#1a1405" data-act="paid" data-m="cash" ${!S.cart.length||!S.canWrite?"disabled":""}>Betaald cash</button></div>`:""}`;
@@ -2152,7 +2164,10 @@ function voorraadHTML(){
         <label class="field"><span class="eyebrow">Kost naam (vinyl)</span><input type="number" step="0.1" id="cat-nc" data-act="catfield" data-f="nameCost" value="${nameCost()}" ${!S.canWrite?"disabled":""}></label></div>
         <div class="minirow"><label class="field"><span class="eyebrow">Afzender klaar-mail (Resend)</span><input type="text" id="cat-mf" data-act="cattext" data-f="mailFrom" placeholder="Treasureshirt &lt;info@treasureshirt.com&gt;" value="${esc(mailFrom())}" ${!S.canWrite?"disabled":""}></label>
         <label class="field"><span class="eyebrow">Ophaalplaats in de mail</span><input type="text" id="cat-mp" data-act="cattext" data-f="mailPlace" value="${esc(mailPlace())}" ${!S.canWrite?"disabled":""}></label></div>
-        <div class="field" style="margin-top:6px"><span class="eyebrow">Bancontact QR-code (PNG of JPG)</span>
+        <div class="minirow" style="margin-top:6px">
+          <label class="field"><span class="eyebrow">Bancontact Pro — Display product-ID</span><input type="text" id="cat-pqid" data-act="cattext" data-f="payconiqId" placeholder="6afeb395926013169c2876a0" value="${esc(S.catalog?.payconiqId||'')}" ${!S.canWrite?"disabled":""}></label>
+        </div>
+        <div class="field" style="margin-top:6px"><span class="eyebrow">Eigen statische QR-code (PNG of JPG, als backup)</span>
           <div class="row">${S.qr?`<img class="qrprev" src="${esc(S.qr)}" alt="Je QR-code">`:`<span style="color:var(--muted);font-size:14px">Nog geen QR-code. Download hem in het Bancontact Pro-portaal (QR codes) en upload hem hier.</span>`}</div>
           <div class="row"><input type="file" id="qrUpload" accept="image/png,image/jpeg" ${!S.canWrite?"disabled":""}>${S.qr?`<button class="btn ghost" data-act="qrdel" ${!S.canWrite?"disabled":""}>Verwijderen</button>`:""}</div></div>
       </section>
