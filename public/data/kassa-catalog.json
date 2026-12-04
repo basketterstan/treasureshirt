@@ -1011,6 +1011,27 @@
    }
   },
   {
+   "id": "turnzakje",
+   "name": "Turnzakje",
+   "kind": "tote",
+   "price": 3.00,
+   "namePrice": 4,
+   "cost": 0,
+   "sizes": [
+    "One size"
+   ],
+   "colors": [
+    "naturel",
+    "zwart",
+    "navy"
+   ],
+   "stock": {
+    "One size|naturel": 1,
+    "One size|zwart": 1,
+    "One size|navy": 1
+   }
+  },
+  {
    "id": "kersttas",
    "name": "Kersttas met koord",
    "kind": "tote",
