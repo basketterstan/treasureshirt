@@ -1610,7 +1610,7 @@ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+s+' '+s+'" shape-
     if (mode === 'payconiq') {
       const pid = S.catalog?.payconiqId;
       if (!pid) return `<div class="k-pay"><div>${amt}<p style="font-size:18px;margin-top:16px">Geen Payconiq product-ID ingesteld.</p>${back}</div></div>`;
-      const cents = Math.round(Number(c.total) * 100);
+      const cents = Math.round(Number(total) * 100);
       const url = `https://payconiq.com/pay/3/${pid}?amount=${cents}&currency=EUR`;
       return `<div class="k-pay"><div><div class="paygrid">
         <div class="qrcard">${window.tsQR(url)}<b>Scan met Payconiq of Bancontact</b><span style="font-size:15px">Bedrag staat al ingevuld</span></div>
@@ -1674,6 +1674,8 @@ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+s+' '+s+'" shape-
           const old = list.find(p => p.id === np.id);
           if (old) {
             if (cat.priceUpdates && np.id in cat.priceUpdates) old.price = cat.priceUpdates[np.id];
+            if (cat.namePriceUpdates && np.id in cat.namePriceUpdates) old.namePrice = cat.namePriceUpdates[np.id];
+            if (cat.nameUpdates && np.id in cat.nameUpdates) old.name = cat.nameUpdates[np.id];
             if (cat.sizeUpdates && np.id in cat.sizeUpdates) old.sizes = cat.sizeUpdates[np.id];
             if ((cat.designUpdates || []).includes(np.id)) old.designs = np.designs;
           }

@@ -1116,9 +1116,16 @@
  "mailFrom": "Treasureshirt <bestelling@treasureshirt.com>",
  "namePrice": 5,
  "nameCost": 1,
- "version": 5,
+ "version": 6,
  "priceUpdates": {
-  "tee": 24.99
+  "tee": 24.99,
+  "shopper": 3.99
+ },
+ "namePriceUpdates": {
+  "shopper": 4
+ },
+ "nameUpdates": {
+  "shopper": "Shopper"
  },
  "sizeUpdates": {
   "kidtee": [
@@ -1126,7 +1133,10 @@
    "7-8 jaar",
    "9-11 jaar",
    "12-14 jaar"
-  ]
+  ],
+  "tee": ["S", "M", "L", "XL", "XXL", "3XL"],
+  "hoodie": ["S", "M", "L", "XL", "XXL", "3XL"],
+  "trui": ["S", "M", "L", "XL", "XXL", "3XL"]
  },
  "removeColors": [
   "rood"
