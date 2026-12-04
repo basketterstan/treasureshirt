@@ -2270,7 +2270,7 @@ async function saveCatalog(cat){ S.catalog = cat; render(); await qCat(()=>S.db.
 document.addEventListener("click", async ev => {
   const b = ev.target.closest("[data-act]"); if(!b || b.tagName==="INPUT") return;
   const a = b.dataset.act;
-  if(a==="pick"){ const p=prodById(b.dataset.id); S.cfg = (S.cfg&&S.cfg.pid===p.id) ? null : newCfg(p); render(); pushCurrent(); return; }
+  if(a==="pick"){ const p=prodById(b.dataset.id); if(!p){ toast("Product niet gevonden: "+b.dataset.id); return; } S.cfg = (S.cfg&&S.cfg.pid===p.id) ? null : newCfg(p); try{ render(); }catch(e){ toast("Render fout: "+e.message); console.error(e); } pushCurrent(); return; }
   if(a==="exittap"){ const now=Date.now(); S.taps=(S.taps||[]).filter(t=>now-t<1500); S.taps.push(now); if(S.taps.length>=3){ S.taps=[]; location.hash="kassa"; } return; }
   if(a==="pickd"){ const p=prodById(b.dataset.id); if(!p) return; S.cfg=newCfg(p); S.cfg.design=b.dataset.d; render(); pushCurrent(); window.scrollTo({top:0}); return; }
   if(a==="cancelcfg"){ S.cfg=null; render(); pushCurrent(); return; }
