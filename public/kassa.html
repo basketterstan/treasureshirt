@@ -1608,7 +1608,7 @@ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+s+' '+s+'" shape-
     if (mode === 'kaart') return `<div class="k-pay"><div><div class="arrow"><span>↑</span>Houd je kaart of gsm tegen de iPhone</div>${amt}<p style="font-size:18px;margin-top:16px">Cash kan ook.</p>${back}</div></div>`;
     if (mode === 'eigen') return ''; // de kassa toont je eigen (geüploade) Payconiq/Bancontact-QR
     if (mode === 'payconiq') {
-      const pid = S.catalog?.payconiqId;
+      const pid = window.__S?.catalog?.payconiqId;
       if (!pid) return `<div class="k-pay"><div>${amt}<p style="font-size:18px;margin-top:16px">Geen Payconiq product-ID ingesteld.</p>${back}</div></div>`;
       const cents = Math.round(Number(total) * 100);
       const url = `https://payconiq.com/pay/3/${pid}?amount=${cents}&currency=EUR`;
@@ -1635,7 +1635,7 @@ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+s+' '+s+'" shape-
     if (!mode) txt = 'Kies hoe de klant betaalt:';
     else if (mode === 'kaart') txt = 'Klantscherm toont alleen het bedrag. Tik het in Revolut voor een kaart, of neem cash aan.';
     else if (mode === 'eigen') txt = 'Klantscherm toont je eigen Payconiq/Bancontact-QR; de klant typt het bedrag. Kijk in het Bancontact Pro-portaal of het binnen is.';
-    else if (mode === 'payconiq') txt = S.catalog?.payconiqId ? 'Klantscherm toont een Payconiq QR met het exacte bedrag. Tik op "Betaald" als de klant betaald heeft.' : '⚠️ Vul eerst het Bancontact Pro Display product-ID in bij Voorraad & verkoop.';
+    else if (mode === 'payconiq') txt = window.__S?.catalog?.payconiqId ? 'Klantscherm toont een Payconiq QR met het exacte bedrag. Tik op "Betaald" als de klant betaald heeft.' : '⚠️ Vul eerst het Bancontact Pro Display product-ID in bij Voorraad & verkoop.';
     else {
       const sp = matchPay(total);
       if (!sp || sp.mode !== mode || sp.status === 'creating') txt = 'QR-code wordt gemaakt…';
@@ -1846,6 +1846,7 @@ const KINDS = {bear:"Knuffelbeer", tee:"T-shirt", kidtee:"Kinder-t-shirt", hoodi
 
 const S = {db:null, dl:null, canWrite:true, catalog:null, catLoaded:false, current:null, sales:[], salesLoaded:false, orders:[], cust:{name:"",email:"",make:null},
   view:"kassa", cart:[], status:"idle", cfg:null, live:false, restored:false, confirmUndo:null, rev:0, wid:Math.random().toString(36).slice(2)};
+window.__S = S;
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -2270,7 +2271,7 @@ async function saveCatalog(cat){ S.catalog = cat; render(); await qCat(()=>S.db.
 document.addEventListener("click", async ev => {
   const b = ev.target.closest("[data-act]"); if(!b || b.tagName==="INPUT") return;
   const a = b.dataset.act;
-  if(a==="pick"){ const p=prodById(b.dataset.id); if(!p){ toast("Product niet gevonden: "+b.dataset.id); return; } S.cfg = (S.cfg&&S.cfg.pid===p.id) ? null : newCfg(p); try{ render(); }catch(e){ toast("Render fout: "+e.message); console.error(e); } pushCurrent(); return; }
+  if(a==="pick"){ const p=prodById(b.dataset.id); if(!p) return; S.cfg = (S.cfg&&S.cfg.pid===p.id) ? null : newCfg(p); render(); pushCurrent(); return; }
   if(a==="exittap"){ const now=Date.now(); S.taps=(S.taps||[]).filter(t=>now-t<1500); S.taps.push(now); if(S.taps.length>=3){ S.taps=[]; location.hash="kassa"; } return; }
   if(a==="pickd"){ const p=prodById(b.dataset.id); if(!p) return; S.cfg=newCfg(p); S.cfg.design=b.dataset.d; render(); pushCurrent(); window.scrollTo({top:0}); return; }
   if(a==="cancelcfg"){ S.cfg=null; render(); pushCurrent(); return; }
