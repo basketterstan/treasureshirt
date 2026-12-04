@@ -11,7 +11,8 @@
     "M",
     "L",
     "XL",
-    "XXL"
+    "XXL",
+    "3XL"
    ],
    "colors": [
     "zwart",
@@ -33,7 +34,10 @@
     "XL|groen": 1,
     "XXL|zwart": 1,
     "XXL|navy": 1,
-    "XXL|groen": 1
+    "XXL|groen": 1,
+    "3XL|zwart": 1,
+    "3XL|navy": 1,
+    "3XL|groen": 1
    },
    "designs": [
     {
@@ -629,7 +633,8 @@
     "M",
     "L",
     "XL",
-    "XXL"
+    "XXL",
+    "3XL"
    ],
    "colors": [
     "zwart",
@@ -651,7 +656,10 @@
     "XL|groen": 1,
     "XXL|zwart": 1,
     "XXL|navy": 1,
-    "XXL|groen": 1
+    "XXL|groen": 1,
+    "3XL|zwart": 1,
+    "3XL|navy": 1,
+    "3XL|groen": 1
    },
    "designs": [
     {
@@ -797,7 +805,8 @@
     "M",
     "L",
     "XL",
-    "XXL"
+    "XXL",
+    "3XL"
    ],
    "colors": [
     "zwart",
@@ -819,7 +828,10 @@
     "XL|groen": 1,
     "XXL|zwart": 1,
     "XXL|navy": 1,
-    "XXL|groen": 1
+    "XXL|groen": 1,
+    "3XL|zwart": 1,
+    "3XL|navy": 1,
+    "3XL|groen": 1
    },
    "designs": [
     {
@@ -1014,7 +1026,7 @@
    "id": "turnzakje",
    "name": "Turnzakje",
    "kind": "tote",
-   "price": 3.00,
+   "price": 3.0,
    "namePrice": 4,
    "cost": 0,
    "sizes": [
