@@ -334,10 +334,11 @@
    "price": 29.99,
    "cost": 0,
    "sizes": [
-    "4-6 jaar",
-    "7-8 jaar",
-    "9-11 jaar",
-    "12-14 jaar"
+    "S/110-116",
+    "M/122-128",
+    "L/134-140",
+    "XL/146-152",
+    "XXL/158-164"
    ],
    "colors": [
     "zwart",
@@ -1134,7 +1135,7 @@
  "mailFrom": "Treasureshirt <bestelling@treasureshirt.com>",
  "namePrice": 5,
  "nameCost": 1,
- "version": 16,
+ "version": 17,
  "priceUpdates": {
   "tee": 24.99,
   "shopper": 3.99
@@ -1154,6 +1155,13 @@
    "9/11 jaar",
    "10/12 jaar",
    "12/14 jaar"
+  ],
+  "kidshoodie": [
+   "S/110-116",
+   "M/122-128",
+   "L/134-140",
+   "XL/146-152",
+   "XXL/158-164"
   ],
   "tee": [
    "S",
