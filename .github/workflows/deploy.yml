@@ -28,5 +28,5 @@ jobs:
       - name: Deploy naar cPanel via lftp
         run: |
           lftp -u "${{ secrets.FTP_USERNAME }},${{ secrets.FTP_PASSWORD }}" \
-            -e "set ftp:ssl-allow yes; set ssl:verify-certificate no; set ftp:passive-mode yes; mirror -R --delete --no-perms ./out/ ./; quit" \
+            -e "set ftp:ssl-allow yes; set ssl:verify-certificate no; set ftp:passive-mode yes; mirror -R --no-perms ./out/ ./; quit" \
             ${{ secrets.FTP_SERVER }}
