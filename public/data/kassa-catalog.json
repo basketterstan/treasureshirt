@@ -182,7 +182,11 @@
     "4-6 jaar",
     "7-8 jaar",
     "9-11 jaar",
-    "12-14 jaar"
+    "12-14 jaar",
+    "4/6",
+    "8/10",
+    "10/12",
+    "12/14"
    ],
    "colors": [
     "zwart",
@@ -1129,7 +1133,7 @@
  "mailFrom": "Treasureshirt <bestelling@treasureshirt.com>",
  "namePrice": 5,
  "nameCost": 1,
- "version": 12,
+ "version": 13,
  "priceUpdates": {
   "tee": 24.99,
   "shopper": 3.99
@@ -1145,7 +1149,11 @@
    "4-6 jaar",
    "7-8 jaar",
    "9-11 jaar",
-   "12-14 jaar"
+   "12-14 jaar",
+   "4/6",
+   "8/10",
+   "10/12",
+   "12/14"
   ],
   "tee": [
    "S",
