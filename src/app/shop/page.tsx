@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, Suspense } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { collection, query, orderBy, onSnapshot } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import ProductModal, { Product } from '@/components/ProductModal';
@@ -12,9 +13,19 @@ const CAT_COLOR: Record<string, string> = {
 };
 
 export default function ShopPage() {
+  return <Suspense><ShopInner /></Suspense>;
+}
+
+function ShopInner() {
+  const searchParams = useSearchParams();
   const [products, setProducts] = useState<Product[]>([]);
-  const [activeFilter, setActiveFilter] = useState('Alles');
+  const [activeFilter, setActiveFilter] = useState(() => searchParams.get('cat') || 'Alles');
   const [modalProduct, setModalProduct] = useState<Product | null>(null);
+
+  useEffect(() => {
+    const cat = searchParams.get('cat');
+    setActiveFilter(cat || 'Alles');
+  }, [searchParams]);
 
   useEffect(() => {
     const q = query(collection(db, 'products'), orderBy('createdAt', 'asc'));
