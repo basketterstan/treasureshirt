@@ -43,16 +43,6 @@
    },
    "designs": [
     {
-     "id": "foutetrui",
-     "name": "Foute trui?",
-     "img": "images/kerst/foutetrui-tee-zwart.jpg",
-     "imgs": {
-      "groen": "images/kerst/foutetrui-tee-groen.jpg",
-      "navy": "images/kerst/foutetrui-tee-navy.jpg",
-      "zwart": "images/kerst/foutetrui-tee-zwart.jpg"
-     }
-    },
-    {
      "id": "gluhwein",
      "name": "Team Glühwein",
      "img": "images/kerst/gluhwein-tee-zwart.jpg",
@@ -196,16 +186,6 @@
    ],
    "designs": [
     {
-     "id": "foutetrui",
-     "name": "Foute trui?",
-     "img": "images/kerst/foutetrui-kids-zwart-model.jpg",
-     "imgs": {
-      "zwart": "images/kerst/foutetrui-kids-zwart-model.jpg",
-      "navy": "images/kerst/foutetrui-kids-navy-model.jpg",
-      "groen": "images/kerst/foutetrui-kids-groen-model.jpg"
-     }
-    },
-    {
      "id": "gluhwein",
      "name": "Team Glühwein",
      "img": "images/kerst/gluhwein-kids-zwart-model.jpg",
@@ -347,16 +327,6 @@
    ],
    "designs": [
     {
-     "id": "foutetrui",
-     "name": "Foute trui?",
-     "img": "images/kerst/foutetrui-kidshoodie-zwart-model.jpg",
-     "imgs": {
-      "zwart": "images/kerst/foutetrui-kidshoodie-zwart-model.jpg",
-      "navy": "images/kerst/foutetrui-kidshoodie-navy-model.jpg",
-      "groen": "images/kerst/foutetrui-kidshoodie-groen-model.jpg"
-     }
-    },
-    {
      "id": "gluhwein",
      "name": "Team Glühwein",
      "img": "images/kerst/gluhwein-kidshoodie-zwart-model.jpg",
@@ -497,16 +467,6 @@
     "groen"
    ],
    "designs": [
-    {
-     "id": "foutetrui",
-     "name": "Foute trui?",
-     "img": "images/kerst/foutetrui-kidstrui-zwart-model.jpg",
-     "imgs": {
-      "zwart": "images/kerst/foutetrui-kidstrui-zwart-model.jpg",
-      "navy": "images/kerst/foutetrui-kidstrui-navy-model.jpg",
-      "groen": "images/kerst/foutetrui-kidstrui-groen-model.jpg"
-     }
-    },
     {
      "id": "gluhwein",
      "name": "Team Glühwein",
@@ -670,16 +630,6 @@
    },
    "designs": [
     {
-     "id": "foutetrui",
-     "name": "Foute trui?",
-     "img": "images/kerst/foutetrui-hoodie-zwart.jpg",
-     "imgs": {
-      "groen": "images/kerst/foutetrui-hoodie-groen.jpg",
-      "navy": "images/kerst/foutetrui-hoodie-navy.jpg",
-      "zwart": "images/kerst/foutetrui-hoodie-zwart.jpg"
-     }
-    },
-    {
      "id": "gluhwein",
      "name": "Team Glühwein",
      "img": "images/kerst/gluhwein-hoodie-zwart.jpg",
@@ -841,16 +791,6 @@
     "3XL|groen": 1
    },
    "designs": [
-    {
-     "id": "foutetrui",
-     "name": "Foute trui?",
-     "img": "images/kerst/foutetrui-trui-zwart.jpg",
-     "imgs": {
-      "groen": "images/kerst/foutetrui-trui-groen.jpg",
-      "navy": "images/kerst/foutetrui-trui-navy.jpg",
-      "zwart": "images/kerst/foutetrui-trui-zwart.jpg"
-     }
-    },
     {
      "id": "gluhwein",
      "name": "Team Glühwein",
