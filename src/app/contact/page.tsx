@@ -2,8 +2,35 @@
 
 import { useState } from 'react';
 
+const CONTACT_FN = 'https://sendcontact-kelvdlqp7a-uc.a.run.app';
+
 export default function ContactPage() {
+  const [naam, setNaam] = useState('');
+  const [email, setEmail] = useState('');
+  const [bericht, setBericht] = useState('');
+  const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState('');
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError('');
+    setLoading(true);
+    try {
+      const res = await fetch(CONTACT_FN, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ naam, email, bericht }),
+      });
+      const json = await res.json();
+      if (json.error) throw new Error(json.error);
+      setSubmitted(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Versturen mislukt, probeer opnieuw.');
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <section style={{ paddingTop: '8rem', minHeight: '100vh' }}>
@@ -36,28 +63,26 @@ export default function ContactPage() {
         <div>
           {submitted ? (
             <div style={{ padding: '3rem 0' }}>
-              <p style={{ color: 'var(--gold)', fontSize: '1rem', letterSpacing: '.1em', marginBottom: '.75rem' }}>Bericht verstuurd</p>
-              <p style={{ color: 'var(--gray)', fontStyle: 'italic' }}>We nemen snel contact op!</p>
+              <p style={{ color: 'var(--accent)', fontSize: '1rem', letterSpacing: '.1em', marginBottom: '.75rem' }}>Bericht verstuurd ✓</p>
+              <p style={{ color: 'var(--muted)', fontStyle: 'italic' }}>We nemen snel contact op!</p>
             </div>
           ) : (
-            <form
-              className="contact-form"
-              onSubmit={e => { e.preventDefault(); setSubmitted(true); }}
-            >
+            <form className="contact-form" onSubmit={handleSubmit}>
               <div className="form-group">
                 <label>Naam</label>
-                <input type="text" required placeholder="Jouw naam" />
+                <input type="text" required placeholder="Jouw naam" value={naam} onChange={e => setNaam(e.target.value)} />
               </div>
               <div className="form-group">
                 <label>E-mail</label>
-                <input type="email" required placeholder="jouw@email.com" />
+                <input type="email" required placeholder="jouw@email.com" value={email} onChange={e => setEmail(e.target.value)} />
               </div>
               <div className="form-group">
                 <label>Bericht</label>
-                <textarea required placeholder="Hoe kunnen we je helpen?" />
+                <textarea required placeholder="Hoe kunnen we je helpen?" value={bericht} onChange={e => setBericht(e.target.value)} />
               </div>
-              <button type="submit" className="btn btn-filled">
-                Verstuur Bericht
+              {error && <p style={{ color: '#e74c3c', fontSize: '.82rem', fontStyle: 'italic' }}>{error}</p>}
+              <button type="submit" className="btn btn-filled" disabled={loading}>
+                {loading ? 'Versturen...' : 'Verstuur Bericht'}
               </button>
             </form>
           )}
