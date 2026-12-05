@@ -16,9 +16,7 @@ export default function Navbar() {
 
   return (
     <nav>
-      <Link href="/" className="nav-logo">
-        treasure<strong>shirt</strong>
-      </Link>
+      <Link href="/" className="nav-logo">Treasureshirt</Link>
 
       <ul className={`nav-links${menuOpen ? ' open' : ''}`}>
         <li><Link href="/shop">Shop</Link></li>

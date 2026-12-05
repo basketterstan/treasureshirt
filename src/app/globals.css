@@ -48,10 +48,9 @@ nav {
   justify-content: space-between; height: 64px;
 }
 .nav-logo {
-  font-size: 1.15rem; font-weight: 400; letter-spacing: -.01em;
-  color: var(--dark); text-decoration: none;
+  font-size: 1.3rem; font-weight: 700; letter-spacing: .3em;
+  text-transform: uppercase; color: var(--accent); text-decoration: none;
 }
-.nav-logo strong { font-weight: 700; }
 .nav-links { display: flex; gap: 2rem; list-style: none; }
 .nav-links a {
   color: var(--text); text-decoration: none; font-size: .85rem;
