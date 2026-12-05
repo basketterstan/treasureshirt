@@ -26,50 +26,79 @@ const ADMIN_LINKS = [
   { href: '/admin#voorraad',          label: '📦 Voorraad (webshop + kassa)' },
 ];
 
+type KassaDesign = { id: string; name: string; img: string };
+type KassaProduct = { id: string; name: string; kind: string; price: number; sizes?: string[]; colors?: string[]; designs?: KassaDesign[]; sizePrices?: Record<string, number>; stock?: Record<string, number> };
+
+function modelImg(img: string, kind: string): string {
+  const modelKinds = ['tee', 'hoodie', 'sweater', 'apron'];
+  if (img.includes('-model') || !modelKinds.includes(kind)) return `/${img}`;
+  return `/${img.replace('.jpg', '-model.jpg')}`;
+}
+
 async function importKassaProducts(db: import('firebase/firestore').Firestore) {
-  const { writeBatch, doc, Timestamp } = await import('firebase/firestore');
+  const { writeBatch, doc, getDocs, collection, Timestamp } = await import('firebase/firestore');
   const resp = await fetch('/data/kassa-catalog.json');
   const catalog = await resp.json();
+
   const kindToCategory: Record<string, string> = { tee: 'T-Shirts', kidtee: 'T-Shirts', hoodie: 'Hoodies', sweater: 'Hoodies', apron: 'Accessoires', tote: 'Accessoires', bear: 'Accessoires' };
   const kindToEmoji: Record<string, string> = { tee: '👕', kidtee: '👕', hoodie: '🧥', sweater: '🧶', apron: '🧑‍🍳', tote: '🛍️', bear: '🐻' };
+
+  // Delete all existing products first
+  const existing = await getDocs(collection(db, 'products'));
+  if (existing.docs.length > 0) {
+    const delBatch = writeBatch(db);
+    existing.docs.forEach(d => delBatch.delete(d.ref));
+    await delBatch.commit();
+  }
+
   const batch = writeBatch(db);
   const now = Date.now();
-  catalog.products.forEach((p: { id: string; name: string; kind: string; price: number; sizes?: string[]; colors?: string[]; designs?: { name: string; img: string }[]; sizePrices?: Record<string, number>; stock?: Record<string, number> }, i: number) => {
+  let idx = 0;
+
+  for (const p of catalog.products as KassaProduct[]) {
     const designs = p.designs || [];
     const colors = p.colors || [];
     const sizes = p.sizes || [];
-    let description = designs.length > 0
-      ? `${designs.length} designs beschikbaar. Kleuren: ${colors.join(', ')}.`
-      : colors.length > 0 ? `Kleuren: ${colors.join(', ')}.` : '';
-    let price = p.price;
-    if (p.sizePrices) {
-      price = Math.min(...Object.values(p.sizePrices));
-      description = `Vanaf €${price}. ${description}`;
+    const price = p.sizePrices ? Math.min(...Object.values(p.sizePrices)) : p.price;
+    const emoji = kindToEmoji[p.kind] || '👕';
+    const category = kindToCategory[p.kind] || 'Accessoires';
+
+    if (designs.length > 0) {
+      for (const design of designs) {
+        const docId = `${p.id}-${design.id}`;
+        const description = `${p.name} · Kleuren: ${colors.join(', ')}`;
+        const imageUrl = modelImg(design.img, p.kind);
+        batch.set(doc(db, 'products', docId), {
+          name: design.name,
+          description,
+          price,
+          badge: '',
+          emoji,
+          category,
+          sizes,
+          stock: 0,
+          imageUrl,
+          createdAt: Timestamp.fromDate(new Date(now + idx * 300)),
+        });
+        idx++;
+      }
+    } else {
+      const description = colors.length > 0 ? `Kleuren: ${colors.join(', ')}` : p.name;
+      batch.set(doc(db, 'products', p.id), {
+        name: p.name,
+        description,
+        price,
+        badge: '',
+        emoji,
+        category,
+        sizes,
+        stock: 0,
+        createdAt: Timestamp.fromDate(new Date(now + idx * 300)),
+      });
+      idx++;
     }
-    const stockObj: Record<string, number> = p.stock || {};
-    const stockPerSize: Record<string, number> = {};
-    sizes.forEach(size => {
-      const total = colors.length > 0
-        ? colors.reduce((s, c) => s + (stockObj[`${size}|${c}`] || 0), 0)
-        : (stockObj[size] || 0);
-      if (total > 0) stockPerSize[size] = total;
-    });
-    const imageUrl = designs.length > 0 ? `/${designs[0].img}` : undefined;
-    const data: Record<string, unknown> = {
-      name: p.name,
-      description,
-      price,
-      badge: '',
-      emoji: kindToEmoji[p.kind] || '👕',
-      category: kindToCategory[p.kind] || 'Accessoires',
-      sizes,
-      stock: Object.values(stockPerSize).reduce((a, b) => a + b, 0),
-      createdAt: Timestamp.fromDate(new Date(now + i * 1000)),
-    };
-    if (imageUrl) data.imageUrl = imageUrl;
-    if (Object.keys(stockPerSize).length > 0) data.stockPerSize = stockPerSize;
-    batch.set(doc(db, 'products', p.id), data);
-  });
+  }
+
   await batch.commit();
 }
 
