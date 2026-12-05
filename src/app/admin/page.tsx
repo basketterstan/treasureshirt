@@ -74,9 +74,10 @@ export default function AdminPage() {
     const kindToEmoji: Record<string, string> = { tee: '👕', kidtee: '👕', hoodie: '🧥', sweater: '🧶', apron: '🧑‍🍳', tote: '🛍️', bear: '🐻' };
     const batch = writeBatch(db);
     const now = Date.now();
-    catalog.products.forEach((p: { id: string; name: string; kind: string; price: number; sizes?: string[]; colors?: string[]; designs?: { name: string }[]; sizePrices?: Record<string, number> }, i: number) => {
+    catalog.products.forEach((p: { id: string; name: string; kind: string; price: number; sizes?: string[]; colors?: string[]; designs?: { name: string; img: string }[]; sizePrices?: Record<string, number>; stock?: Record<string, number> }, i: number) => {
       const designs = p.designs || [];
       const colors = p.colors || [];
+      const sizes = p.sizes || [];
       let description = designs.length > 0
         ? `${designs.length} designs beschikbaar. Kleuren: ${colors.join(', ')}.`
         : colors.length > 0 ? `Kleuren: ${colors.join(', ')}.` : '';
@@ -85,17 +86,29 @@ export default function AdminPage() {
         price = Math.min(...Object.values(p.sizePrices));
         description = `Vanaf €${price}. ${description}`;
       }
-      batch.set(doc(db, 'products', p.id), {
+      const stockObj: Record<string, number> = p.stock || {};
+      const stockPerSize: Record<string, number> = {};
+      sizes.forEach(size => {
+        const total = colors.length > 0
+          ? colors.reduce((s, c) => s + (stockObj[`${size}|${c}`] || 0), 0)
+          : (stockObj[size] || 0);
+        if (total > 0) stockPerSize[size] = total;
+      });
+      const imageUrl = designs.length > 0 ? `/${designs[0].img}` : undefined;
+      const data: Record<string, unknown> = {
         name: p.name,
         description,
         price,
         badge: '',
         emoji: kindToEmoji[p.kind] || '👕',
         category: kindToCategory[p.kind] || 'Accessoires',
-        sizes: p.sizes || [],
-        stock: 0,
+        sizes,
+        stock: Object.values(stockPerSize).reduce((a, b) => a + b, 0),
         createdAt: Timestamp.fromDate(new Date(now + i * 1000)),
-      });
+      };
+      if (imageUrl) data.imageUrl = imageUrl;
+      if (Object.keys(stockPerSize).length > 0) data.stockPerSize = stockPerSize;
+      batch.set(doc(db, 'products', p.id), data);
     });
     await batch.commit();
     alert('Klaar! Alle kassa-producten zijn geïmporteerd in de webshop.');

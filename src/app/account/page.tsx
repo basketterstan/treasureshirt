@@ -10,6 +10,7 @@ import {
   signOut,
   sendPasswordResetEmail,
 } from 'firebase/auth';
+import { db } from '@/lib/firebase';
 import { auth } from '@/lib/firebase';
 import { useAuth } from '@/contexts/AuthContext';
 
@@ -24,6 +25,53 @@ const ADMIN_LINKS = [
   { href: '/admin',                   label: '🛒 Webshopbestellingen (admin)' },
   { href: '/admin#voorraad',          label: '📦 Voorraad (webshop + kassa)' },
 ];
+
+async function importKassaProducts(db: import('firebase/firestore').Firestore) {
+  const { writeBatch, doc, Timestamp } = await import('firebase/firestore');
+  const resp = await fetch('/data/kassa-catalog.json');
+  const catalog = await resp.json();
+  const kindToCategory: Record<string, string> = { tee: 'T-Shirts', kidtee: 'T-Shirts', hoodie: 'Hoodies', sweater: 'Hoodies', apron: 'Accessoires', tote: 'Accessoires', bear: 'Accessoires' };
+  const kindToEmoji: Record<string, string> = { tee: '👕', kidtee: '👕', hoodie: '🧥', sweater: '🧶', apron: '🧑‍🍳', tote: '🛍️', bear: '🐻' };
+  const batch = writeBatch(db);
+  const now = Date.now();
+  catalog.products.forEach((p: { id: string; name: string; kind: string; price: number; sizes?: string[]; colors?: string[]; designs?: { name: string; img: string }[]; sizePrices?: Record<string, number>; stock?: Record<string, number> }, i: number) => {
+    const designs = p.designs || [];
+    const colors = p.colors || [];
+    const sizes = p.sizes || [];
+    let description = designs.length > 0
+      ? `${designs.length} designs beschikbaar. Kleuren: ${colors.join(', ')}.`
+      : colors.length > 0 ? `Kleuren: ${colors.join(', ')}.` : '';
+    let price = p.price;
+    if (p.sizePrices) {
+      price = Math.min(...Object.values(p.sizePrices));
+      description = `Vanaf €${price}. ${description}`;
+    }
+    const stockObj: Record<string, number> = p.stock || {};
+    const stockPerSize: Record<string, number> = {};
+    sizes.forEach(size => {
+      const total = colors.length > 0
+        ? colors.reduce((s, c) => s + (stockObj[`${size}|${c}`] || 0), 0)
+        : (stockObj[size] || 0);
+      if (total > 0) stockPerSize[size] = total;
+    });
+    const imageUrl = designs.length > 0 ? `/${designs[0].img}` : undefined;
+    const data: Record<string, unknown> = {
+      name: p.name,
+      description,
+      price,
+      badge: '',
+      emoji: kindToEmoji[p.kind] || '👕',
+      category: kindToCategory[p.kind] || 'Accessoires',
+      sizes,
+      stock: Object.values(stockPerSize).reduce((a, b) => a + b, 0),
+      createdAt: Timestamp.fromDate(new Date(now + i * 1000)),
+    };
+    if (imageUrl) data.imageUrl = imageUrl;
+    if (Object.keys(stockPerSize).length > 0) data.stockPerSize = stockPerSize;
+    batch.set(doc(db, 'products', p.id), data);
+  });
+  await batch.commit();
+}
 
 function translateError(code: string): string {
   const map: Record<string, string> = {
@@ -119,6 +167,22 @@ export default function AccountPage() {
                 {l.label} <span style={{ color: 'var(--gold)' }}>→</span>
               </Link>
             ))}
+            {isAdmin && (
+              <button
+                style={{ ...linkStyle, background: 'transparent', border: '1px solid rgba(201,168,76,.3)', cursor: 'pointer', fontFamily: 'inherit', textAlign: 'left' }}
+                onClick={async () => {
+                  if (!confirm('Importeer alle kassa-producten naar de webshop? Bestaande producten worden overschreven.')) return;
+                  try {
+                    await importKassaProducts(db);
+                    alert('Klaar! Alle producten zijn bijgewerkt met afbeeldingen en voorraad.');
+                  } catch (e) {
+                    alert('Fout: ' + (e instanceof Error ? e.message : String(e)));
+                  }
+                }}
+              >
+                🔄 Importeer kassa-producten <span style={{ color: 'var(--gold)' }}>→</span>
+              </button>
+            )}
             <Link href="/mijn-bestellingen" style={linkStyle}>
               Mijn bestellingen <span style={{ color: 'var(--gold)' }}>→</span>
             </Link>
