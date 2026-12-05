@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useCart } from '@/contexts/CartContext';
@@ -18,7 +17,8 @@ export default function Navbar() {
   return (
     <nav>
       <Link href="/" className="nav-logo">
-        <Image src="/images/logo.png" alt="Treasureshirt" height={44} width={160} style={{ objectFit: 'contain' }} priority />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/images/logo.png" alt="Treasureshirt" style={{ height: '44px', width: 'auto', display: 'block' }} />
       </Link>
 
       <ul className={`nav-links${menuOpen ? ' open' : ''}`}>
