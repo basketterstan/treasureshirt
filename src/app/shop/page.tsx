@@ -5,6 +5,12 @@ import { collection, query, orderBy, onSnapshot } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import ProductModal, { Product } from '@/components/ProductModal';
 
+const CAT_COLOR: Record<string, string> = {
+  'T-Shirts': 'dark-card',
+  'Hoodies': 'red-card',
+  'Accessoires': 'beige-card',
+};
+
 export default function ShopPage() {
   const [products, setProducts] = useState<Product[]>([]);
   const [activeFilter, setActiveFilter] = useState('Alles');
@@ -22,12 +28,10 @@ export default function ShopPage() {
 
   return (
     <>
-      <div className="page-hero">
-        <p className="section-label">Treasureshirt</p>
-        <h1 className="section-title">De <em>Collectie</em></h1>
-        <div className="divider" style={{ margin: '2rem auto' }} />
-        <p style={{ color: 'var(--gray)', fontStyle: 'italic', maxWidth: '500px', margin: '0 auto' }}>
-          Premium stukken voor elk seizoen — van klassieke essentials tot exclusieve limited editions.
+      <div className="page-hero" style={{ textAlign: 'left', paddingLeft: '5%', paddingRight: '5%' }}>
+        <h1 className="section-title">Collectie</h1>
+        <p style={{ color: 'var(--muted)', maxWidth: '480px', marginTop: '.75rem', fontSize: '.95rem' }}>
+          T-shirts, hoodies en accessoires — met de hand geperst in Landen, België.
         </p>
       </div>
 
@@ -57,7 +61,7 @@ export default function ShopPage() {
                 onClick={() => setModalProduct(p)}
               >
                 <div
-                  className="product-image"
+                  className={`product-image ${!p.imageUrl ? (CAT_COLOR[p.category || ''] || 'beige-card') : ''}`}
                   style={p.imageUrl ? { backgroundImage: `url('${p.imageUrl}')`, backgroundSize: 'cover', backgroundPosition: 'center', fontSize: 0 } : undefined}
                 >
                   {p.badge && <span className="product-badge">{p.badge}</span>}
