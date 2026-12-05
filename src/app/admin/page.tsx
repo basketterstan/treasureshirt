@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import {
   collection, query, orderBy, onSnapshot, doc, updateDoc, deleteDoc,
-  addDoc, writeBatch, serverTimestamp, getDoc, setDoc, getDocs,
+  addDoc, writeBatch, serverTimestamp, getDoc, setDoc, getDocs, Timestamp,
 } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import type { Product } from '@/components/ProductModal';
@@ -65,6 +65,41 @@ export default function AdminPage() {
     const q = query(collection(db, 'orders'), orderBy('createdAt', 'desc'));
     return onSnapshot(q, snap => setOrders(snap.docs.map(d => ({ id: d.id, ...d.data() } as Order))));
   }, [loggedIn]);
+
+  const importFromCatalog = async () => {
+    if (!confirm('Importeer alle kassa-producten naar de webshop? Producten met hetzelfde ID worden overschreven.')) return;
+    const resp = await fetch('/data/kassa-catalog.json');
+    const catalog = await resp.json();
+    const kindToCategory: Record<string, string> = { tee: 'T-Shirts', kidtee: 'T-Shirts', hoodie: 'Hoodies', sweater: 'Hoodies', apron: 'Accessoires', tote: 'Accessoires', bear: 'Accessoires' };
+    const kindToEmoji: Record<string, string> = { tee: '👕', kidtee: '👕', hoodie: '🧥', sweater: '🧶', apron: '🧑‍🍳', tote: '🛍️', bear: '🐻' };
+    const batch = writeBatch(db);
+    const now = Date.now();
+    catalog.products.forEach((p: { id: string; name: string; kind: string; price: number; sizes?: string[]; colors?: string[]; designs?: { name: string }[]; sizePrices?: Record<string, number> }, i: number) => {
+      const designs = p.designs || [];
+      const colors = p.colors || [];
+      let description = designs.length > 0
+        ? `${designs.length} designs beschikbaar. Kleuren: ${colors.join(', ')}.`
+        : colors.length > 0 ? `Kleuren: ${colors.join(', ')}.` : '';
+      let price = p.price;
+      if (p.sizePrices) {
+        price = Math.min(...Object.values(p.sizePrices));
+        description = `Vanaf €${price}. ${description}`;
+      }
+      batch.set(doc(db, 'products', p.id), {
+        name: p.name,
+        description,
+        price,
+        badge: '',
+        emoji: kindToEmoji[p.kind] || '👕',
+        category: kindToCategory[p.kind] || 'Accessoires',
+        sizes: p.sizes || [],
+        stock: 0,
+        createdAt: Timestamp.fromDate(new Date(now + i * 1000)),
+      });
+    });
+    await batch.commit();
+    alert('Klaar! Alle kassa-producten zijn geïmporteerd in de webshop.');
+  };
 
   const handleLogin = async () => {
     setLoginError('');
@@ -175,7 +210,10 @@ export default function AdminPage() {
           <>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem', paddingBottom: '.75rem', borderBottom: '1px solid rgba(201,168,76,.15)' }}>
               <h2 style={{ fontSize: '1rem', letterSpacing: '.2em', textTransform: 'uppercase', fontWeight: 400 }}>Producten</h2>
-              <button className="btn btn-filled" style={{ padding: '.6rem 1.4rem', fontSize: '.7rem' }} onClick={() => { setEditProduct({}); setModal('add'); }}>+ Nieuw Product</button>
+              <div style={{ display: 'flex', gap: '.75rem' }}>
+                <button className="btn" style={{ padding: '.6rem 1.4rem', fontSize: '.7rem', border: '1px solid rgba(201,168,76,.4)', color: 'var(--gold)' }} onClick={importFromCatalog}>↓ Importeer kassa-producten</button>
+                <button className="btn btn-filled" style={{ padding: '.6rem 1.4rem', fontSize: '.7rem' }} onClick={() => { setEditProduct({}); setModal('add'); }}>+ Nieuw Product</button>
+              </div>
             </div>
 
             <div style={{ display: 'flex', gap: '.75rem', flexWrap: 'wrap', marginBottom: '1.5rem' }}>
