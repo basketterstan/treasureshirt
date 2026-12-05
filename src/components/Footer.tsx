@@ -12,7 +12,7 @@ export default function Footer() {
         </span>
       </div>
       <div className="footer-bottom">
-        <p className="footer-copy">© 2024 Treasureshirt. Alle rechten voorbehouden.</p>
+        <p className="footer-copy">© 2024 Treasureshirt. Alle rechten voorbehouden. · BTW BE1042528383</p>
         <div className="footer-links">
           <Link href="/privacy">Privacybeleid</Link>
           <Link href="/voorwaarden">Voorwaarden</Link>

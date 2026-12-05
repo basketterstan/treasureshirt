@@ -135,6 +135,7 @@ export default function RetourPage() {
         <h2>7. Contactgegevens voor retouren</h2>
         <p>
           Voor het aanmelden van een retour, klacht of garantieprobleem kunt u contact opnemen via:<br />
+          <strong>Treasureshirt</strong> — BTW BE1042528383<br />
           <strong>E-mail:</strong> <a href="mailto:contact@treasureshirt.com">contact@treasureshirt.com</a><br />
           <strong>Telefoon:</strong> <a href="tel:+32468574374">0468 57 43 74</a>
         </p>

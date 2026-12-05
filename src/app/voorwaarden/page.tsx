@@ -18,6 +18,7 @@ export default function VoorwaardenPage() {
         <ul>
           <li><strong>Handelsnaam:</strong> Treasureshirt</li>
           <li><strong>Adres:</strong> Landen, België</li>
+          <li><strong>BTW-nummer:</strong> BE1042528383</li>
           <li><strong>E-mail:</strong> <a href="mailto:contact@treasureshirt.com">contact@treasureshirt.com</a></li>
           <li><strong>Telefoon:</strong> <a href="tel:+32468574374">0468 57 43 74</a></li>
           <li><strong>Website:</strong> <a href="https://treasureshirt.com">treasureshirt.com</a></li>
