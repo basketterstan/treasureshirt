@@ -20,7 +20,7 @@ export default function ContactPage() {
           <div className="contact-detail">
             <div className="contact-detail-item">
               <span>✉</span>
-              <a href="mailto:info@treasureshirt.be">info@treasureshirt.be</a>
+              <a href="mailto:contact@treasureshirt.com">contact@treasureshirt.com</a>
             </div>
             <div className="contact-detail-item">
               <span>📍</span>
