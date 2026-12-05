@@ -2,6 +2,15 @@
 
 import { createContext, useContext, useEffect, useState, useCallback } from 'react';
 
+export interface CheckoutData {
+  naam: string;
+  email: string;
+  telefoon: string;
+  levering: string;
+  adres: string;
+  opmerking: string;
+}
+
 export interface CartItem {
   cartKey: string;
   id: string;
@@ -23,7 +32,7 @@ interface CartContextValue {
   add: (product: Omit<CartItem, 'cartKey' | 'quantity'>) => void;
   remove: (cartKey: string) => void;
   updateQty: (cartKey: string, qty: number) => void;
-  checkout: () => Promise<void>;
+  checkout: (data: CheckoutData) => Promise<void>;
   checkoutLoading: boolean;
   toast: string;
 }
@@ -84,7 +93,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     });
   }, [remove]);
 
-  const checkout = useCallback(async () => {
+  const checkout = useCallback(async (data: CheckoutData) => {
     if (!items.length) return;
     setCheckoutLoading(true);
     try {
@@ -94,6 +103,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           userId,
+          levering: data.levering,
+          adres: data.adres,
+          opmerking: data.opmerking,
+          contact: { naam: data.naam, email: data.email, telefoon: data.telefoon },
           items: items.map(i => ({
             ...i,
             name: i.size ? `${i.name} (${i.size})` : i.name,
