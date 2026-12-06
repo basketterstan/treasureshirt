@@ -54,6 +54,17 @@ const PA4050_COLORS = [
   { key: 'SPORTYYELLOW-BLACK',    label: 'Sporty Geel / Zwart',   c1: '#f7b90d', c2: '#111' },
 ];
 
+// PA1050
+const PA1050_COLORS = [
+  { key: 'WHITE',           label: 'Wit',              hex: '#f5f5f5' },
+  { key: 'BLACK',           label: 'Zwart',             hex: '#232325' },
+  { key: 'NAVY',            label: 'Navy',               hex: '#292e38' },
+  { key: 'SPORTYROYALBLUE', label: 'Sporty Royal Blue', hex: '#0460a0' },
+  { key: 'SPORTYRED',       label: 'Sporty Rood',       hex: '#b5122e' },
+  { key: 'DARKGREEN',       label: 'Dark Green',         hex: '#005243' },
+  { key: 'SPORTYYELLOW',    label: 'Sporty Geel',        hex: '#f7b90d' },
+];
+
 // IB402
 const IB402_COLORS = [
   { key: 'IDEALWHITE',       label: 'Wit',          hex: '#f5f5f5' },
@@ -130,12 +141,15 @@ export default function ClubsPage() {
   const [wk3020View,  setWk3020View]  = useState('front');
   const [pa4050Color, setPa4050Color] = useState('NAVY-WHITE');
   const [pa4050View,  setPa4050View]  = useState('front');
+  const [pa1050Color, setPa1050Color] = useState('NAVY');
+  const [pa1050View,  setPa1050View]  = useState('front');
   const [ib402Color,  setIb402Color]  = useState('IDEALNAVY');
   const [ib402View,   setIb402View]   = useState('front');
 
   const wk302Src  = `/images/wk302/PS_WK302${wk302View === 'back' ? '-B' : ''}_${wk302Color}.png`;
   const wk3020Src = `/images/wk3020/HD_PS_WK3020${wk3020View === 'back' ? '-B' : wk3020View === 'slim' ? '-S' : ''}_${wk3020Color}.jpg`;
   const pa4050Src = `/images/pa4050/PS_PA4050${pa4050View === 'back' ? '-B' : ''}_${pa4050Color}.png`;
+  const pa1050Src = `/images/pa1050/PS_PA1050${pa1050View === 'back' ? '-B' : ''}_${pa1050Color}.png`;
   const ib402Src  = `/images/ib402/PS_IB402${ib402View === 'back' ? '-B' : ''}_${ib402Color}.png`;
 
   return (
@@ -293,8 +307,62 @@ export default function ClubsPage() {
         </div>
       </section>
 
-      {/* IB402 */}
+      {/* PA1050 */}
       <section style={{ background: 'var(--bg)', padding: '5rem 2rem' }}>
+        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+          <p className="section-label">Basketshort · heren · matching set met PA4050</p>
+          <h2 className="section-title">PA1050</h2>
+          <div className="divider" />
+          <p style={{ color: 'var(--muted)', marginTop: '1rem', marginBottom: '3rem', maxWidth: '580px', lineHeight: 1.75 }}>
+            Professioneel basketshort in dezelfde ademende birdseye-polyester als de PA4050. Elastische tailleband met aanrijgkoordjes, zijsplitten voor extra bewegingsvrijheid en BIONIC-FINISH moisture management. Perfect als matchend tenue met het PA4050 shirt.
+          </p>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '3rem', alignItems: 'start' }}>
+            <div>
+              <PhotoViewer src={pa1050Src} alt={`PA1050 ${pa1050Color}`} />
+              <ViewToggle view={pa1050View} setView={setPa1050View} options={[{ key: 'front', label: 'Voorzijde' }, { key: 'back', label: 'Achterzijde' }]} />
+              {/* Combo foto */}
+              <div style={{ marginTop: '1rem', display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: '.5rem' }}>
+                {['PA4050-PA1050-10_2025','PA4050-PA1050-11_2025','PA4050-PA1050-16_2025'].map(f => (
+                  <div key={f} style={{ background: '#f0f0f0', borderRadius: '3px', overflow: 'hidden', aspectRatio: '3/4' }}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={`/images/pa1050/${f}.jpg`} alt="PA4050 + PA1050 combo" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  </div>
+                ))}
+              </div>
+              <p style={{ fontSize: '.75rem', color: 'var(--muted)', marginTop: '.4rem' }}>Shirt (PA4050) + short (PA1050) als matchend tenue</p>
+            </div>
+            <div>
+              <Specs rows={[
+                ['Materiaal', '100% birdseye-polyester'],
+                ['Gewicht', '180 g/m²'],
+                ['Snit', 'Elastische tailleband, 2 open zijsplitten'],
+                ['Details', 'Sneldrogend, antistatisch, BIONIC-FINISH moisture management'],
+                ['Wassen', 'Op 40°C'],
+                ['Certificaten', 'OEKO-TEX Standard 100'],
+              ]} />
+              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--dark)', marginBottom: '.5rem' }}>Maten</h3>
+              <SizeChips sizes={['S','M','L','XL','XXL','3XL','4XL']} />
+              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--dark)', marginBottom: '.75rem' }}>Kleuren</h3>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.5rem', marginBottom: '.75rem' }}>
+                {PA1050_COLORS.map(c => (
+                  <button key={c.key} title={c.label} onClick={() => setPa1050Color(c.key)} style={{
+                    width: '32px', height: '32px', borderRadius: '50%', cursor: 'pointer', padding: 0, outline: 'none',
+                    background: c.hex,
+                    border: pa1050Color === c.key ? '3px solid var(--accent)' : '2px solid rgba(0,0,0,.18)',
+                  }} />
+                ))}
+              </div>
+              <p style={{ fontSize: '.83rem', color: 'var(--muted)', marginBottom: '1.5rem' }}>
+                Geselecteerd: <strong style={{ color: 'var(--dark)' }}>{PA1050_COLORS.find(c => c.key === pa1050Color)?.label}</strong>
+              </p>
+              <OfferteBlok />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* IB402 */}
+      <section style={{ background: 'var(--bg2)', padding: '5rem 2rem' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
           <p className="section-label">Hoodie · uniseks</p>
           <h2 className="section-title">IB402</h2>
