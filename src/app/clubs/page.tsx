@@ -3,6 +3,19 @@
 import Link from 'next/link';
 import { useState } from 'react';
 
+// WK302 — solid colors
+const WK302_COLORS = [
+  { key: 'WHITE',       label: 'Wit',         hex: '#f5f5f5' },
+  { key: 'BLACK',       label: 'Zwart',       hex: '#111111' },
+  { key: 'NAVY',        label: 'Navy',        hex: '#1a2a4a' },
+  { key: 'ROYALBLUE',   label: 'Royal blauw', hex: '#4169e1' },
+  { key: 'RED',         label: 'Rood',        hex: '#c0392b' },
+  { key: 'FORESTGREEN', label: 'Groen',       hex: '#2e6b3e' },
+  { key: 'OXFORDGREY',  label: 'Oxford grijs',hex: '#6b6b6b' },
+  { key: 'DARKGREY',    label: 'Donker grijs',hex: '#3d3d3d' },
+];
+
+// WK3020 — two-tone colors
 const WK3020_COLORS = [
   { key: 'WHITE-NAVY',               label: 'Wit / Navy' },
   { key: 'OXFORDGREY-BLACK',         label: 'Grijs / Zwart' },
@@ -17,7 +30,7 @@ const WK3020_COLORS = [
   { key: 'NAVY-FLUORESCENTYELLOW',   label: 'Navy / Fluo geel' },
 ];
 
-const SWATCH_COLORS: Record<string, [string, string]> = {
+const WK3020_SWATCH: Record<string, [string, string]> = {
   'WHITE-NAVY':             ['#f5f5f5', '#1a2a4a'],
   'OXFORDGREY-BLACK':       ['#8a8a8a', '#111'],
   'BLACK-KELLYGREEN':       ['#111', '#2e8b57'],
@@ -35,12 +48,46 @@ const SIZES_ADULT = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL', '4XL'];
 const SIZES_KIDS  = ['3-4j', '5-6j', '7-8j', '9-11j', '12-14j'];
 const HOODIE_COLORS = ['Zwart', 'Navy', 'Grijs', 'Rood', 'Royal blauw', 'Groen', 'Bordeaux', 'Wit'];
 
-export default function ClubsPage() {
-  const [activeColor, setActiveColor] = useState('WHITE-NAVY');
-  const [activeView, setActiveView] = useState<'front' | 'back' | 'slim'>('front');
+function PhotoViewer({ src, alt }: { src: string; alt: string }) {
+  return (
+    <div style={{ background: '#f0f0f0', borderRadius: '4px', overflow: 'hidden', aspectRatio: '4/5' }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt={alt} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+    </div>
+  );
+}
 
-  const imgSuffix = activeView === 'back' ? '-B' : activeView === 'slim' ? '-S' : '';
-  const imgSrc = `/images/wk3020/HD_PS_WK3020${imgSuffix}_${activeColor}.jpg`;
+function ViewToggle({ view, setView, options }: { view: string; setView: (v: string) => void; options: { key: string; label: string }[] }) {
+  return (
+    <div style={{ display: 'flex', gap: '.5rem', marginTop: '.75rem' }}>
+      {options.map(o => (
+        <button
+          key={o.key}
+          onClick={() => setView(o.key)}
+          style={{
+            padding: '.35rem .85rem', fontSize: '.78rem', cursor: 'pointer',
+            border: '1px solid rgba(0,0,0,.15)', borderRadius: '3px',
+            fontWeight: view === o.key ? 700 : 400,
+            background: view === o.key ? 'var(--dark)' : 'transparent',
+            color: view === o.key ? '#fff' : 'var(--muted)',
+          }}
+        >
+          {o.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export default function ClubsPage() {
+  const [wk302Color, setWk302Color] = useState('WHITE');
+  const [wk302View, setWk302View] = useState('front');
+  const [wk3020Color, setWk3020Color] = useState('WHITE-NAVY');
+  const [wk3020View, setWk3020View] = useState('front');
+
+  const wk302Src = `/images/wk302/PS_WK302${wk302View === 'back' ? '-B' : ''}_${wk302Color}.png`;
+  const wk3020Suffix = wk3020View === 'back' ? '-B' : wk3020View === 'slim' ? '-S' : '';
+  const wk3020Src = `/images/wk3020/HD_PS_WK3020${wk3020Suffix}_${wk3020Color}.jpg`;
 
   return (
     <>
@@ -63,72 +110,44 @@ export default function ClubsPage() {
         </div>
       </section>
 
-      {/* T-SHIRT SECTION */}
+      {/* WK302 */}
       <section style={{ background: 'var(--bg2)', padding: '5rem 2rem' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-          <p className="section-label">T-shirt</p>
-          <h2 className="section-title">WK302 / WK3020</h2>
+          <p className="section-label">T-shirt · effen</p>
+          <h2 className="section-title">WK302</h2>
           <div className="divider" />
           <p style={{ color: 'var(--muted)', marginTop: '1rem', marginBottom: '3rem', maxWidth: '580px', lineHeight: 1.75 }}>
-            Klassiek unisex T-shirt in 100% ringgesponnen katoen (180g/m²). Verstevigde halsband, dubbele naad aan mouwen en zoom. Jouw logo of ontwerp wordt er rechtstreeks op geperst — volledig kleurecht en wasbestendig.
+            Klassiek unisex T-shirt in 100% ringgesponnen katoen (180g/m²). Verstevigde halsband, dubbele naad aan mouwen en zoom. Beschikbaar in 8 effen kleuren.
           </p>
-
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '3rem', alignItems: 'start' }}>
-
-            {/* Photo + view toggle */}
             <div>
-              <div style={{ position: 'relative', background: '#f0f0f0', borderRadius: '4px', overflow: 'hidden', aspectRatio: '4/5' }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={imgSrc}
-                  alt={`WK3020 ${activeColor}`}
-                  style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-                />
-              </div>
-              {/* View toggle */}
-              <div style={{ display: 'flex', gap: '.5rem', marginTop: '.75rem' }}>
-                {(['front', 'slim', 'back'] as const).map(v => (
+              <PhotoViewer src={wk302Src} alt={`WK302 ${wk302Color}`} />
+              <ViewToggle
+                view={wk302View}
+                setView={setWk302View}
+                options={[{ key: 'front', label: 'Voorzijde' }, { key: 'back', label: 'Achterzijde' }]}
+              />
+            </div>
+            <div>
+              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--dark)', marginBottom: '.75rem' }}>Kleuren</h3>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.5rem', marginBottom: '2rem' }}>
+                {WK302_COLORS.map(c => (
                   <button
-                    key={v}
-                    onClick={() => setActiveView(v)}
+                    key={c.key}
+                    title={c.label}
+                    onClick={() => setWk302Color(c.key)}
                     style={{
-                      padding: '.35rem .85rem', fontSize: '.78rem', cursor: 'pointer', border: '1px solid rgba(0,0,0,.15)',
-                      borderRadius: '3px', fontWeight: activeView === v ? 700 : 400,
-                      background: activeView === v ? 'var(--dark)' : 'transparent',
-                      color: activeView === v ? '#fff' : 'var(--muted)',
+                      width: '32px', height: '32px', borderRadius: '50%', cursor: 'pointer', padding: 0,
+                      background: c.hex,
+                      border: wk302Color === c.key ? '3px solid var(--accent)' : '2px solid rgba(0,0,0,.18)',
+                      outline: 'none',
                     }}
-                  >
-                    {v === 'front' ? 'Voorzijde' : v === 'back' ? 'Achterzijde' : 'Slim fit'}
-                  </button>
+                  />
                 ))}
               </div>
-            </div>
-
-            {/* Color + size info */}
-            <div>
-              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--dark)', marginBottom: '.75rem' }}>Kleurcombo&apos;s</h3>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.5rem', marginBottom: '2rem' }}>
-                {WK3020_COLORS.map(c => {
-                  const [c1, c2] = SWATCH_COLORS[c.key] ?? ['#999', '#333'];
-                  return (
-                    <button
-                      key={c.key}
-                      title={c.label}
-                      onClick={() => setActiveColor(c.key)}
-                      style={{
-                        width: '32px', height: '32px', borderRadius: '50%', cursor: 'pointer', padding: 0,
-                        background: `linear-gradient(135deg, ${c1} 50%, ${c2} 50%)`,
-                        border: activeColor === c.key ? '3px solid var(--accent)' : '2px solid rgba(0,0,0,.12)',
-                        outline: 'none',
-                      }}
-                    />
-                  );
-                })}
-              </div>
               <p style={{ fontSize: '.85rem', color: 'var(--muted)', marginBottom: '1.5rem' }}>
-                Geselecteerd: <strong style={{ color: 'var(--dark)' }}>{WK3020_COLORS.find(c => c.key === activeColor)?.label}</strong>
+                Geselecteerd: <strong style={{ color: 'var(--dark)' }}>{WK302_COLORS.find(c => c.key === wk302Color)?.label}</strong>
               </p>
-
               <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--dark)', marginBottom: '.5rem' }}>Maten volwassenen</h3>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.3rem', marginBottom: '1.25rem' }}>
                 {SIZES_ADULT.map(s => (
@@ -141,18 +160,79 @@ export default function ClubsPage() {
                   <span key={s} style={{ padding: '.2rem .5rem', border: '1px solid rgba(0,0,0,.12)', borderRadius: '3px', fontSize: '.78rem', color: 'var(--muted)' }}>{s}</span>
                 ))}
               </div>
-
               <div style={{ padding: '1.25rem', background: 'var(--bg)', border: '1px solid rgba(0,0,0,.07)', borderLeft: '4px solid var(--accent)', fontSize: '.85rem', lineHeight: 1.7, color: 'var(--muted)' }}>
                 <strong style={{ color: 'var(--dark)' }}>Jouw druk erop?</strong><br />
-                Stuur ons je logo of ontwerp — wij persen het er kleurecht op. Geen minimum voor navraag, scherpe prijs vanaf 10 stuks.
+                Stuur ons je logo of ontwerp — wij persen het er kleurecht op. Scherpe prijs vanaf 10 stuks.
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* HOODIE SECTION */}
+      {/* WK3020 */}
       <section style={{ background: 'var(--bg)', padding: '5rem 2rem' }}>
+        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+          <p className="section-label">T-shirt · tweekleurig</p>
+          <h2 className="section-title">WK3020</h2>
+          <div className="divider" />
+          <p style={{ color: 'var(--muted)', marginTop: '1rem', marginBottom: '3rem', maxWidth: '580px', lineHeight: 1.75 }}>
+            Sportiever model met contrasterende kleurpanelen — 100% ringgesponnen katoen (180g/m²). Verkrijgbaar in 11 tweekleurige combinaties, ook in slim fit.
+          </p>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '3rem', alignItems: 'start' }}>
+            <div>
+              <PhotoViewer src={wk3020Src} alt={`WK3020 ${wk3020Color}`} />
+              <ViewToggle
+                view={wk3020View}
+                setView={setWk3020View}
+                options={[
+                  { key: 'front', label: 'Voorzijde' },
+                  { key: 'slim', label: 'Slim fit' },
+                  { key: 'back', label: 'Achterzijde' },
+                ]}
+              />
+            </div>
+            <div>
+              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--dark)', marginBottom: '.75rem' }}>Kleurcombo&apos;s</h3>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.5rem', marginBottom: '2rem' }}>
+                {WK3020_COLORS.map(c => {
+                  const [c1, c2] = WK3020_SWATCH[c.key] ?? ['#999', '#333'];
+                  return (
+                    <button
+                      key={c.key}
+                      title={c.label}
+                      onClick={() => setWk3020Color(c.key)}
+                      style={{
+                        width: '32px', height: '32px', borderRadius: '50%', cursor: 'pointer', padding: 0,
+                        background: `linear-gradient(135deg, ${c1} 50%, ${c2} 50%)`,
+                        border: wk3020Color === c.key ? '3px solid var(--accent)' : '2px solid rgba(0,0,0,.12)',
+                        outline: 'none',
+                      }}
+                    />
+                  );
+                })}
+              </div>
+              <p style={{ fontSize: '.85rem', color: 'var(--muted)', marginBottom: '1.5rem' }}>
+                Geselecteerd: <strong style={{ color: 'var(--dark)' }}>{WK3020_COLORS.find(c => c.key === wk3020Color)?.label}</strong>
+              </p>
+              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--dark)', marginBottom: '.5rem' }}>Maten volwassenen</h3>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.3rem', marginBottom: '1.25rem' }}>
+                {SIZES_ADULT.map(s => (
+                  <span key={s} style={{ padding: '.2rem .5rem', border: '1px solid rgba(0,0,0,.12)', borderRadius: '3px', fontSize: '.78rem', color: 'var(--muted)' }}>{s}</span>
+                ))}
+              </div>
+              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--dark)', marginBottom: '.5rem' }}>Maten kinderen</h3>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.3rem', marginBottom: '2rem' }}>
+                {SIZES_KIDS.map(s => (
+                  <span key={s} style={{ padding: '.2rem .5rem', border: '1px solid rgba(0,0,0,.12)', borderRadius: '3px', fontSize: '.78rem', color: 'var(--muted)' }}>{s}</span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* HOODIE */}
+      <section style={{ background: 'var(--bg2)', padding: '5rem 2rem' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
           <p className="section-label">Hoodie</p>
           <h2 className="section-title">IB402</h2>
@@ -161,7 +241,7 @@ export default function ClubsPage() {
             Comfortabele unisex hoodie met grote kangoeroezak en verstelbare capuchon. 80% katoen / 20% polyester (280g/m²). Strak silhouet, ideaal voor clubs en verenigingen die iets warmer willen uitpakken.
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem' }}>
-            <div style={{ padding: '2rem', background: 'var(--bg2)', border: '1px solid rgba(0,0,0,.07)' }}>
+            <div style={{ padding: '2rem', background: 'var(--bg)', border: '1px solid rgba(0,0,0,.07)' }}>
               <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--dark)', marginBottom: '.75rem' }}>Beschikbare kleuren</h3>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.4rem', marginBottom: '1.5rem' }}>
                 {HOODIE_COLORS.map(c => (
@@ -176,7 +256,7 @@ export default function ClubsPage() {
                 ))}
               </div>
             </div>
-            <div style={{ padding: '2rem', background: 'var(--bg2)', border: '1px solid rgba(0,0,0,.07)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '6rem', minHeight: '200px' }}>
+            <div style={{ padding: '2rem', background: 'var(--bg)', border: '1px solid rgba(0,0,0,.07)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '6rem', minHeight: '200px' }}>
               🧥
             </div>
           </div>
@@ -184,9 +264,9 @@ export default function ClubsPage() {
       </section>
 
       {/* OTHER PRODUCTS */}
-      <section style={{ background: 'var(--bg2)', padding: '3rem 2rem' }}>
+      <section style={{ background: 'var(--bg)', padding: '3rem 2rem' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-          <div style={{ padding: '2rem 2.5rem', background: 'var(--bg)', border: '1px solid rgba(0,0,0,.07)', borderLeft: '4px solid var(--accent)' }}>
+          <div style={{ padding: '2rem 2.5rem', background: 'var(--bg2)', border: '1px solid rgba(0,0,0,.07)', borderLeft: '4px solid var(--accent)' }}>
             <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--dark)', marginBottom: '.75rem' }}>Andere producten ook mogelijk</h3>
             <p style={{ color: 'var(--muted)', lineHeight: 1.75, fontSize: '.9rem', marginBottom: '1rem' }}>
               Naast T-shirts en hoodies kunnen we ook andere kledingstukken en accessoires bedrukken:
@@ -203,7 +283,7 @@ export default function ClubsPage() {
       </section>
 
       {/* HOW IT WORKS */}
-      <section style={{ padding: '5rem 2rem', background: 'var(--bg)' }}>
+      <section style={{ padding: '5rem 2rem', background: 'var(--bg2)' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
           <p className="section-label">Hoe werkt het?</p>
           <h2 className="section-title">Zo eenvoudig</h2>
@@ -215,7 +295,7 @@ export default function ClubsPage() {
               { n: '03', title: 'Goedkeuring', text: 'Je krijgt een digitaal voorbeeld ter goedkeuring voor we in productie gaan.' },
               { n: '04', title: 'Levering', text: 'Jouw kledij wordt afgeleverd of kan worden afgehaald. Levertijd: 7–14 werkdagen.' },
             ].map(step => (
-              <div key={step.n} style={{ padding: '1.75rem', background: 'var(--bg2)', border: '1px solid rgba(0,0,0,.07)' }}>
+              <div key={step.n} style={{ padding: '1.75rem', background: 'var(--bg)', border: '1px solid rgba(0,0,0,.07)' }}>
                 <div style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--accent)', opacity: .4, lineHeight: 1, marginBottom: '1rem' }}>{step.n}</div>
                 <h3 style={{ fontSize: '.95rem', fontWeight: 700, color: 'var(--dark)', marginBottom: '.5rem' }}>{step.title}</h3>
                 <p style={{ fontSize: '.85rem', color: 'var(--muted)', lineHeight: 1.7 }}>{step.text}</p>
