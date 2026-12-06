@@ -113,8 +113,26 @@ export default function HomePage() {
           <div className="cta-card dark">
             <div className="cta-card-icon">🎽</div>
             <h3>Clubs en verenigingen</h3>
-            <p>Teamkledij voor je sportclub, vriendenkring of event. Grote bestellingen, scherpe prijs.</p>
-            <Link href="/contact">Vraag een offerte</Link>
+            <p>Teamkledij voor je sportclub, vriendenkring of event. Scherpe groepsprijs vanaf 10 stuks.</p>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', margin: '0.75rem 0', fontSize: '0.82rem' }}>
+              <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.5rem' }}>
+                <span style={{ fontWeight: 700, color: '#fff' }}>T-shirt</span>
+                <span style={{ opacity: 0.6, fontSize: '0.75rem' }}>WK302 / WK3020</span>
+                <span style={{ opacity: 0.7 }}>· 180g · XS–4XL + kids</span>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.5rem' }}>
+                <span style={{ fontWeight: 700, color: '#fff' }}>Hoodie</span>
+                <span style={{ opacity: 0.6, fontSize: '0.75rem' }}>IB402</span>
+                <span style={{ opacity: 0.7 }}>· 280g · XS–4XL + kids</span>
+              </div>
+              <div style={{ opacity: 0.6, marginTop: '0.15rem' }}>
+                Ook: werkbroeken, shorten, poloshirts, zakjes, caps…
+              </div>
+            </div>
+            <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', flexWrap: 'wrap' }}>
+              <Link href="/contact">Vraag een offerte</Link>
+              <Link href="/clubs" style={{ fontSize: '0.8rem', opacity: 0.65, textDecoration: 'underline' }}>Meer info</Link>
+            </div>
           </div>
           <div className="cta-card red">
             <div className="cta-card-icon">🎁</div>
