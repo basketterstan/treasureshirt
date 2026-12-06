@@ -1845,7 +1845,7 @@ const FONTS = {block:{label:"Blok", css:"'Bebas Neue', Impact, sans-serif", k:.5
 const KINDS = {bear:"Knuffelbeer", tee:"T-shirt", kidtee:"Kinder-t-shirt", hoodie:"Hoodie", sweater:"Trui", apron:"Keukenschort", tote:"Tasje"};
 
 const S = {db:null, dl:null, canWrite:true, catalog:null, catLoaded:false, current:null, sales:[], salesLoaded:false, orders:[], cust:{name:"",email:"",make:null},
-  view:"kassa", cart:[], status:"idle", cfg:null, live:false, restored:false, confirmUndo:null, rev:0, wid:Math.random().toString(36).slice(2)};
+  view:"kassa", cart:[], status:"idle", cfg:null, live:false, restored:false, confirmUndo:null, rev:0, wid:Math.random().toString(36).slice(2), teestock:{}};
 window.__S = S;
 
 const $ = s => document.querySelector(s);
@@ -2154,6 +2154,20 @@ function voorraadHTML(){
     <div class="cols">
       <section class="panel"><div class="row"><h2 class="grow">Voorraad</h2><span class="eyebrow">Oranje = 2 of minder · rood = op</span></div>
         ${stockCards || `<div class="empty">Nog geen producten.</div>`}
+        ${(()=>{
+          const designs = (S.catalog?.products?.find(p=>p.id==='tee')?.designs||[]);
+          if(!designs.length) return "";
+          const rows = designs.map(d=>{
+            const av = Number(S.teestock[d.id]?.adult??0), kv = Number(S.teestock[d.id]?.kids??0);
+            const dis = !S.canWrite?"disabled":"";
+            const mk = (f,v) => `<div class="stepper"><button data-act="teestockadj" data-id="${esc(d.id)}" data-f="${f}" data-d="-1" ${dis}>−</button><input type="number" min="0" data-act="teestock" data-id="${esc(d.id)}" data-f="${f}" value="${v}" aria-label="${esc(d.name)} ${f}" ${dis}><button data-act="teestockadj" data-id="${esc(d.id)}" data-f="${f}" data-d="1" ${dis}>+</button></div>`;
+            return `<tr><th scope="row" style="text-align:left;font-weight:400">${esc(d.name)}</th><td style="text-align:center">${mk("adult",av)}</td><td style="text-align:center">${mk("kids",kv)}</td></tr>`;
+          }).join("");
+          const totA = designs.reduce((s,d)=>s+Number(S.teestock[d.id]?.adult??0),0);
+          const totK = designs.reduce((s,d)=>s+Number(S.teestock[d.id]?.kids??0),0);
+          return `<div class="pcard" style="margin-top:16px"><div class="row"><h3 class="grow">Figuren (T-shirts)</h3><span class="eyebrow">${totA} volw · ${totK} kids</span></div>
+            <div class="tbl"><table><thead><tr><th style="text-align:left">Figuur</th><th style="text-align:center">Volwassen</th><th style="text-align:center">Kinderen</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+        })()}
         <details><summary>Product toevoegen</summary>
           <form id="addProd" style="display:flex;flex-direction:column;gap:10px;margin-top:10px">
             <label class="field"><span class="eyebrow">Naam</span><input type="text" id="np-name" required placeholder="bv. Hoodie Kerstboom"></label>
@@ -2267,6 +2281,14 @@ function newCfg(p){ const size = (p.sizes||[]).find(s=>(p.colors||[]).some(c=>(s
   const color = (p.colors||[]).find(c=>(stockOf(p,size,c)??1)>0) || (p.colors||[])[0];
   return {pid:p.id, design:((p.designs||[])[0]||{}).id||"", size, color, text:"", vinyl:["wit","naturel","creme","taupe"].includes(color)?"zwart":"wit", font:"block"}; }
 async function saveCatalog(cat){ S.catalog = cat; render(); await qCat(()=>S.db.doc("shop/catalog").set(cat)); }
+async function saveTeestock(id, adult, kids){
+  S.teestock = {...S.teestock, [id]:{adult,kids}}; render();
+  const batch = fs.batch();
+  batch.set(fs.collection('teestock').doc(id), {adult,kids});
+  batch.set(fs.collection('products').doc('tee-'+id), {stock:adult}, {merge:true});
+  batch.set(fs.collection('products').doc('kidtee-'+id), {stock:kids}, {merge:true});
+  await batch.commit();
+}
 
 document.addEventListener("click", async ev => {
   const b = ev.target.closest("[data-act]"); if(!b || b.tagName==="INPUT") return;
@@ -2298,6 +2320,7 @@ document.addEventListener("click", async ev => {
   if(a==="ordmail"){ const o=S.orders.find(x=>x._id===b.dataset.id); if(o) sendReadyMail(o); return; }
   if(a==="reset"){ if(!S.confirmReset){ S.confirmReset=true; render(); setTimeout(()=>{ if(S.confirmReset){ S.confirmReset=false; render(); } }, 8000); return; } S.confirmReset=false; await resetAll(); return; }
   if(a==="stockadj"){ const cat=clone(S.catalog), p=cat.products.find(x=>x.id===b.dataset.id); p.stock=p.stock||{}; const cur=Math.max(0,Number(p.stock[b.dataset.k]||0)); p.stock[b.dataset.k]=Math.max(0,cur+Number(b.dataset.d)); await saveCatalog(cat); return; }
+  if(a==="teestockadj"){ const id=b.dataset.id, f=b.dataset.f, cur=S.teestock[id]||{adult:0,kids:0}; const nv=Math.max(0,Number(cur[f]||0)+Number(b.dataset.d)); const upd={...cur,[f]:nv}; await saveTeestock(id,upd.adult,upd.kids); return; }
 });
 
 let typeT;
@@ -2315,6 +2338,7 @@ document.addEventListener("change", async ev => {
   if(t.id==="qrUpload" && t.files && t.files[0]){ await saveQR(t.files[0]); t.value=""; return; }
   const a = t.dataset.act; if(!a) return;
   if(a==="stock"){ const cat=clone(S.catalog), p=cat.products.find(x=>x.id===t.dataset.id); p.stock=p.stock||{}; p.stock[t.dataset.k]=Math.max(0,Math.round(Number(t.value)||0)); await saveCatalog(cat); }
+  if(a==="teestock"){ const id=t.dataset.id, f=t.dataset.f, cur=S.teestock[id]||{adult:0,kids:0}; const upd={...cur,[f]:Math.max(0,Math.round(Number(t.value)||0))}; await saveTeestock(id,upd.adult,upd.kids); }
   if(a==="pfield"){ const cat=clone(S.catalog), p=cat.products.find(x=>x.id===t.dataset.id); p[t.dataset.f]=Number(t.value)||0; await saveCatalog(cat); }
   if(a==="szfield"){ const cat=clone(S.catalog), p=cat.products.find(x=>x.id===t.dataset.id), f=t.dataset.f; p[f]=p[f]||{}; if(t.value==="") delete p[f][t.dataset.z]; else p[f][t.dataset.z]=Number(t.value)||0; await saveCatalog(cat); }
   if(a==="ccost"){ const cat=clone(S.catalog), p=cat.products.find(x=>x.id===t.dataset.id); p.costs=p.costs||{}; if(t.value==="") delete p.costs[t.dataset.c]; else p.costs[t.dataset.c]=Number(t.value)||0; await saveCatalog(cat); }
@@ -2437,6 +2461,10 @@ setView();
   db.collection("orders").onSnapshot(snap => {
     S.orders = snap.docs.map(d=>Object.assign({_id:d.id}, d.data())); updateOrdCount();
     const ae=document.activeElement; if(["bestellingen","klant","kassa"].includes(S.view) && !(ae && ae.tagName==="INPUT")) render();
+  }, ()=>{});
+  fs.collection('teestock').onSnapshot(snap => {
+    const ts={}; snap.docs.forEach(d=>{ ts[d.id]={adult:d.data().adult??0,kids:d.data().kids??0}; }); S.teestock=ts;
+    const ae=document.activeElement; if(S.view==="voorraad" && !(ae && ae.tagName==="INPUT")) render();
   }, ()=>{});
   try{ const wl = await navigator.wakeLock?.request("screen"); }catch(e){}
 })();
