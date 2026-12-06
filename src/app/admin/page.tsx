@@ -104,6 +104,24 @@ export default function AdminPage() {
     setStockSaving(null);
   };
 
+  const replaceKassaCatalog = async () => {
+    if (!confirm('Vervangt de volledige kassa-catalogus op basis van de JSON? Stock-aantallen per kleur/maat blijven bewaard.')) return;
+    const resp = await fetch('/data/kassa-catalog.json');
+    const srcCat = await resp.json();
+    const snap = await getDoc(doc(db, 'kassa_shop', 'catalog'));
+    const oldCat = snap.exists() ? snap.data() as Record<string, unknown> : {};
+    const oldProds = (oldCat.products as { id: string; stock?: Record<string, number>; price?: number; cost?: number; sizePrices?: Record<string, number>; sizeCosts?: Record<string, number>; costs?: Record<string, number> }[]) || [];
+    const oldMap = Object.fromEntries(oldProds.map(p => [p.id, p]));
+    type SrcProduct = { id: string; [key: string]: unknown };
+    const newProds = (srcCat.products as SrcProduct[]).map(np => {
+      const old = oldMap[np.id];
+      if (!old) return np;
+      return { ...np, stock: old.stock, price: old.price ?? np.price, cost: old.cost ?? np.cost, sizePrices: old.sizePrices, sizeCosts: old.sizeCosts, costs: old.costs };
+    });
+    await setDoc(doc(db, 'kassa_shop', 'catalog'), { ...oldCat, ...srcCat, products: newProds });
+    alert(`Klaar! ${newProds.length} producten bijgewerkt in de kassa.`);
+  };
+
   const syncKassaDesigns = async () => {
     if (!confirm('Voeg ontbrekende designs toe aan de kassa-catalogus? Bestaande designs blijven onaangetast.')) return;
     const resp = await fetch('/data/kassa-catalog.json');
@@ -312,6 +330,7 @@ export default function AdminPage() {
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem', paddingBottom: '.75rem', borderBottom: '1px solid rgba(201,168,76,.15)' }}>
               <h2 style={{ fontSize: '1rem', letterSpacing: '.2em', textTransform: 'uppercase', fontWeight: 400 }}>Producten</h2>
               <div style={{ display: 'flex', gap: '.75rem' }}>
+                <button className="btn" style={{ padding: '.6rem 1.4rem', fontSize: '.7rem', border: '1px solid rgba(201,168,76,.4)', color: 'var(--gold)' }} onClick={replaceKassaCatalog}>⟳ Vervang kassa-catalog</button>
                 <button className="btn" style={{ padding: '.6rem 1.4rem', fontSize: '.7rem', border: '1px solid rgba(201,168,76,.4)', color: 'var(--gold)' }} onClick={syncKassaDesigns}>↑ Sync designs naar kassa</button>
                 <button className="btn" style={{ padding: '.6rem 1.4rem', fontSize: '.7rem', border: '1px solid rgba(201,168,76,.4)', color: 'var(--gold)' }} onClick={importFromCatalog}>↓ Importeer kassa-producten</button>
                 <button className="btn btn-filled" style={{ padding: '.6rem 1.4rem', fontSize: '.7rem' }} onClick={() => { setEditProduct({}); setModal('add'); }}>+ Nieuw Product</button>
