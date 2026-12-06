@@ -1,14 +1,47 @@
-import { Metadata } from 'next';
+'use client';
+
 import Link from 'next/link';
+import { useState } from 'react';
 
-export const metadata: Metadata = { title: 'Clubs & Verenigingen — Treasureshirt' };
+const WK3020_COLORS = [
+  { key: 'WHITE-NAVY',               label: 'Wit / Navy' },
+  { key: 'OXFORDGREY-BLACK',         label: 'Grijs / Zwart' },
+  { key: 'BLACK-KELLYGREEN',         label: 'Zwart / Groen' },
+  { key: 'BLACK-RED',                label: 'Zwart / Rood' },
+  { key: 'BLACK-ORANGE',             label: 'Zwart / Oranje' },
+  { key: 'BLACK-YELLOW',             label: 'Zwart / Geel' },
+  { key: 'BLACK-SILVER',             label: 'Zwart / Zilver' },
+  { key: 'NAVY-LIGHTROYALBLUE',      label: 'Navy / Royal blauw' },
+  { key: 'NAVY-SILVER',              label: 'Navy / Zilver' },
+  { key: 'NAVY-FLUORESCENTORANGE',   label: 'Navy / Fluo oranje' },
+  { key: 'NAVY-FLUORESCENTYELLOW',   label: 'Navy / Fluo geel' },
+];
 
-const TSHIRT_COLORS = ['Wit', 'Zwart', 'Navy', 'Royal blauw', 'Rood', 'Groen', 'Grijs', 'Oranje', 'Bordeaux', 'Geel'];
+const SWATCH_COLORS: Record<string, [string, string]> = {
+  'WHITE-NAVY':             ['#f5f5f5', '#1a2a4a'],
+  'OXFORDGREY-BLACK':       ['#8a8a8a', '#111'],
+  'BLACK-KELLYGREEN':       ['#111', '#2e8b57'],
+  'BLACK-RED':              ['#111', '#c0392b'],
+  'BLACK-ORANGE':           ['#111', '#e67e22'],
+  'BLACK-YELLOW':           ['#111', '#f1c40f'],
+  'BLACK-SILVER':           ['#111', '#bdc3c7'],
+  'NAVY-LIGHTROYALBLUE':    ['#1a2a4a', '#4169e1'],
+  'NAVY-SILVER':            ['#1a2a4a', '#bdc3c7'],
+  'NAVY-FLUORESCENTORANGE': ['#1a2a4a', '#ff6600'],
+  'NAVY-FLUORESCENTYELLOW': ['#1a2a4a', '#ccff00'],
+};
+
+const SIZES_ADULT = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL', '4XL'];
+const SIZES_KIDS  = ['3-4j', '5-6j', '7-8j', '9-11j', '12-14j'];
 const HOODIE_COLORS = ['Zwart', 'Navy', 'Grijs', 'Rood', 'Royal blauw', 'Groen', 'Bordeaux', 'Wit'];
-const SIZES_ADULT   = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL', '4XL'];
-const SIZES_KIDS    = ['3-4j', '5-6j', '7-8j', '9-11j', '12-14j'];
 
 export default function ClubsPage() {
+  const [activeColor, setActiveColor] = useState('WHITE-NAVY');
+  const [activeView, setActiveView] = useState<'front' | 'back' | 'slim'>('front');
+
+  const imgSuffix = activeView === 'back' ? '-B' : activeView === 'slim' ? '-S' : '';
+  const imgSrc = `/images/wk3020/HD_PS_WK3020${imgSuffix}_${activeColor}.jpg`;
+
   return (
     <>
       {/* HERO */}
@@ -30,111 +63,133 @@ export default function ClubsPage() {
         </div>
       </section>
 
-      {/* PRODUCTS */}
+      {/* T-SHIRT SECTION */}
       <section style={{ background: 'var(--bg2)', padding: '5rem 2rem' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-          <p className="section-label">Ons gamma</p>
-          <h2 className="section-title">Beschikbare kledingstukken</h2>
+          <p className="section-label">T-shirt</p>
+          <h2 className="section-title">WK302 / WK3020</h2>
           <div className="divider" />
           <p style={{ color: 'var(--muted)', marginTop: '1rem', marginBottom: '3rem', maxWidth: '580px', lineHeight: 1.75 }}>
-            Hieronder vind je onze standaardmodellen voor clubkledij. Jouw logo of ontwerp wordt er rechtstreeks op geperst — volledig kleurecht en wasbestendig.
+            Klassiek unisex T-shirt in 100% ringgesponnen katoen (180g/m²). Verstevigde halsband, dubbele naad aan mouwen en zoom. Jouw logo of ontwerp wordt er rechtstreeks op geperst — volledig kleurecht en wasbestendig.
           </p>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '2rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '3rem', alignItems: 'start' }}>
 
-            {/* T-SHIRT WK302 */}
-            <div className="club-product-card">
-              <div className="club-product-img dark-card" style={{ fontSize: '5rem', display: 'flex', alignItems: 'center', justifyContent: 'center', height: '220px' }}>
-                👕
+            {/* Photo + view toggle */}
+            <div>
+              <div style={{ position: 'relative', background: '#f0f0f0', borderRadius: '4px', overflow: 'hidden', aspectRatio: '4/5' }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={imgSrc}
+                  alt={`WK3020 ${activeColor}`}
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                />
               </div>
-              <div className="club-product-info">
-                <div style={{ display: 'flex', alignItems: 'baseline', gap: '.75rem', marginBottom: '.5rem' }}>
-                  <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--dark)' }}>T-shirt</h3>
-                  <span style={{ fontSize: '.75rem', background: 'var(--accent)', color: '#fff', padding: '.15rem .6rem', borderRadius: '2px', letterSpacing: '.05em', fontWeight: 600 }}>WK302 / WK3020</span>
-                </div>
-                <p style={{ color: 'var(--muted)', fontSize: '.9rem', lineHeight: 1.7, marginBottom: '1.25rem' }}>
-                  Klassiek unisex T-shirt in 100% ringgesponnen katoen (180g/m²). Verstevigde halsband, dubbele naad aan mouwen en zoom. Ideaal voor sportclubs, events en teamoutfits.
-                </p>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '.75rem', fontSize: '.82rem' }}>
-                  <div>
-                    <p style={{ fontWeight: 600, color: 'var(--dark)', marginBottom: '.3rem' }}>Maten volwassenen</p>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.3rem' }}>
-                      {SIZES_ADULT.map(s => (
-                        <span key={s} style={{ padding: '.2rem .5rem', border: '1px solid rgba(0,0,0,.12)', borderRadius: '3px', fontSize: '.75rem', color: 'var(--muted)' }}>{s}</span>
-                      ))}
-                    </div>
-                  </div>
-                  <div>
-                    <p style={{ fontWeight: 600, color: 'var(--dark)', marginBottom: '.3rem' }}>Maten kinderen</p>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.3rem' }}>
-                      {SIZES_KIDS.map(s => (
-                        <span key={s} style={{ padding: '.2rem .5rem', border: '1px solid rgba(0,0,0,.12)', borderRadius: '3px', fontSize: '.75rem', color: 'var(--muted)' }}>{s}</span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-                <div style={{ marginTop: '1rem' }}>
-                  <p style={{ fontWeight: 600, color: 'var(--dark)', marginBottom: '.5rem', fontSize: '.82rem' }}>Beschikbare kleuren</p>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.3rem' }}>
-                    {TSHIRT_COLORS.map(c => (
-                      <span key={c} style={{ padding: '.2rem .6rem', background: 'rgba(0,0,0,.05)', borderRadius: '3px', fontSize: '.75rem', color: 'var(--muted)' }}>{c}</span>
-                    ))}
-                    <span style={{ padding: '.2rem .6rem', background: 'rgba(0,0,0,.05)', borderRadius: '3px', fontSize: '.75rem', color: 'var(--muted)' }}>+ meer</span>
-                  </div>
-                </div>
+              {/* View toggle */}
+              <div style={{ display: 'flex', gap: '.5rem', marginTop: '.75rem' }}>
+                {(['front', 'slim', 'back'] as const).map(v => (
+                  <button
+                    key={v}
+                    onClick={() => setActiveView(v)}
+                    style={{
+                      padding: '.35rem .85rem', fontSize: '.78rem', cursor: 'pointer', border: '1px solid rgba(0,0,0,.15)',
+                      borderRadius: '3px', fontWeight: activeView === v ? 700 : 400,
+                      background: activeView === v ? 'var(--dark)' : 'transparent',
+                      color: activeView === v ? '#fff' : 'var(--muted)',
+                    }}
+                  >
+                    {v === 'front' ? 'Voorzijde' : v === 'back' ? 'Achterzijde' : 'Slim fit'}
+                  </button>
+                ))}
               </div>
             </div>
 
-            {/* HOODIE IB402 */}
-            <div className="club-product-card">
-              <div className="club-product-img red-card" style={{ fontSize: '5rem', display: 'flex', alignItems: 'center', justifyContent: 'center', height: '220px' }}>
-                🧥
+            {/* Color + size info */}
+            <div>
+              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--dark)', marginBottom: '.75rem' }}>Kleurcombo&apos;s</h3>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.5rem', marginBottom: '2rem' }}>
+                {WK3020_COLORS.map(c => {
+                  const [c1, c2] = SWATCH_COLORS[c.key] ?? ['#999', '#333'];
+                  return (
+                    <button
+                      key={c.key}
+                      title={c.label}
+                      onClick={() => setActiveColor(c.key)}
+                      style={{
+                        width: '32px', height: '32px', borderRadius: '50%', cursor: 'pointer', padding: 0,
+                        background: `linear-gradient(135deg, ${c1} 50%, ${c2} 50%)`,
+                        border: activeColor === c.key ? '3px solid var(--accent)' : '2px solid rgba(0,0,0,.12)',
+                        outline: 'none',
+                      }}
+                    />
+                  );
+                })}
               </div>
-              <div className="club-product-info">
-                <div style={{ display: 'flex', alignItems: 'baseline', gap: '.75rem', marginBottom: '.5rem' }}>
-                  <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--dark)' }}>Hoodie</h3>
-                  <span style={{ fontSize: '.75rem', background: 'var(--accent)', color: '#fff', padding: '.15rem .6rem', borderRadius: '2px', letterSpacing: '.05em', fontWeight: 600 }}>IB402</span>
-                </div>
-                <p style={{ color: 'var(--muted)', fontSize: '.9rem', lineHeight: 1.7, marginBottom: '1.25rem' }}>
-                  Comfortabele unisex hoodie met grote kangoeroezak en verstelbare capuchon. 80% katoen / 20% polyester (280g/m²). Strak silhouet, ideaal voor clubs en verenigingen die iets warmer willen uitpakken.
-                </p>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '.75rem', fontSize: '.82rem' }}>
-                  <div>
-                    <p style={{ fontWeight: 600, color: 'var(--dark)', marginBottom: '.3rem' }}>Maten volwassenen</p>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.3rem' }}>
-                      {SIZES_ADULT.map(s => (
-                        <span key={s} style={{ padding: '.2rem .5rem', border: '1px solid rgba(0,0,0,.12)', borderRadius: '3px', fontSize: '.75rem', color: 'var(--muted)' }}>{s}</span>
-                      ))}
-                    </div>
-                  </div>
-                  <div>
-                    <p style={{ fontWeight: 600, color: 'var(--dark)', marginBottom: '.3rem' }}>Maten kinderen</p>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.3rem' }}>
-                      {SIZES_KIDS.map(s => (
-                        <span key={s} style={{ padding: '.2rem .5rem', border: '1px solid rgba(0,0,0,.12)', borderRadius: '3px', fontSize: '.75rem', color: 'var(--muted)' }}>{s}</span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-                <div style={{ marginTop: '1rem' }}>
-                  <p style={{ fontWeight: 600, color: 'var(--dark)', marginBottom: '.5rem', fontSize: '.82rem' }}>Beschikbare kleuren</p>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.3rem' }}>
-                    {HOODIE_COLORS.map(c => (
-                      <span key={c} style={{ padding: '.2rem .6rem', background: 'rgba(0,0,0,.05)', borderRadius: '3px', fontSize: '.75rem', color: 'var(--muted)' }}>{c}</span>
-                    ))}
-                    <span style={{ padding: '.2rem .6rem', background: 'rgba(0,0,0,.05)', borderRadius: '3px', fontSize: '.75rem', color: 'var(--muted)' }}>+ meer</span>
-                  </div>
-                </div>
+              <p style={{ fontSize: '.85rem', color: 'var(--muted)', marginBottom: '1.5rem' }}>
+                Geselecteerd: <strong style={{ color: 'var(--dark)' }}>{WK3020_COLORS.find(c => c.key === activeColor)?.label}</strong>
+              </p>
+
+              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--dark)', marginBottom: '.5rem' }}>Maten volwassenen</h3>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.3rem', marginBottom: '1.25rem' }}>
+                {SIZES_ADULT.map(s => (
+                  <span key={s} style={{ padding: '.2rem .5rem', border: '1px solid rgba(0,0,0,.12)', borderRadius: '3px', fontSize: '.78rem', color: 'var(--muted)' }}>{s}</span>
+                ))}
+              </div>
+              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--dark)', marginBottom: '.5rem' }}>Maten kinderen</h3>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.3rem', marginBottom: '2rem' }}>
+                {SIZES_KIDS.map(s => (
+                  <span key={s} style={{ padding: '.2rem .5rem', border: '1px solid rgba(0,0,0,.12)', borderRadius: '3px', fontSize: '.78rem', color: 'var(--muted)' }}>{s}</span>
+                ))}
+              </div>
+
+              <div style={{ padding: '1.25rem', background: 'var(--bg)', border: '1px solid rgba(0,0,0,.07)', borderLeft: '4px solid var(--accent)', fontSize: '.85rem', lineHeight: 1.7, color: 'var(--muted)' }}>
+                <strong style={{ color: 'var(--dark)' }}>Jouw druk erop?</strong><br />
+                Stuur ons je logo of ontwerp — wij persen het er kleurecht op. Geen minimum voor navraag, scherpe prijs vanaf 10 stuks.
               </div>
             </div>
-
           </div>
+        </div>
+      </section>
 
-          {/* OTHER PRODUCTS */}
-          <div style={{ marginTop: '3rem', padding: '2rem 2.5rem', background: 'var(--bg)', border: '1px solid rgba(0,0,0,.07)', borderLeft: '4px solid var(--accent)' }}>
+      {/* HOODIE SECTION */}
+      <section style={{ background: 'var(--bg)', padding: '5rem 2rem' }}>
+        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+          <p className="section-label">Hoodie</p>
+          <h2 className="section-title">IB402</h2>
+          <div className="divider" />
+          <p style={{ color: 'var(--muted)', marginTop: '1rem', marginBottom: '3rem', maxWidth: '580px', lineHeight: 1.75 }}>
+            Comfortabele unisex hoodie met grote kangoeroezak en verstelbare capuchon. 80% katoen / 20% polyester (280g/m²). Strak silhouet, ideaal voor clubs en verenigingen die iets warmer willen uitpakken.
+          </p>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem' }}>
+            <div style={{ padding: '2rem', background: 'var(--bg2)', border: '1px solid rgba(0,0,0,.07)' }}>
+              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--dark)', marginBottom: '.75rem' }}>Beschikbare kleuren</h3>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.4rem', marginBottom: '1.5rem' }}>
+                {HOODIE_COLORS.map(c => (
+                  <span key={c} style={{ padding: '.3rem .75rem', background: 'rgba(0,0,0,.05)', borderRadius: '3px', fontSize: '.8rem', color: 'var(--muted)' }}>{c}</span>
+                ))}
+                <span style={{ padding: '.3rem .75rem', background: 'rgba(0,0,0,.05)', borderRadius: '3px', fontSize: '.8rem', color: 'var(--muted)' }}>+ meer</span>
+              </div>
+              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--dark)', marginBottom: '.5rem' }}>Maten</h3>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.3rem' }}>
+                {[...SIZES_ADULT, ...SIZES_KIDS].map(s => (
+                  <span key={s} style={{ padding: '.2rem .5rem', border: '1px solid rgba(0,0,0,.12)', borderRadius: '3px', fontSize: '.78rem', color: 'var(--muted)' }}>{s}</span>
+                ))}
+              </div>
+            </div>
+            <div style={{ padding: '2rem', background: 'var(--bg2)', border: '1px solid rgba(0,0,0,.07)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '6rem', minHeight: '200px' }}>
+              🧥
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* OTHER PRODUCTS */}
+      <section style={{ background: 'var(--bg2)', padding: '3rem 2rem' }}>
+        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+          <div style={{ padding: '2rem 2.5rem', background: 'var(--bg)', border: '1px solid rgba(0,0,0,.07)', borderLeft: '4px solid var(--accent)' }}>
             <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--dark)', marginBottom: '.75rem' }}>Andere producten ook mogelijk</h3>
             <p style={{ color: 'var(--muted)', lineHeight: 1.75, fontSize: '.9rem', marginBottom: '1rem' }}>
-              Naast T-shirts en hoodies kunnen we ook andere kledingstukken en accessoires bedrukken. Neem contact op voor de mogelijkheden:
+              Naast T-shirts en hoodies kunnen we ook andere kledingstukken en accessoires bedrukken:
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.5rem' }}>
               {['Werkbroeken', 'Shorten', 'Poloshirts', 'Sweaters', 'Softshells', 'Fleeces', 'Vesten', 'Zakjes / tassen', 'Schorten', 'Caps', 'Mutsen', 'Sokken'].map(item => (
