@@ -28,7 +28,22 @@ interface Order {
   shippingAddress?: { line1?: string; postal_code?: string; city?: string; name?: string };
 }
 
-type Tab = 'products' | 'orders';
+type Tab = 'products' | 'orders' | 'stock';
+
+const TEE_DESIGNS = [
+  { id: 'gluhwein',    name: 'Team Glühwein' },
+  { id: 'goede-smaak', name: 'Goede smaak' },
+  { id: 'ikpiek',      name: 'Ik piek met kerst' },
+  { id: 'kerstclub',   name: 'Kerstclub' },
+  { id: 'kerstmodus',  name: 'Kerstmodus aan' },
+  { id: 'kerstwarmer', name: 'Jij maakt kerst warmer' },
+  { id: 'kerstzin',    name: 'Kerstzin' },
+  { id: 'koekje',      name: 'Koekje erbij?' },
+  { id: 'lieve',       name: 'Lieve kerstman' },
+  { id: 'stillenacht', name: 'Stille nacht?' },
+  { id: 'warm',        name: 'Koud weer' },
+  { id: 'hohoho',      name: 'Ho ho ho maar' },
+];
 
 const SIZES = ['XS','S','M','L','XL','XXL'];
 const CATEGORIES = ['T-Shirts','Hoodies','Accessoires'];
@@ -44,6 +59,9 @@ export default function AdminPage() {
   const [catFilter, setCatFilter] = useState('Alles');
   const [orderFilter, setOrderFilter] = useState('Alles');
   const [tab, setTab] = useState<Tab>('products');
+  const [teeStock, setTeeStock] = useState<Record<string, { adult: number; kids: number }>>({});
+  const [stockEdits, setStockEdits] = useState<Record<string, { adult: number; kids: number }>>({});
+  const [stockSaving, setStockSaving] = useState<string | null>(null);
 
   const [modal, setModal] = useState<'add' | 'edit' | null>(null);
   const [editProduct, setEditProduct] = useState<Partial<Product>>({});
@@ -65,6 +83,25 @@ export default function AdminPage() {
     const q = query(collection(db, 'orders'), orderBy('createdAt', 'desc'));
     return onSnapshot(q, snap => setOrders(snap.docs.map(d => ({ id: d.id, ...d.data() } as Order))));
   }, [loggedIn]);
+
+  useEffect(() => {
+    if (!loggedIn) return;
+    return onSnapshot(collection(db, 'teestock'), snap => {
+      const s: Record<string, { adult: number; kids: number }> = {};
+      snap.docs.forEach(d => { s[d.id] = { adult: d.data().adult ?? 0, kids: d.data().kids ?? 0 }; });
+      setTeeStock(s);
+    });
+  }, [loggedIn]);
+
+  const saveTeeStock = async (designId: string, adult: number, kids: number) => {
+    setStockSaving(designId);
+    const batch = writeBatch(db);
+    batch.set(doc(db, 'teestock', designId), { adult, kids });
+    batch.set(doc(db, 'products', `tee-${designId}`), { stock: adult }, { merge: true });
+    batch.set(doc(db, 'products', `kidtee-${designId}`), { stock: kids }, { merge: true });
+    await batch.commit();
+    setStockSaving(null);
+  };
 
   const importFromCatalog = async () => {
     if (!confirm('Importeer alle kassa-producten naar de webshop? Bestaande producten worden overschreven.')) return;
@@ -225,9 +262,9 @@ export default function AdminPage() {
       <div style={{ background: 'var(--dark-gray)', borderBottom: '1px solid rgba(201,168,76,.2)', padding: '0 2rem', height: '60px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', position: 'sticky', top: 0, zIndex: 50 }}>
         <span style={{ fontSize: '1rem', letterSpacing: '.3em', textTransform: 'uppercase', color: 'var(--gold)' }}>Admin</span>
         <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center' }}>
-          {(['products', 'orders'] as Tab[]).map(t => (
+          {(['products', 'orders', 'stock'] as Tab[]).map(t => (
             <button key={t} onClick={() => setTab(t)} style={{ background: 'none', border: 'none', fontFamily: 'inherit', fontSize: '.7rem', letterSpacing: '.2em', textTransform: 'uppercase', cursor: 'pointer', color: tab === t ? 'var(--gold)' : 'var(--gray)', borderBottom: tab === t ? '1px solid var(--gold)' : '1px solid transparent', paddingBottom: '2px' }}>
-              {t === 'products' ? 'Producten' : <>Bestellingen{newOrdersCount > 0 && <span style={{ background: '#e74c3c', color: '#fff', fontSize: '.6rem', padding: '.1rem .4rem', borderRadius: '50%', marginLeft: '.3rem' }}>{newOrdersCount}</span>}</>}
+              {t === 'products' ? 'Producten' : t === 'stock' ? 'T-shirt Stock' : <>Bestellingen{newOrdersCount > 0 && <span style={{ background: '#e74c3c', color: '#fff', fontSize: '.6rem', padding: '.1rem .4rem', borderRadius: '50%', marginLeft: '.3rem' }}>{newOrdersCount}</span>}</>}
             </button>
           ))}
           <button onClick={handleLogout} style={{ background: 'transparent', border: '1px solid rgba(201,168,76,.3)', color: 'var(--gray)', padding: '.4rem 1rem', fontFamily: 'inherit', fontSize: '.65rem', letterSpacing: '.2em', textTransform: 'uppercase', cursor: 'pointer' }}>
@@ -350,6 +387,81 @@ export default function AdminPage() {
             </div>
           </>
         )}
+
+        {tab === 'stock' && (() => {
+          const totalAdult = TEE_DESIGNS.reduce((s, d) => s + (stockEdits[d.id]?.adult ?? teeStock[d.id]?.adult ?? 0), 0);
+          const totalKids  = TEE_DESIGNS.reduce((s, d) => s + (stockEdits[d.id]?.kids  ?? teeStock[d.id]?.kids  ?? 0), 0);
+          return (
+            <>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem', paddingBottom: '.75rem', borderBottom: '1px solid rgba(201,168,76,.15)' }}>
+                <h2 style={{ fontSize: '1rem', letterSpacing: '.2em', textTransform: 'uppercase', fontWeight: 400 }}>T-shirt Stock</h2>
+                <div style={{ display: 'flex', gap: '2rem' }}>
+                  <div style={{ textAlign: 'right' }}>
+                    <div style={{ fontSize: '1.6rem', color: 'var(--gold)', fontWeight: 300 }}>{totalAdult}</div>
+                    <div style={{ fontSize: '.6rem', color: 'var(--gray)', letterSpacing: '.2em', textTransform: 'uppercase' }}>Volwassen</div>
+                  </div>
+                  <div style={{ textAlign: 'right' }}>
+                    <div style={{ fontSize: '1.6rem', color: 'var(--gold)', fontWeight: 300 }}>{totalKids}</div>
+                    <div style={{ fontSize: '.6rem', color: 'var(--gray)', letterSpacing: '.2em', textTransform: 'uppercase' }}>Kinderen</div>
+                  </div>
+                </div>
+              </div>
+
+              <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '3rem' }}>
+                <thead>
+                  <tr>
+                    {['Figuur / Design', 'Volwassen', 'Kinderen', ''].map(h => (
+                      <th key={h} style={{ textAlign: 'left', fontSize: '.6rem', letterSpacing: '.3em', textTransform: 'uppercase', color: 'var(--gray)', padding: '.75rem 1rem', borderBottom: '1px solid rgba(201,168,76,.15)', fontWeight: 400 }}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {TEE_DESIGNS.map(d => {
+                    const adult = stockEdits[d.id]?.adult ?? teeStock[d.id]?.adult ?? 0;
+                    const kids  = stockEdits[d.id]?.kids  ?? teeStock[d.id]?.kids  ?? 0;
+                    const dirty = stockEdits[d.id] !== undefined;
+                    const saving = stockSaving === d.id;
+                    return (
+                      <tr key={d.id}>
+                        <td style={{ padding: '1rem', borderBottom: '1px solid rgba(255,255,255,.05)', fontSize: '.9rem', letterSpacing: '.05em' }}>{d.name}</td>
+                        <td style={{ padding: '1rem', borderBottom: '1px solid rgba(255,255,255,.05)' }}>
+                          <input
+                            type="number"
+                            min={0}
+                            value={adult}
+                            onChange={e => setStockEdits(prev => ({ ...prev, [d.id]: { adult: parseInt(e.target.value) || 0, kids: prev[d.id]?.kids ?? teeStock[d.id]?.kids ?? 0 } }))}
+                            style={{ width: '80px', background: 'var(--black)', border: '1px solid rgba(201,168,76,.3)', color: 'var(--white)', fontFamily: 'inherit', fontSize: '.9rem', padding: '.4rem .6rem', outline: 'none', textAlign: 'center' }}
+                          />
+                        </td>
+                        <td style={{ padding: '1rem', borderBottom: '1px solid rgba(255,255,255,.05)' }}>
+                          <input
+                            type="number"
+                            min={0}
+                            value={kids}
+                            onChange={e => setStockEdits(prev => ({ ...prev, [d.id]: { adult: prev[d.id]?.adult ?? teeStock[d.id]?.adult ?? 0, kids: parseInt(e.target.value) || 0 } }))}
+                            style={{ width: '80px', background: 'var(--black)', border: '1px solid rgba(201,168,76,.3)', color: 'var(--white)', fontFamily: 'inherit', fontSize: '.9rem', padding: '.4rem .6rem', outline: 'none', textAlign: 'center' }}
+                          />
+                        </td>
+                        <td style={{ padding: '1rem', borderBottom: '1px solid rgba(255,255,255,.05)' }}>
+                          <button
+                            disabled={saving || !dirty}
+                            onClick={async () => {
+                              await saveTeeStock(d.id, adult, kids);
+                              setStockEdits(prev => { const n = { ...prev }; delete n[d.id]; return n; });
+                            }}
+                            style={{ background: dirty ? 'var(--gold)' : 'transparent', border: `1px solid ${dirty ? 'var(--gold)' : 'rgba(201,168,76,.2)'}`, color: dirty ? 'var(--black)' : 'var(--gray)', padding: '.4rem 1rem', fontFamily: 'inherit', fontSize: '.65rem', letterSpacing: '.2em', textTransform: 'uppercase', cursor: dirty ? 'pointer' : 'default', opacity: saving ? 0.5 : 1, fontWeight: dirty ? 700 : 400 }}
+                          >
+                            {saving ? '…' : 'Sla op'}
+                          </button>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </>
+          );
+        })()}
       </div>
 
       {/* Product Modal */}
