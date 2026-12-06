@@ -7,69 +7,66 @@ import { useState } from 'react';
 const WK302_COLORS = [
   { key: 'WHITE',       label: 'Wit',          hex: '#f5f5f5' },
   { key: 'BLACK',       label: 'Zwart',         hex: '#111111' },
-  { key: 'NAVY',        label: 'Navy',           hex: '#1a2a4a' },
-  { key: 'ROYALBLUE',   label: 'Royal blauw',   hex: '#4169e1' },
-  { key: 'RED',         label: 'Rood',           hex: '#c0392b' },
-  { key: 'FORESTGREEN', label: 'Groen',          hex: '#2e6b3e' },
-  { key: 'OXFORDGREY',  label: 'Oxford grijs',  hex: '#6b6b6b' },
-  { key: 'DARKGREY',    label: 'Donker grijs',  hex: '#3d3d3d' },
+  { key: 'NAVY',        label: 'Navy',           hex: '#292e38' },
+  { key: 'ROYALBLUE',   label: 'Royal blauw',   hex: '#213b7f' },
+  { key: 'RED',         label: 'Rood',           hex: '#c32036' },
+  { key: 'FORESTGREEN', label: 'Forest Green',  hex: '#313c34' },
+  { key: 'OXFORDGREY',  label: 'Oxford Grijs',  hex: '#6b6b6b' },
+  { key: 'DARKGREY',    label: 'Donker Grijs',  hex: '#3f3c3c' },
 ];
 
 // WK3020
 const WK3020_COLORS = [
   { key: 'WHITE-NAVY',               label: 'Wit / Navy' },
-  { key: 'OXFORDGREY-BLACK',         label: 'Grijs / Zwart' },
-  { key: 'BLACK-KELLYGREEN',         label: 'Zwart / Groen' },
+  { key: 'OXFORDGREY-BLACK',         label: 'Oxford Grijs / Zwart' },
+  { key: 'BLACK-KELLYGREEN',         label: 'Zwart / Kelly Green' },
   { key: 'BLACK-RED',                label: 'Zwart / Rood' },
   { key: 'BLACK-ORANGE',             label: 'Zwart / Oranje' },
   { key: 'BLACK-YELLOW',             label: 'Zwart / Geel' },
   { key: 'BLACK-SILVER',             label: 'Zwart / Zilver' },
-  { key: 'NAVY-LIGHTROYALBLUE',      label: 'Navy / Royal blauw' },
+  { key: 'NAVY-LIGHTROYALBLUE',      label: 'Navy / Light Royal Blue' },
   { key: 'NAVY-SILVER',              label: 'Navy / Zilver' },
-  { key: 'NAVY-FLUORESCENTORANGE',   label: 'Navy / Fluo oranje' },
-  { key: 'NAVY-FLUORESCENTYELLOW',   label: 'Navy / Fluo geel' },
+  { key: 'NAVY-FLUORESCENTORANGE',   label: 'Navy / Fluo Oranje' },
+  { key: 'NAVY-FLUORESCENTYELLOW',   label: 'Navy / Fluo Geel' },
 ];
 const WK3020_SWATCH: Record<string, [string, string]> = {
-  'WHITE-NAVY':             ['#f5f5f5', '#1a2a4a'],
+  'WHITE-NAVY':             ['#f5f5f5', '#292e38'],
   'OXFORDGREY-BLACK':       ['#8a8a8a', '#111'],
-  'BLACK-KELLYGREEN':       ['#111', '#2e8b57'],
-  'BLACK-RED':              ['#111', '#c0392b'],
-  'BLACK-ORANGE':           ['#111', '#e67e22'],
-  'BLACK-YELLOW':           ['#111', '#f1c40f'],
-  'BLACK-SILVER':           ['#111', '#bdc3c7'],
-  'NAVY-LIGHTROYALBLUE':    ['#1a2a4a', '#4169e1'],
-  'NAVY-SILVER':            ['#1a2a4a', '#bdc3c7'],
-  'NAVY-FLUORESCENTORANGE': ['#1a2a4a', '#ff6600'],
-  'NAVY-FLUORESCENTYELLOW': ['#1a2a4a', '#ccff00'],
+  'BLACK-KELLYGREEN':       ['#111', '#00694a'],
+  'BLACK-RED':              ['#111', '#c32036'],
+  'BLACK-ORANGE':           ['#111', '#fc6b10'],
+  'BLACK-YELLOW':           ['#111', '#feba24'],
+  'BLACK-SILVER':           ['#111', '#7e8080'],
+  'NAVY-LIGHTROYALBLUE':    ['#292e38', '#355f97'],
+  'NAVY-SILVER':            ['#292e38', '#7e8080'],
+  'NAVY-FLUORESCENTORANGE': ['#292e38', '#f7572a'],
+  'NAVY-FLUORESCENTYELLOW': ['#292e38', '#ccff00'],
 };
 
 // PA4050
 const PA4050_COLORS = [
-  { key: 'WHITE-BLACK',           label: 'Wit / Zwart',         c1: '#f5f5f5', c2: '#111' },
-  { key: 'BLACK-WHITE',           label: 'Zwart / Wit',         c1: '#111',    c2: '#f5f5f5' },
-  { key: 'NAVY-WHITE',            label: 'Navy / Wit',          c1: '#1a2a4a', c2: '#f5f5f5' },
-  { key: 'SPORTYROYALBLUE-WHITE', label: 'Royal blauw / Wit',   c1: '#4169e1', c2: '#f5f5f5' },
-  { key: 'SPORTYRED-WHITE',       label: 'Rood / Wit',          c1: '#c0392b', c2: '#f5f5f5' },
-  { key: 'DARKGREEN-WHITE',       label: 'Groen / Wit',         c1: '#2e6b3e', c2: '#f5f5f5' },
-  { key: 'SPORTYYELLOW-BLACK',    label: 'Geel / Zwart',        c1: '#f1c40f', c2: '#111' },
+  { key: 'WHITE-BLACK',           label: 'Wit / Zwart',           c1: '#f5f5f5', c2: '#111' },
+  { key: 'BLACK-WHITE',           label: 'Zwart / Wit',           c1: '#111',    c2: '#f5f5f5' },
+  { key: 'NAVY-WHITE',            label: 'Navy / Wit',            c1: '#292e38', c2: '#f5f5f5' },
+  { key: 'SPORTYROYALBLUE-WHITE', label: 'Sporty Royal Blue / Wit', c1: '#0460a0', c2: '#f5f5f5' },
+  { key: 'SPORTYRED-WHITE',       label: 'Sporty Rood / Wit',     c1: '#b5122e', c2: '#f5f5f5' },
+  { key: 'DARKGREEN-WHITE',       label: 'Dark Green / Wit',      c1: '#005243', c2: '#f5f5f5' },
+  { key: 'SPORTYYELLOW-BLACK',    label: 'Sporty Geel / Zwart',   c1: '#f7b90d', c2: '#111' },
 ];
 
 // IB402
 const IB402_COLORS = [
   { key: 'IDEALWHITE',       label: 'Wit',          hex: '#f5f5f5' },
-  { key: 'IDEALBLACK',       label: 'Zwart',         hex: '#111111' },
-  { key: 'IDEALNAVY',        label: 'Navy',           hex: '#1a2a4a' },
-  { key: 'IDEALROYALBLUE',   label: 'Royal blauw',   hex: '#4169e1' },
-  { key: 'IDEALRED',         label: 'Rood',           hex: '#c0392b' },
-  { key: 'IDEALORANGE',      label: 'Oranje',         hex: '#e67e22' },
-  { key: 'IDEALFORESTGREEN', label: 'Groen',          hex: '#2e6b3e' },
-  { key: 'IDEALDARKGREY',    label: 'Donker grijs',  hex: '#3d3d3d' },
-  { key: 'IDEALOXFORDGREY',  label: 'Oxford grijs',  hex: '#6b6b6b' },
-  { key: 'IDEALASHHEATHER',  label: 'Ash heather',   hex: '#b0a99a' },
+  { key: 'IDEALBLACK',       label: 'Zwart',         hex: '#212122' },
+  { key: 'IDEALNAVY',        label: 'Navy',           hex: '#1f242e' },
+  { key: 'IDEALROYALBLUE',   label: 'Royal blauw',   hex: '#1f498e' },
+  { key: 'IDEALRED',         label: 'Rood',           hex: '#ba092b' },
+  { key: 'IDEALORANGE',      label: 'Oranje',         hex: '#f25d0b' },
+  { key: 'IDEALFORESTGREEN', label: 'Forest Green',  hex: '#293e30' },
+  { key: 'IDEALDARKGREY',    label: 'Donker Grijs',  hex: '#44444a' },
+  { key: 'IDEALOXFORDGREY',  label: 'Oxford Grijs',  hex: '#6b6b6b' },
+  { key: 'IDEALASHHEATHER',  label: 'Ash Heather',   hex: '#b8b2ab' },
 ];
-
-const SIZES_ADULT = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL', '4XL'];
-const SIZES_KIDS  = ['3-4j', '5-6j', '7-8j', '9-11j', '12-14j'];
 
 function PhotoViewer({ src, alt }: { src: string; alt: string }) {
   return (
@@ -96,18 +93,24 @@ function ViewToggle({ view, setView, options }: { view: string; setView: (v: str
   );
 }
 
-function SizeGrid() {
+function Specs({ rows }: { rows: [string, string][] }) {
   return (
-    <>
-      <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--dark)', marginBottom: '.5rem' }}>Maten volwassenen</h3>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.3rem', marginBottom: '1.25rem' }}>
-        {SIZES_ADULT.map(s => <span key={s} style={{ padding: '.2rem .5rem', border: '1px solid rgba(0,0,0,.12)', borderRadius: '3px', fontSize: '.78rem', color: 'var(--muted)' }}>{s}</span>)}
-      </div>
-      <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--dark)', marginBottom: '.5rem' }}>Maten kinderen</h3>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.3rem', marginBottom: '2rem' }}>
-        {SIZES_KIDS.map(s => <span key={s} style={{ padding: '.2rem .5rem', border: '1px solid rgba(0,0,0,.12)', borderRadius: '3px', fontSize: '.78rem', color: 'var(--muted)' }}>{s}</span>)}
-      </div>
-    </>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '.4rem', marginBottom: '1.5rem' }}>
+      {rows.map(([label, value]) => (
+        <div key={label} style={{ display: 'flex', gap: '.75rem', fontSize: '.83rem' }}>
+          <span style={{ color: 'var(--muted)', minWidth: '110px', flexShrink: 0 }}>{label}</span>
+          <span style={{ color: 'var(--dark)', fontWeight: 500 }}>{value}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function SizeChips({ sizes }: { sizes: string[] }) {
+  return (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.3rem', marginBottom: '1.5rem' }}>
+      {sizes.map(s => <span key={s} style={{ padding: '.2rem .5rem', border: '1px solid rgba(0,0,0,.12)', borderRadius: '3px', fontSize: '.78rem', color: 'var(--muted)' }}>{s}</span>)}
+    </div>
   );
 }
 
@@ -121,8 +124,8 @@ function OfferteBlok() {
 }
 
 export default function ClubsPage() {
-  const [wk302Color, setWk302Color]   = useState('WHITE');
-  const [wk302View,  setWk302View]    = useState('front');
+  const [wk302Color,  setWk302Color]  = useState('WHITE');
+  const [wk302View,   setWk302View]   = useState('front');
   const [wk3020Color, setWk3020Color] = useState('WHITE-NAVY');
   const [wk3020View,  setWk3020View]  = useState('front');
   const [pa4050Color, setPa4050Color] = useState('NAVY-WHITE');
@@ -130,10 +133,10 @@ export default function ClubsPage() {
   const [ib402Color,  setIb402Color]  = useState('IDEALNAVY');
   const [ib402View,   setIb402View]   = useState('front');
 
-  const wk302Src   = `/images/wk302/PS_WK302${wk302View === 'back' ? '-B' : ''}_${wk302Color}.png`;
-  const wk3020Src  = `/images/wk3020/HD_PS_WK3020${wk3020View === 'back' ? '-B' : wk3020View === 'slim' ? '-S' : ''}_${wk3020Color}.jpg`;
-  const pa4050Src  = `/images/pa4050/PS_PA4050${pa4050View === 'back' ? '-B' : ''}_${pa4050Color}.png`;
-  const ib402Src   = `/images/ib402/PS_IB402${ib402View === 'back' ? '-B' : ''}_${ib402Color}.png`;
+  const wk302Src  = `/images/wk302/PS_WK302${wk302View === 'back' ? '-B' : ''}_${wk302Color}.png`;
+  const wk3020Src = `/images/wk3020/HD_PS_WK3020${wk3020View === 'back' ? '-B' : wk3020View === 'slim' ? '-S' : ''}_${wk3020Color}.jpg`;
+  const pa4050Src = `/images/pa4050/PS_PA4050${pa4050View === 'back' ? '-B' : ''}_${pa4050Color}.png`;
+  const ib402Src  = `/images/ib402/PS_IB402${ib402View === 'back' ? '-B' : ''}_${ib402Color}.png`;
 
   return (
     <>
@@ -158,11 +161,11 @@ export default function ClubsPage() {
       {/* WK302 */}
       <section style={{ background: 'var(--bg2)', padding: '5rem 2rem' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-          <p className="section-label">T-shirt · effen</p>
+          <p className="section-label">T-shirt · effen · ecologisch</p>
           <h2 className="section-title">WK302</h2>
           <div className="divider" />
           <p style={{ color: 'var(--muted)', marginTop: '1rem', marginBottom: '3rem', maxWidth: '580px', lineHeight: 1.75 }}>
-            Klassiek unisex T-shirt in 100% ringgesponnen katoen (180g/m²). Verstevigde halsband, dubbele naad aan mouwen en zoom. Beschikbaar in 8 effen kleuren.
+            Ecologisch heren T-shirt met ronde hals. Gemaakt van biologisch katoen en gerecycled polyester. Zachte enzymbehandeling voor een perfect bedrukkingsvlak en duurzame versterkte schoudernaad.
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '3rem', alignItems: 'start' }}>
             <div>
@@ -170,20 +173,29 @@ export default function ClubsPage() {
               <ViewToggle view={wk302View} setView={setWk302View} options={[{ key: 'front', label: 'Voorzijde' }, { key: 'back', label: 'Achterzijde' }]} />
             </div>
             <div>
+              <Specs rows={[
+                ['Materiaal', '60% biologisch katoen / 40% gerecycled polyester'],
+                ['Gewicht', '160 g/m²'],
+                ['Snit', 'Rechte snit, ronde hals met 1×1 ribboord'],
+                ['Details', 'Tear-away merklabel, nektape in contrasterend oranje'],
+                ['Wassen', 'Op 60°C'],
+                ['Certificaten', 'OEKO-TEX, OCS, Recycled Polyester'],
+              ]} />
+              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--dark)', marginBottom: '.5rem' }}>Maten</h3>
+              <SizeChips sizes={['XS','S','M','L','XL','XXL','3XL','4XL','5XL','6XL','7XL','8XL']} />
               <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--dark)', marginBottom: '.75rem' }}>Kleuren</h3>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.5rem', marginBottom: '2rem' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.5rem', marginBottom: '.75rem' }}>
                 {WK302_COLORS.map(c => (
                   <button key={c.key} title={c.label} onClick={() => setWk302Color(c.key)} style={{
-                    width: '32px', height: '32px', borderRadius: '50%', cursor: 'pointer', padding: 0,
-                    background: c.hex, outline: 'none',
+                    width: '32px', height: '32px', borderRadius: '50%', cursor: 'pointer', padding: 0, outline: 'none',
+                    background: c.hex,
                     border: wk302Color === c.key ? '3px solid var(--accent)' : '2px solid rgba(0,0,0,.18)',
                   }} />
                 ))}
               </div>
-              <p style={{ fontSize: '.85rem', color: 'var(--muted)', marginBottom: '1.5rem' }}>
+              <p style={{ fontSize: '.83rem', color: 'var(--muted)', marginBottom: '1.5rem' }}>
                 Geselecteerd: <strong style={{ color: 'var(--dark)' }}>{WK302_COLORS.find(c => c.key === wk302Color)?.label}</strong>
               </p>
-              <SizeGrid />
               <OfferteBlok />
             </div>
           </div>
@@ -193,11 +205,11 @@ export default function ClubsPage() {
       {/* WK3020 */}
       <section style={{ background: 'var(--bg)', padding: '5rem 2rem' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-          <p className="section-label">T-shirt · tweekleurig</p>
+          <p className="section-label">T-shirt · tweekleurig · professioneel</p>
           <h2 className="section-title">WK3020</h2>
           <div className="divider" />
           <p style={{ color: 'var(--muted)', marginTop: '1rem', marginBottom: '3rem', maxWidth: '580px', lineHeight: 1.75 }}>
-            Sportiever model met contrasterende kleurpanelen — 100% ringgesponnen katoen (180g/m²). Verkrijgbaar in 11 tweekleurige combinaties, ook in slim fit.
+            T-shirt Day To Day met contrasterende biesjes aan schouders en mouwuiteinden. Stevig en wasbaar op 60°C. Anti-pluisbehandeling voor een langdurig verzorgde look. Deel van de professionele Day To Day werkcollectie.
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '3rem', alignItems: 'start' }}>
             <div>
@@ -205,8 +217,18 @@ export default function ClubsPage() {
               <ViewToggle view={wk3020View} setView={setWk3020View} options={[{ key: 'front', label: 'Voorzijde' }, { key: 'slim', label: 'Slim fit' }, { key: 'back', label: 'Achterzijde' }]} />
             </div>
             <div>
+              <Specs rows={[
+                ['Materiaal', '65% polyester / 35% katoen'],
+                ['Gewicht', '190 g/m²'],
+                ['Snit', 'Ronde hals met elasthan, contrasterende biesjes'],
+                ['Details', 'Anti-pluisbehandeling, dubbel stiksel onderaan'],
+                ['Wassen', 'Op 60°C'],
+                ['Certificaten', 'OEKO-TEX Standard 100'],
+              ]} />
+              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--dark)', marginBottom: '.5rem' }}>Maten</h3>
+              <SizeChips sizes={['S','M','L','XL','XXL','3XL','4XL','5XL']} />
               <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--dark)', marginBottom: '.75rem' }}>Kleurcombo&apos;s</h3>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.5rem', marginBottom: '2rem' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.5rem', marginBottom: '.75rem' }}>
                 {WK3020_COLORS.map(c => {
                   const [c1, c2] = WK3020_SWATCH[c.key] ?? ['#999', '#333'];
                   return (
@@ -218,10 +240,9 @@ export default function ClubsPage() {
                   );
                 })}
               </div>
-              <p style={{ fontSize: '.85rem', color: 'var(--muted)', marginBottom: '1.5rem' }}>
+              <p style={{ fontSize: '.83rem', color: 'var(--muted)', marginBottom: '1.5rem' }}>
                 Geselecteerd: <strong style={{ color: 'var(--dark)' }}>{WK3020_COLORS.find(c => c.key === wk3020Color)?.label}</strong>
               </p>
-              <SizeGrid />
               <OfferteBlok />
             </div>
           </div>
@@ -231,11 +252,11 @@ export default function ClubsPage() {
       {/* PA4050 */}
       <section style={{ background: 'var(--bg2)', padding: '5rem 2rem' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-          <p className="section-label">Basketbal T-shirt</p>
+          <p className="section-label">Basketbalshirt · heren</p>
           <h2 className="section-title">PA4050</h2>
           <div className="divider" />
           <p style={{ color: 'var(--muted)', marginTop: '1rem', marginBottom: '3rem', maxWidth: '580px', lineHeight: 1.75 }}>
-            Lichtgewicht basketbalshirt met geperforeerde panelen voor optimale ventilatie. Tweekleurig design met sportieve uitstraling — ideaal voor basketbalclubs en teams.
+            Professioneel basketbalshirt in ademende birdseye-polyester met microventilatie. V-hals met contrasterende biezen, antistatische behandeling en BIONIC-FINISH moisture management voor optimaal comfort tijdens het spel.
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '3rem', alignItems: 'start' }}>
             <div>
@@ -243,8 +264,18 @@ export default function ClubsPage() {
               <ViewToggle view={pa4050View} setView={setPa4050View} options={[{ key: 'front', label: 'Voorzijde' }, { key: 'back', label: 'Achterzijde' }]} />
             </div>
             <div>
+              <Specs rows={[
+                ['Materiaal', '100% birdseye-polyester'],
+                ['Gewicht', '180 g/m²'],
+                ['Snit', 'V-hals, contrasterende biezen aan hals en armsgaten'],
+                ['Details', 'Sneldrogend, antistatisch, BIONIC-FINISH moisture management'],
+                ['Wassen', 'Op 40°C'],
+                ['Certificaten', 'OEKO-TEX Standard 100'],
+              ]} />
+              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--dark)', marginBottom: '.5rem' }}>Maten</h3>
+              <SizeChips sizes={['S','M','L','XL','XXL','3XL','4XL']} />
               <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--dark)', marginBottom: '.75rem' }}>Kleurcombo&apos;s</h3>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.5rem', marginBottom: '2rem' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.5rem', marginBottom: '.75rem' }}>
                 {PA4050_COLORS.map(c => (
                   <button key={c.key} title={c.label} onClick={() => setPa4050Color(c.key)} style={{
                     width: '32px', height: '32px', borderRadius: '50%', cursor: 'pointer', padding: 0, outline: 'none',
@@ -253,10 +284,9 @@ export default function ClubsPage() {
                   }} />
                 ))}
               </div>
-              <p style={{ fontSize: '.85rem', color: 'var(--muted)', marginBottom: '1.5rem' }}>
+              <p style={{ fontSize: '.83rem', color: 'var(--muted)', marginBottom: '1.5rem' }}>
                 Geselecteerd: <strong style={{ color: 'var(--dark)' }}>{PA4050_COLORS.find(c => c.key === pa4050Color)?.label}</strong>
               </p>
-              <SizeGrid />
               <OfferteBlok />
             </div>
           </div>
@@ -266,11 +296,11 @@ export default function ClubsPage() {
       {/* IB402 */}
       <section style={{ background: 'var(--bg)', padding: '5rem 2rem' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-          <p className="section-label">Hoodie</p>
+          <p className="section-label">Hoodie · uniseks</p>
           <h2 className="section-title">IB402</h2>
           <div className="divider" />
           <p style={{ color: 'var(--muted)', marginTop: '1rem', marginBottom: '3rem', maxWidth: '580px', lineHeight: 1.75 }}>
-            Comfortabele unisex hoodie met grote kangoeroezak en verstelbare capuchon. 80% katoen / 20% polyester (280g/m²). Strak silhouet, ideaal voor clubs en verenigingen die iets warmer willen uitpakken.
+            Uniseks sweater met capuchon in geborsteld fleece-molton. Kangoeroezak, gevoerde capuchon in jersey met toon-op-toon aantrekkoorden. Strakke look dankzij ingezette mouwen en 1×1 ribboord.
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '3rem', alignItems: 'start' }}>
             <div>
@@ -278,8 +308,17 @@ export default function ClubsPage() {
               <ViewToggle view={ib402View} setView={setIb402View} options={[{ key: 'front', label: 'Voorzijde' }, { key: 'back', label: 'Achterzijde' }]} />
             </div>
             <div>
+              <Specs rows={[
+                ['Materiaal', '50% katoen / 50% polyester'],
+                ['Gewicht', '260 g/m²'],
+                ['Snit', 'Rechte snit, tubulair geweven, ingezette mouwen'],
+                ['Details', 'Kangoeroezak, gevoerde capuchon, afneembaar merklabel'],
+                ['Certificaten', 'OEKO-TEX Standard 100'],
+              ]} />
+              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--dark)', marginBottom: '.5rem' }}>Maten</h3>
+              <SizeChips sizes={['XS','S','M','L','XL','XXL','3XL','4XL']} />
               <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--dark)', marginBottom: '.75rem' }}>Kleuren</h3>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.5rem', marginBottom: '2rem' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.5rem', marginBottom: '.75rem' }}>
                 {IB402_COLORS.map(c => (
                   <button key={c.key} title={c.label} onClick={() => setIb402Color(c.key)} style={{
                     width: '32px', height: '32px', borderRadius: '50%', cursor: 'pointer', padding: 0, outline: 'none',
@@ -288,10 +327,9 @@ export default function ClubsPage() {
                   }} />
                 ))}
               </div>
-              <p style={{ fontSize: '.85rem', color: 'var(--muted)', marginBottom: '1.5rem' }}>
+              <p style={{ fontSize: '.83rem', color: 'var(--muted)', marginBottom: '1.5rem' }}>
                 Geselecteerd: <strong style={{ color: 'var(--dark)' }}>{IB402_COLORS.find(c => c.key === ib402Color)?.label}</strong>
               </p>
-              <SizeGrid />
               <OfferteBlok />
             </div>
           </div>
