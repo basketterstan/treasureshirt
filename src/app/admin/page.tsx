@@ -104,6 +104,24 @@ export default function AdminPage() {
     setStockSaving(null);
   };
 
+  const syncStockFromKassa = async () => {
+    const snap = await getDoc(doc(db, 'kassa_shop', 'catalog'));
+    if (!snap.exists()) { alert('Kassa-catalogus niet gevonden in Firestore.'); return; }
+    const kassaProds = ((snap.data() as { products?: { id: string; stock?: Record<string, number> }[] }).products) || [];
+    const webSnap = await getDocs(collection(db, 'products'));
+    const batch = writeBatch(db);
+    let count = 0;
+    for (const kp of kassaProds) {
+      const total = Object.values(kp.stock || {}).reduce((s, v) => s + Number(v || 0), 0);
+      const prefix = kp.id + '-';
+      for (const wd of webSnap.docs) {
+        if (wd.id.startsWith(prefix)) { batch.update(wd.ref, { stock: total }); count++; }
+      }
+    }
+    await batch.commit();
+    alert(`Klaar! ${count} webshop-producten bijgewerkt vanuit de kassa-voorraad.`);
+  };
+
   const replaceKassaCatalog = async () => {
     if (!confirm('Vervangt de volledige kassa-catalogus op basis van de JSON? Stock-aantallen per kleur/maat blijven bewaard.')) return;
     const resp = await fetch('/data/kassa-catalog.json');
@@ -330,6 +348,7 @@ export default function AdminPage() {
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem', paddingBottom: '.75rem', borderBottom: '1px solid rgba(201,168,76,.15)' }}>
               <h2 style={{ fontSize: '1rem', letterSpacing: '.2em', textTransform: 'uppercase', fontWeight: 400 }}>Producten</h2>
               <div style={{ display: 'flex', gap: '.75rem' }}>
+                <button className="btn" style={{ padding: '.6rem 1.4rem', fontSize: '.7rem', border: '1px solid rgba(201,168,76,.4)', color: 'var(--gold)' }} onClick={syncStockFromKassa}>↕ Sync kassa → webshop stock</button>
                 <button className="btn" style={{ padding: '.6rem 1.4rem', fontSize: '.7rem', border: '1px solid rgba(201,168,76,.4)', color: 'var(--gold)' }} onClick={replaceKassaCatalog}>⟳ Vervang kassa-catalog</button>
                 <button className="btn" style={{ padding: '.6rem 1.4rem', fontSize: '.7rem', border: '1px solid rgba(201,168,76,.4)', color: 'var(--gold)' }} onClick={syncKassaDesigns}>↑ Sync designs naar kassa</button>
                 <button className="btn" style={{ padding: '.6rem 1.4rem', fontSize: '.7rem', border: '1px solid rgba(201,168,76,.4)', color: 'var(--gold)' }} onClick={importFromCatalog}>↓ Importeer kassa-producten</button>
