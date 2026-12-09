@@ -1994,7 +1994,7 @@ let curTimer;
 function buildCurrent(extra){
   let draft = null;
   if(S.cfg){ const p = prodById(S.cfg.pid); if(p) draft = {kind:p.kind, name:p.name, color:S.cfg.color, size:S.cfg.size, text:S.cfg.text||"", vinyl:S.cfg.vinyl, font:S.cfg.font, design:designOf(p,S.cfg.design)}; }
-  return Object.assign({status:S.status, items:S.cart, total:finalTotal(), draft, cust:S.cust, updatedAt:Date.now()}, extra||{});
+  return Object.assign({status:S.status, items:S.cart, total:finalTotal(), discount:S.discount||null, draft, cust:S.cust, updatedAt:Date.now()}, extra||{});
 }
 function pushCurrent(extra, now){
   if(!S.db || !S.canWrite) return;
@@ -2533,6 +2533,7 @@ setView();
       S.restored = true; S.rev = Math.max(S.rev, rv);
       const before = S.cart.length, wasStatus = S.status;
       S.cart = Array.isArray(d.items) ? clone(d.items) : []; S.status = d.status || "idle";
+      S.discount = d.discount || null;
       if(d.cust) S.cust = Object.assign({name:"",email:"",make:null}, clone(d.cust));
       if(S.view!=="klant" && d.by==="klant"){
         if(S.status==="pay" && wasStatus!=="pay") toast("De klant wil betalen");
