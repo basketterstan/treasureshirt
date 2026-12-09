@@ -1710,7 +1710,7 @@ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+s+' '+s+'" shape-
     // Zodra de kassa op "betalen" staat, maakt één toestel een Stripe-betaling voor het juiste bedrag.
     // De iPad toont de QR; als de klant betaald heeft, boekt de kassa de verkoop als Bancontact.
     const PAY_URL = 'https://kassapayment-kelvdlqp7a-uc.a.run.app';
-    const BC_PRO_URL = 'https://us-central1-treasureshirt-68b83.cloudfunctions.net/kassaBcPro';
+    const BC_PRO_URL = 'https://kassabcpro-kelvdlqp7a-uc.a.run.app';
     const me = Math.random().toString(36).slice(2);
     const spRef = fs.doc('kassa_shop/stripepay');
     const bcRef = fs.doc('kassa_shop/bcpay');
