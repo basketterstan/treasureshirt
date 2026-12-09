@@ -1795,6 +1795,7 @@ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+s+' '+s+'" shape-
         const token = await auth.currentUser.getIdToken();
         const r = await fetch(BC_PRO_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify({ amount: cur.total }) });
         const j = await r.json();
+        console.log('ensureBcPay response', r.status, j);
         if (j.id) await bcRef.set({ status: 'open', amount: cur.total, id: j.id, url: j.url||'', qrImg: j.qrImg||'', createdAt: Date.now() });
         else await bcRef.set({ status: 'error', amount: cur.total, error: j.error || 'Geen betaal-ID van Bancontact Pro' });
       } catch (e) { await bcRef.set({ status: 'error', error: e.message }).catch(() => {}); }
