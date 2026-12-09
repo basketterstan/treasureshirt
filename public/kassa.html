@@ -1845,7 +1845,7 @@ const FONTS = {block:{label:"Blok", css:"'Bebas Neue', Impact, sans-serif", k:.5
 const KINDS = {bear:"Knuffelbeer", tee:"T-shirt", kidtee:"Kinder-t-shirt", hoodie:"Hoodie", sweater:"Trui", apron:"Keukenschort", tote:"Tasje"};
 
 const S = {db:null, dl:null, canWrite:true, catalog:null, catLoaded:false, current:null, sales:[], salesLoaded:false, orders:[], cust:{name:"",email:"",make:null},
-  view:"kassa", cart:[], status:"idle", cfg:null, live:false, restored:false, confirmUndo:null, rev:0, wid:Math.random().toString(36).slice(2), teestock:{}};
+  view:"kassa", cart:[], status:"idle", cfg:null, live:false, restored:false, confirmUndo:null, rev:0, wid:Math.random().toString(36).slice(2), teestock:{}, discount:null};
 window.__S = S;
 
 const $ = s => document.querySelector(s);
@@ -1942,6 +1942,8 @@ function priceLabel(p){ const ps=(p.sizes||[]).map(z=>priceOf(p,z)); const lo=Ma
 function itemPrice(i){ return Number(i.price) + (i.personal ? Number(i.namePrice) : 0); }
 function itemCost(i){ return Number(i.cost) + (i.personal ? Number(i.nameCost) : 0); }
 const cartTotal = () => S.cart.reduce((a,i)=>a+itemPrice(i),0);
+function discountAmt(){ if(!S.discount||!S.cart.length) return 0; const sub=cartTotal(); if(S.discount.pct) return Math.round(sub*S.discount.pct/100*100)/100; if(S.discount.euro) return Math.min(S.discount.euro, sub); return 0; }
+const finalTotal = () => Math.max(0, cartTotal() - discountAmt());
 
 /* ---------- current order sync ---------- */
 let curTimer;
@@ -2047,10 +2049,20 @@ function bonHTML(){
   const pay = S.status==="pay";
   return `<div class="row"><h2 class="grow">Bon</h2><span class="eyebrow">${S.cart.length} stuk${S.cart.length===1?"":"s"}</span></div>
     ${S.cart.length?linesHTML(S.cart,!pay):`<div class="empty">Nog niets op de bon.</div>`}
-    <div class="total"><span>Totaal</span><span class="num">${eur(cartTotal())}</span></div>
+    ${(()=>{ const sub=cartTotal(), dis=discountAmt(), fin=finalTotal();
+      if(!S.cart.length) return `<div class="total"><span>Totaal</span><span class="num">${eur(sub)}</span></div>`;
+      const kortingBtns = !pay ? `<div class="eyebrow" style="margin-bottom:4px">Korting</div><div class="row" style="flex-wrap:wrap;gap:6px;margin-bottom:${S.discount?"8px":"0"}">
+        ${[10,15,20].map(p=>`<button class="btn ghost" style="font-size:13px;padding:6px 10px${S.discount?.pct===p?';background:var(--pine);color:var(--pine-ink);border-color:var(--pine)':''}" data-act="disc-pct" data-v="${p}">−${p}%</button>`).join("")}
+        ${[5,10].map(e=>`<button class="btn ghost" style="font-size:13px;padding:6px 10px${S.discount?.euro===e?';background:var(--pine);color:var(--pine-ink);border-color:var(--pine)':''}" data-act="disc-euro" data-v="${e}">−€${e}</button>`).join("")}
+        <span style="display:inline-flex;align-items:center;gap:4px"><span style="color:var(--muted);font-size:13px">−€</span><input type="number" min="0" step="0.5" placeholder="eigen" style="width:70px;font-size:13px;padding:5px 6px" data-act="disc-custom" value="${S.discount?.custom!=null?S.discount.custom:''}"></span>
+        ${S.discount?`<button class="btn ghost" style="font-size:13px;padding:6px 10px;color:var(--bad);border-color:var(--bad)" data-act="disc-clear">✕ Wis</button>`:""}
+      </div>` : "";
+      return `${kortingBtns}${dis>0?`<div class="row" style="justify-content:space-between;color:var(--muted);font-size:14px;margin-bottom:4px"><span>Subtotaal</span><span class="num">${eur(sub)}</span></div><div class="row" style="justify-content:space-between;color:var(--ok);font-size:14px;margin-bottom:8px"><span>Korting ${S.discount?.pct?`(−${S.discount.pct}%)`:`(−${eur(dis)})`}</span><span class="num">−${eur(dis)}</span></div>`:""}
+      <div class="total"><span>Totaal</span><span class="num">${eur(fin)}</span></div>`;
+    })()}
     ${S.cart.length?custHTML():""}
     ${S.current&&S.current.by==="klant"&&S.current.draft&&!pay?`<div class="note" style="margin:0">De klant kiest nu op de iPad: <b>${esc(S.current.draft.name)}</b> · ${esc(S.current.draft.size)} · ${esc(cap(S.current.draft.color))}${S.current.draft.design?" · "+esc(S.current.draft.design.name):""}${S.current.draft.text?" · “"+esc(S.current.draft.text)+"”":""}</div>`:""}
-    ${pay?`<div class="paybanner">Klant betaalt nu ${eur(cartTotal())}. ${(window.__tsPayBanner&&window.__tsPayBanner(cartTotal()))||(S.qr?"De klant ziet je Bancontact-QR op de iPad. Kijk in het Bancontact Pro-portaal of de betaling binnen is, of tik het bedrag in Revolut voor een kaart.":"Tik dit bedrag in Revolut op je iPhone.")}</div>`:""}
+    ${pay?`<div class="paybanner">Klant betaalt nu ${eur(finalTotal())}. ${(window.__tsPayBanner&&window.__tsPayBanner(cartTotal()))||(S.qr?"De klant ziet je Bancontact-QR op de iPad. Kijk in het Bancontact Pro-portaal of de betaling binnen is, of tik het bedrag in Revolut voor een kaart.":"Tik dit bedrag in Revolut op je iPhone.")}</div>`:""}
     ${S.status==="paid"?`<div class="paybanner" style="background:var(--ok);color:#fff">Verkoop opgeslagen.</div>`:""}
     <div class="row">
       ${pay
@@ -2067,13 +2079,13 @@ function klantHTML(){
   const c = S.current || {};
   const items = S.cart;
   let overlay = "";
-  if(S.status==="pay") overlay = (window.__tsPayHTML && window.__tsPayHTML(cartTotal())) || (S.qr
+  if(S.status==="pay") overlay = (window.__tsPayHTML && window.__tsPayHTML(finalTotal())) || (S.qr
     ? `<div class="k-pay"><div><div class="paygrid">
-        <div class="qrcard"><img src="${esc(S.qr)}" alt="Bancontact QR-code"><b>Scan met je bank-app of Bancontact Pay</b><span style="font-size:15px">Typ het bedrag: <b class="num">${eur(cartTotal())}</b></span></div>
-        <div><div class="eyebrow" style="color:inherit;opacity:.8">Te betalen</div><div class="amt num">${eur(cartTotal())}</div>
+        <div class="qrcard"><img src="${esc(S.qr)}" alt="Bancontact QR-code"><b>Scan met je bank-app of Bancontact Pay</b><span style="font-size:15px">Typ het bedrag: <b class="num">${eur(finalTotal())}</b></span></div>
+        <div><div class="eyebrow" style="color:inherit;opacity:.8">Te betalen</div><div class="amt num">${eur(finalTotal())}</div>
           <p style="font-size:18px;margin-top:16px">Of houd je kaart of gsm tegen de iPhone.<br>Cash kan ook.</p></div></div>
         <button class="btn ghost" data-act="unpay" style="margin-top:24px;color:inherit;border-color:currentColor">Toch nog iets wijzigen</button></div></div>`
-    : `<div class="k-pay"><div><div class="arrow"><span>↑</span>Houd je kaart of gsm tegen de iPhone</div><div class="eyebrow" style="color:inherit;opacity:.8">Te betalen</div><div class="amt num">${eur(cartTotal())}</div><button class="btn ghost" data-act="unpay" style="margin-top:24px;color:inherit;border-color:currentColor">Toch nog iets wijzigen</button></div></div>`);
+    : `<div class="k-pay"><div><div class="arrow"><span>↑</span>Houd je kaart of gsm tegen de iPhone</div><div class="eyebrow" style="color:inherit;opacity:.8">Te betalen</div><div class="amt num">${eur(finalTotal())}</div><button class="btn ghost" data-act="unpay" style="margin-top:24px;color:inherit;border-color:currentColor">Toch nog iets wijzigen</button></div></div>`);
   if(S.status==="paid") overlay = `<div class="k-pay paid" data-act="dismisspaid" style="cursor:pointer"><div><div class="amt">Bedankt!</div>${c.lastNr?`<p style="font-size:22px;margin-bottom:4px">Je bestelnummer</p><div class="amt num">#${esc(c.lastNr)}</div><p style="font-size:20px">${!c.lastMake?"Bedankt voor je aankoop, fijne feestdagen!":c.lastMail?"Je krijgt een mail zodra het klaar is.":"Kom over 10 minuutjes terug, of kijk op dit scherm."}</p>`:`<p style="font-size:22px">Bedankt voor je aankoop!</p>`}<p style="opacity:.75;font-size:15px;margin-top:18px">Tik om te sluiten</p></div></div>`;
   const exit = `<button class="k-exit" data-act="exittap" aria-label="Terug naar kassa (3 keer tikken)"></button>`;
   const prodBtns = `<div class="kprods">${prods().map(p=>`<button class="prod" data-act="pick" data-id="${esc(p.id)}" aria-pressed="${S.cfg&&S.cfg.pid===p.id}"><b>${esc(p.name)}</b><span class="num">${priceLabel(p)}</span></button>`).join("")}</div>`;
@@ -2093,7 +2105,8 @@ function klantHTML(){
   else left = `<div class="panel"><h2>Nog iets kiezen?</h2>${prodBtns}</div>`;
   const right = `<aside class="panel k-order"><div class="row"><h2 class="grow">Je mandje</h2><span class="eyebrow">${items.length} stuk${items.length===1?"":"s"}</span></div>
       ${items.length?linesHTML(items,S.status!=="pay"):`<div class="empty">Nog leeg. Kies links je product.</div>`}
-      <div class="total"><span>Totaal</span><span class="num">${eur(cartTotal())}</span></div>
+      ${discountAmt()>0?`<div class="total" style="color:var(--muted);font-size:14px;font-weight:400"><span>Subtotaal</span><span class="num">${eur(cartTotal())}</span></div><div class="total" style="color:var(--ok);font-size:14px;font-weight:400"><span>Korting</span><span class="num">−${eur(discountAmt())}</span></div>`:""}
+      <div class="total"><span>Totaal</span><span class="num">${eur(finalTotal())}</span></div>
       ${items.length && S.status!=="pay" ? `<div class="field" style="gap:8px;margin-top:6px"><span class="eyebrow">Laat je gegevens achter</span>
         <input type="text" id="kName" placeholder="Je voornaam" value="${esc(S.cust.name)}" autocomplete="off" style="font-size:17px;padding:12px">
         <input type="email" id="kMail" inputmode="email" placeholder="Je e-mail: we laten weten als het klaar is" value="${esc(S.cust.email)}" autocomplete="off" style="font-size:17px;padding:12px">
@@ -2303,7 +2316,10 @@ document.addEventListener("click", async ev => {
       personal: t?{text:t, vinyl:S.cfg.vinyl, font:S.cfg.font}:null, namePrice:p.namePrice ?? namePrice(), nameCost:nameCost()});
     S.cfg=null; S.status="order"; render(); pushCurrent(null,true); return; }
   if(a==="rm"){ S.cart.splice(Number(b.dataset.ix),1); if(!S.cart.length) S.status="idle"; render(); pushCurrent(null,true); return; }
-  if(a==="clear"){ S.cart=[]; S.cfg=null; S.status="idle"; render(); pushCurrent(null,true); return; }
+  if(a==="clear"){ S.cart=[]; S.cfg=null; S.discount=null; S.status="idle"; render(); pushCurrent(null,true); return; }
+  if(a==="disc-pct"){ const v=Number(b.dataset.v); S.discount=S.discount?.pct===v?null:{pct:v}; render(); return; }
+  if(a==="disc-euro"){ const v=Number(b.dataset.v); S.discount=S.discount?.euro===v?null:{euro:v}; render(); return; }
+  if(a==="disc-clear"){ S.discount=null; render(); return; }
   if(a==="pay"){ S.cfg=null; S.status="pay"; render(); pushCurrent(null,true); return; }
   if(a==="unpay"){ S.status="order"; render(); pushCurrent(null,true); return; }
   if(a==="paid"){ await completeSale(b.dataset.m); return; }
@@ -2327,6 +2343,7 @@ let typeT;
 document.addEventListener("input", ev => {
   if(ev.target.id==="custName"||ev.target.id==="kName"){ S.cust.name=ev.target.value; pushCurrent(); return; }
   if(ev.target.id==="custMail"||ev.target.id==="kMail"){ S.cust.email=ev.target.value.trim(); pushCurrent(); return; }
+  if(ev.target.dataset.act==="disc-custom"){ const v=parseFloat(ev.target.value); if(!isNaN(v)&&v>0){ S.discount={custom:v,euro:v}; } else { S.discount=null; } render(); return; }
   if(ev.target.id==="nameIn"){ S.cfg.text = ev.target.value;
     const p=prodById(S.cfg.pid); const pv=$("#cfgPrev"); if(pv) pv.innerHTML=previewHTML(p.kind,S.cfg.color,{text:S.cfg.text.trim(),vinyl:S.cfg.vinyl,font:S.cfg.font,design:S.cfg.design?"":p.design},designOf(p,S.cfg.design));
     clearTimeout(typeT); typeT=setTimeout(()=>{ const pos=ev.target.selectionStart; render(); const n=$("#nameIn"); if(n){ n.focus(); n.setSelectionRange(pos,pos);} }, 600);
@@ -2369,14 +2386,15 @@ async function saveQR(file){
 }
 async function completeSale(method){
   if(!S.cart.length) return;
-  const items = clone(S.cart), total = cartTotal(), cost = S.cart.reduce((a,i)=>a+itemCost(i),0), ts=Date.now();
+  const items = clone(S.cart), sub = cartTotal(), dis = discountAmt(), total = finalTotal(), cost = S.cart.reduce((a,i)=>a+itemCost(i),0), ts=Date.now();
   const cat = clone(S.catalog);
   items.forEach(i=>{ const p=cat.products.find(x=>x.id===i.pid); const k=i.size+"|"+i.color; if(p&&p.stock&&k in p.stock) p.stock[k]=Math.max(0,Number(p.stock[k])-1); });
   let saleRef;
   const nr = [...S.sales, ...S.orders].reduce((m,o)=>Math.max(m,Number(o.nr)||0),0) + 1;
   const make = wantsMake();
+  const discountData = dis>0 ? {sub, discount:dis, discountInfo:clone(S.discount)} : {};
   try{
-    saleRef = await S.db.collection("sales").add({ts, day:today(ts), items, total, cost, method, nr});
+    saleRef = await S.db.collection("sales").add({ts, day:today(ts), items, total, cost, method, nr, ...discountData});
   }catch(e){ toast(errMsg(e)); return; }
   await saveCatalog(cat);
   const email = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(S.cust.email) ? S.cust.email : "";
@@ -2386,7 +2404,7 @@ async function completeSale(method){
     catch(e){ toast("Verkoop opgeslagen, maar de bestelling niet: "+errMsg(e)); }
   }
   S.cust={name:"",email:"",make:null};
-  S.cart=[]; S.cfg=null; S.status="paid"; render();
+  S.cart=[]; S.cfg=null; S.discount=null; S.status="paid"; render();
   pushCurrent({lastCount:items.length, lastNr:nr, lastMake:madeOrder, lastMail:!!(madeOrder&&email)}, true);
   toast(madeOrder?`Verkoop opgeslagen · bestelling #${nr} staat bij Nog te maken`:`Verkoop #${nr} van ${eur(total)} opgeslagen`);
   setTimeout(()=>{ if(S.status==="paid"){ S.status="idle"; render(); pushCurrent(null,true); } }, 7000);
