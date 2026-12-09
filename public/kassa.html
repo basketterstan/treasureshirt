@@ -1601,6 +1601,7 @@ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+s+' '+s+'" shape-
   const euroTxt = n => '€ ' + (Math.round((n || 0) * 100) / 100).toFixed(2).replace('.', ',');
   const matchPay = total => { const sp = window.__stripePay; return sp && Math.abs(Number(sp.amount) - total) < 0.005 ? sp : null; };
   window.__payMode = '';   // standaard niets gekozen
+  window.__bcPay = null;
   window.__tsPayHTML = total => {
     const mode = window.__payMode;
     const back = `<button class="btn ghost" data-act="unpay" style="margin-top:24px;color:inherit;border-color:currentColor">Toch nog iets wijzigen</button>`;
@@ -1608,12 +1609,14 @@ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+s+' '+s+'" shape-
     if (mode === 'kaart') return `<div class="k-pay"><div><div class="arrow"><span>↑</span>Houd je kaart of gsm tegen de iPhone</div>${amt}<p style="font-size:18px;margin-top:16px">Cash kan ook.</p>${back}</div></div>`;
     if (mode === 'eigen') return ''; // de kassa toont je eigen (geüploade) Payconiq/Bancontact-QR
     if (mode === 'payconiq') {
-      const pid = window.__S?.catalog?.payconiqId;
-      if (!pid) return `<div class="k-pay"><div>${amt}<p style="font-size:18px;margin-top:16px">Geen Payconiq product-ID ingesteld.</p>${back}</div></div>`;
-      const cents = Math.round(Number(total) * 100);
-      const url = `https://payconiq.com/pay/3/${pid}?amount=${cents}`;
+      const bp = window.__bcPay;
+      if (!bp || bp.status === 'creating') return `<div class="k-pay"><div>${amt}<p style="font-size:18px;margin-top:16px">Betaling aanmaken…</p>${back}</div></div>`;
+      if (bp.status === 'paid' || bp.status === 'done') return `<div class="k-pay paid"><div><div class="amt">✅ Betaald</div><p style="font-size:20px;margin-top:12px">Dank je wel!</p></div></div>`;
+      if (bp.status === 'failed') return `<div class="k-pay"><div><div class="amt">Betaling niet gelukt</div><p style="font-size:18px;margin-top:16px">Probeer opnieuw of betaal met kaart.</p>${back}</div></div>`;
+      if (bp.status === 'error') return `<div class="k-pay"><div>${amt}<p style="font-size:18px;margin-top:16px">⚠️ ${bp.error||'Fout bij aanmaken betaling'}</p>${back}</div></div>`;
+      if (!bp.url) return `<div class="k-pay"><div>${amt}<p style="font-size:18px;margin-top:16px">Even geduld…</p>${back}</div></div>`;
       return `<div class="k-pay"><div><div class="paygrid">
-        <div class="qrcard">${window.tsQR(url)}<b>Scan met Payconiq of Bancontact</b><span style="font-size:15px">Bedrag staat al ingevuld</span></div>
+        <div class="qrcard">${window.tsQR(bp.url)}<b>Scan met Payconiq of Bancontact</b><span style="font-size:15px">Bedrag staat al ingevuld</span></div>
         <div>${amt}<p style="font-size:18px;margin-top:16px">Scan de QR met je bank-app.</p></div></div>${back}</div></div>`;
     }
     if (!mode) return `<div class="k-pay"><div>${amt}<p style="font-size:18px;margin-top:16px">Een moment, we kiezen hoe je betaalt.</p>${back}</div></div>`;
@@ -1635,7 +1638,7 @@ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+s+' '+s+'" shape-
     if (!mode) txt = 'Kies hoe de klant betaalt:';
     else if (mode === 'kaart') txt = 'Klantscherm toont alleen het bedrag. Tik het in Revolut voor een kaart, of neem cash aan.';
     else if (mode === 'eigen') txt = 'Klantscherm toont je eigen Payconiq/Bancontact-QR; de klant typt het bedrag. Kijk in het Bancontact Pro-portaal of het binnen is.';
-    else if (mode === 'payconiq') txt = window.__S?.catalog?.payconiqId ? 'Klantscherm toont een Payconiq QR met het exacte bedrag. Tik op "Betaald" als de klant betaald heeft.' : '⚠️ Vul eerst het Bancontact Pro Display product-ID in bij Voorraad & verkoop.';
+    else if (mode === 'payconiq') { const bp = window.__bcPay; txt = !bp || bp.status === 'creating' ? 'QR-code wordt aangemaakt via Bancontact Pro…' : bp.status === 'open' ? 'Klantscherm toont een Payconiq QR met het exacte bedrag. Betaling wordt automatisch herkend.' : bp.status === 'error' ? '⚠️ ' + (bp.error || 'Fout bij Bancontact Pro') : 'Klantscherm toont Payconiq QR. Tik op "Betaald" als de klant betaald heeft.'; }
     else {
       const sp = matchPay(total);
       if (!sp || sp.mode !== mode || sp.status === 'creating') txt = 'QR-code wordt gemaakt…';
@@ -1707,8 +1710,10 @@ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+s+' '+s+'" shape-
     // Zodra de kassa op "betalen" staat, maakt één toestel een Stripe-betaling voor het juiste bedrag.
     // De iPad toont de QR; als de klant betaald heeft, boekt de kassa de verkoop als Bancontact.
     const PAY_URL = 'https://kassapayment-kelvdlqp7a-uc.a.run.app';
+    const BC_PRO_URL = 'https://us-central1-treasureshirt-68b83.cloudfunctions.net/kassaBcPro';
     const me = Math.random().toString(36).slice(2);
     const spRef = fs.doc('kassa_shop/stripepay');
+    const bcRef = fs.doc('kassa_shop/bcpay');
     const same = (a, b) => Math.abs(Number(a) - Number(b)) < 0.005;
     const isKlant = () => location.hash === '#klant';
     // Opnieuw tekenen na een wijziging van betaalwijze/QR. Op het klantscherm altijd (anders blijft de QR weg
@@ -1771,7 +1776,7 @@ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+s+' '+s+'" shape-
     fs.doc('kassa_shop/paymode').onSnapshot(s => {
       window.__payMode = (s.exists && s.data().mode) || '';
       rerender();
-      if (lastCur && lastCur.status === 'pay') ensurePay(lastCur);
+      if (lastCur && lastCur.status === 'pay') { ensurePay(lastCur); ensureBcPay(lastCur); }
     }, () => {});
     document.addEventListener('click', e => {
       const b = e.target.closest && e.target.closest('[data-tsmode]'); if (!b) return;
@@ -1779,12 +1784,48 @@ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+s+' '+s+'" shape-
       window.__payMode = b.dataset.tsmode; rerender(true);
       fs.doc('kassa_shop/paymode').set({ mode: b.dataset.tsmode, at: Date.now() }).catch(() => {});
     }, true);
+    async function ensureBcPay(cur) {
+      if (window.__payMode !== 'payconiq' || isKlant()) return;
+      const bp = window.__bcPay;
+      if (bp && (bp.status === 'open' || bp.status === 'creating') && same(bp.amount, cur.total)) return;
+      try {
+        await bcRef.set({ status: 'creating', amount: cur.total, createdAt: Date.now() });
+        const token = await auth.currentUser.getIdToken();
+        const r = await fetch(BC_PRO_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify({ amount: cur.total }) });
+        const j = await r.json();
+        if (j.url && j.id) await bcRef.set({ status: 'open', amount: cur.total, id: j.id, url: j.url, createdAt: Date.now() });
+        else await bcRef.set({ status: 'error', amount: cur.total, error: j.error || 'Geen URL van Bancontact Pro' });
+      } catch (e) { await bcRef.set({ status: 'error', error: e.message }).catch(() => {}); }
+    }
+    bcRef.onSnapshot(async s => {
+      const bp = window.__bcPay = s.exists ? s.data() : null;
+      rerender();
+      if (bp && bp.status === 'paid' && !isKlant() && lastCur && lastCur.status === 'pay' && same(lastCur.total, bp.amount)) {
+        try {
+          let claim = false;
+          await fs.runTransaction(async tx => { const d = (await tx.get(bcRef)).data(); if (d && d.status === 'paid' && d.id === bp.id) { tx.update(bcRef, { status: 'done' }); claim = true; } });
+          if (claim) { const btn = document.querySelector('[data-act="paid"][data-m="bancontact"]'); if (btn) btn.click(); }
+        } catch {}
+      }
+    }, () => {});
+    setInterval(async () => {
+      const bp = window.__bcPay;
+      if (!bp || bp.status !== 'open' || !bp.id || !lastCur || lastCur.status !== 'pay' || window.__payMode !== 'payconiq') return;
+      try {
+        const token = await auth.currentUser.getIdToken();
+        const r = await fetch(BC_PRO_URL + '/?id=' + bp.id, { headers: { Authorization: 'Bearer ' + token } });
+        const j = await r.json();
+        if (j.status === 'paid' || j.status === 'failed') {
+          await fs.runTransaction(async tx => { const d = (await tx.get(bcRef)).data(); if (d && d.id === bp.id && d.status === 'open') tx.update(bcRef, { status: j.status }); });
+        }
+      } catch {}
+    }, 3000);
     fs.doc('kassa_shop/current').onSnapshot(s => {
       lastCur = s.exists ? s.data() : null;
-      if (lastCur && lastCur.status === 'pay') ensurePay(lastCur);
-      // Ronde voorbij (verkocht of terug naar de bon): oude QR opruimen.
+      if (lastCur && lastCur.status === 'pay') { ensurePay(lastCur); ensureBcPay(lastCur); }
       else {
         if (window.__stripePay && !isKlant()) { window.__stripePay = null; spRef.delete().catch(() => {}); }
+        if (window.__bcPay && !isKlant()) { window.__bcPay = null; bcRef.delete().catch(() => {}); }
         if (window.__payMode && !isKlant()) { window.__payMode = ''; fs.doc('kassa_shop/paymode').set({ mode: '', at: Date.now() }).catch(() => {}); }
         closeBc();
       }
