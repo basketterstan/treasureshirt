@@ -1994,7 +1994,7 @@ let curTimer;
 function buildCurrent(extra){
   let draft = null;
   if(S.cfg){ const p = prodById(S.cfg.pid); if(p) draft = {kind:p.kind, name:p.name, color:S.cfg.color, size:S.cfg.size, text:S.cfg.text||"", vinyl:S.cfg.vinyl, font:S.cfg.font, design:designOf(p,S.cfg.design)}; }
-  return Object.assign({status:S.status, items:S.cart, total:cartTotal(), draft, cust:S.cust, updatedAt:Date.now()}, extra||{});
+  return Object.assign({status:S.status, items:S.cart, total:finalTotal(), draft, cust:S.cust, updatedAt:Date.now()}, extra||{});
 }
 function pushCurrent(extra, now){
   if(!S.db || !S.canWrite) return;
