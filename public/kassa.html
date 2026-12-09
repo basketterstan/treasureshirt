@@ -1614,9 +1614,10 @@ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+s+' '+s+'" shape-
       if (bp.status === 'paid' || bp.status === 'done') return `<div class="k-pay paid"><div><div class="amt">✅ Betaald</div><p style="font-size:20px;margin-top:12px">Dank je wel!</p></div></div>`;
       if (bp.status === 'failed') return `<div class="k-pay"><div><div class="amt">Betaling niet gelukt</div><p style="font-size:18px;margin-top:16px">Probeer opnieuw of betaal met kaart.</p>${back}</div></div>`;
       if (bp.status === 'error') return `<div class="k-pay"><div>${amt}<p style="font-size:18px;margin-top:16px">⚠️ ${bp.error||'Fout bij aanmaken betaling'}</p>${back}</div></div>`;
-      if (!bp.url) return `<div class="k-pay"><div>${amt}<p style="font-size:18px;margin-top:16px">Even geduld…</p>${back}</div></div>`;
+      if (!bp.url && !bp.qrImg) return `<div class="k-pay"><div>${amt}<p style="font-size:18px;margin-top:16px">Even geduld…</p>${back}</div></div>`;
+      const qrContent = bp.qrImg ? `<img src="${bp.qrImg}?f=PNG&s=L" alt="QR" style="width:min(42vw,300px);height:auto;image-rendering:auto;border-radius:8px">` : window.tsQR(bp.url);
       return `<div class="k-pay"><div><div class="paygrid">
-        <div class="qrcard">${window.tsQR(bp.url)}<b>Scan met Payconiq of Bancontact</b><span style="font-size:15px">Bedrag staat al ingevuld</span></div>
+        <div class="qrcard">${qrContent}<b>Scan met Payconiq of Bancontact</b><span style="font-size:15px">Bedrag staat al ingevuld</span></div>
         <div>${amt}<p style="font-size:18px;margin-top:16px">Scan de QR met je bank-app.</p></div></div>${back}</div></div>`;
     }
     if (!mode) return `<div class="k-pay"><div>${amt}<p style="font-size:18px;margin-top:16px">Een moment, we kiezen hoe je betaalt.</p>${back}</div></div>`;
@@ -1793,8 +1794,8 @@ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+s+' '+s+'" shape-
         const token = await auth.currentUser.getIdToken();
         const r = await fetch(BC_PRO_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify({ amount: cur.total }) });
         const j = await r.json();
-        if (j.url && j.id) await bcRef.set({ status: 'open', amount: cur.total, id: j.id, url: j.url, createdAt: Date.now() });
-        else await bcRef.set({ status: 'error', amount: cur.total, error: j.error || 'Geen URL van Bancontact Pro' });
+        if (j.id) await bcRef.set({ status: 'open', amount: cur.total, id: j.id, url: j.url||'', qrImg: j.qrImg||'', createdAt: Date.now() });
+        else await bcRef.set({ status: 'error', amount: cur.total, error: j.error || 'Geen betaal-ID van Bancontact Pro' });
       } catch (e) { await bcRef.set({ status: 'error', error: e.message }).catch(() => {}); }
     }
     bcRef.onSnapshot(async s => {
@@ -1886,7 +1887,7 @@ const FONTS = {block:{label:"Blok", css:"'Bebas Neue', Impact, sans-serif", k:.5
 const KINDS = {bear:"Knuffelbeer", tee:"T-shirt", kidtee:"Kinder-t-shirt", hoodie:"Hoodie", sweater:"Trui", apron:"Keukenschort", tote:"Tasje"};
 
 const S = {db:null, dl:null, canWrite:true, catalog:null, catLoaded:false, current:null, sales:[], salesLoaded:false, orders:[], cust:{name:"",email:"",make:null},
-  view:"kassa", cart:[], status:"idle", cfg:null, live:false, restored:false, confirmUndo:null, rev:0, wid:Math.random().toString(36).slice(2), teestock:{}, discount:null};
+  view:"kassa", cart:[], status:"idle", cfg:null, live:false, restored:false, confirmUndo:null, rev:0, wid:Math.random().toString(36).slice(2), teestock:{}, discount:null, confirmCancel:null};
 window.__S = S;
 
 const $ = s => document.querySelector(s);
@@ -2054,8 +2055,10 @@ function cfgHTML(){
   const fonts = Object.entries(FONTS).map(([k,f]) => `<button class="chip" data-act="font" data-v="${k}" aria-pressed="${c.font===k}" style="font-family:${f.css}">${f.label}</button>`).join("");
   const st = stockOf(p,c.size,c.color), left = st===null?null:st-reservedInCart(p.id,c.size,c.color);
   const ds = (p.designs||[]);
-  const dchips = ds.length ? `<div class="field"><span class="eyebrow">Ontwerp</span><div class="dchips">${ds.map(d=>`<button class="dchip" data-act="design" data-v="${esc(d.id)}" aria-pressed="${c.design===d.id}"><img src="${esc((d.imgs&&d.imgs[c.color])||d.img)}" alt="">${esc(d.name)}</button>`).join("")}<button class="dchip" data-act="design" data-v="" aria-pressed="${!c.design}"><span class="none">—</span>Zonder</button></div></div>` : "";
-  const price = priceOf(p,c.size) + (c.text.trim()?(p.namePrice ?? namePrice()):0);
+  const baseP = priceOf(p,c.size);
+  const dchips = ds.length ? `<div class="field"><span class="eyebrow">Ontwerp</span><div class="dchips">${ds.map(d=>{const dImg=(d.imgs&&d.imgs[c.color])||d.img; const dPriceDiff = d.price!=null&&d.price!==baseP?`<small>${eur(d.price)}</small>`:""; return `<button class="dchip" data-act="design" data-v="${esc(d.id)}" aria-pressed="${c.design===d.id}">${dImg?`<img src="${esc(dImg)}" alt="">`:`<span class="none">•</span>`}${esc(d.name)}${dPriceDiff}</button>`;}).join("")}<button class="dchip" data-act="design" data-v="" aria-pressed="${!c.design}"><span class="none">—</span>Zonder</button></div></div>` : "";
+  const selDesign = designOf(p,c.design);
+  const price = (selDesign?.price ?? baseP) + (c.text.trim()?(p.namePrice ?? namePrice()):0);
   return `<div class="panel" style="margin-top:14px">
     <div class="row"><h2 class="grow">${esc(p.name)}</h2><span class="num">${eur(price)}</span></div>
     <div class="cfg">
@@ -2063,7 +2066,8 @@ function cfgHTML(){
         <div class="step"><div class="stephead"><span class="stepnr">1</span>Kies je kleur <b>${esc(cap(c.color))}</b></div><div class="chips big">${colors}</div></div>
         <div class="step"><div class="stephead"><span class="stepnr">2</span>Kies je maat <b>${esc(c.size)}</b></div><div class="chips big">${sizes}</div></div>
         ${dchips?`<div class="step"><div class="stephead"><span class="stepnr">3</span>Kies je ontwerp <b>${esc((designOf(p,c.design)||{name:"Zonder"}).name)}</b></div>${dchips.replace('<span class="eyebrow">Ontwerp</span>','')}</div>`:""}
-        <div class="step"><div class="stephead"><span class="stepnr">${dchips?4:3}</span>Naam erop? <b>+${eur(p.namePrice ?? namePrice())}</b></div>
+        ${dchips&&c.design?`<div class="step"><div class="stephead"><span class="stepnr">4</span>Positie <b>${c.printSide==="rug"?"Op de rug":"Vooraan"}</b></div><div class="chips big"><button class="chip" data-act="printSide" data-v="voor" aria-pressed="${c.printSide!=="rug"}">Vooraan</button><button class="chip" data-act="printSide" data-v="rug" aria-pressed="${c.printSide==="rug"}">Op de rug</button></div></div>`:""}
+        <div class="step"><div class="stephead"><span class="stepnr">${dchips?(c.design?5:4):3}</span>Naam erop? <b>+${eur(p.namePrice ?? namePrice())}</b></div>
         <div class="field"><label class="eyebrow" for="nameIn">Naam (laat leeg voor zonder)</label>
           <input type="text" id="nameIn" maxlength="14" placeholder="Laat leeg voor zonder naam" value="${esc(c.text)}" autocomplete="off"></div>
         <div class="field"><span class="eyebrow">Vinylkleur</span><div class="chips">${vinyl}</div></div>
@@ -2082,8 +2086,8 @@ function cfgHTML(){
 }
 function linesHTML(items, removable){
   if(!items.length) return "";
-  return `<ul class="lines">${items.map((i,ix)=>`<li><div><b>${esc(i.name)}</b> · ${esc(i.size)} · ${esc(cap(i.color))}${i.design?`<div class="sub">Ontwerp: ${esc(i.design.name)}</div>`:""}${i.design&&i.design.imgs&&!i.design.imgs[i.color]?`<div class="sub" style="color:var(--warn)">Geen voorbeeldfoto in deze kleur</div>`:""}
-     ${i.personal?`<div class="sub">Naam: “${esc(i.personal.text)}” in ${esc(i.personal.vinyl)} vinyl, ${esc((FONTS[i.personal.font]||FONTS.block).label.toLowerCase())}</div>`:""}</div>
+  return `<ul class=”lines”>${items.map((i,ix)=>`<li><div><b>${esc(i.name)}</b> · ${esc(i.size)} · ${esc(cap(i.color))}${i.design?`<div class=”sub”>Ontwerp: ${esc(i.design.name)}${i.printSide===”rug”?” · op de rug”:””}</div>`:””}${i.design&&i.design.imgs&&!i.design.imgs[i.color]?`<div class=”sub” style=”color:var(--warn)”>Geen voorbeeldfoto in deze kleur</div>`:””}
+     ${i.personal?`<div class=”sub”>Naam: “${esc(i.personal.text)}” in ${esc(i.personal.vinyl)} vinyl, ${esc((FONTS[i.personal.font]||FONTS.block).label.toLowerCase())}</div>`:””}</div>
      <span class="num">${eur(itemPrice(i))}</span>${removable?`<button class="x" data-act="rm" data-ix="${ix}" aria-label="Verwijder">×</button>`:""}</li>`).join("")}</ul>`;
 }
 function bonHTML(){
@@ -2273,7 +2277,7 @@ function ordCard(o){
   const who = [o.name?esc(o.name):"", o.email?`✉︎ ${esc(o.email)}`:""].filter(Boolean).join(" · ");
   const mail = o.email ? (o.mailStatus==="sent"?`<span class="tag" style="background:var(--ok);color:#fff">mail verstuurd</span>`:o.mailStatus==="failed"?`<span class="tag" style="background:var(--bad);color:#fff">mail mislukt</span>`:`<span class="tag">mail nog niet verstuurd</span>`) : "";
   const btns = o.status==="todo"
-    ? `<button class="btn pri" data-act="ordready" data-id="${esc(o._id)}" ${!S.canWrite?"disabled":""}>Klaar</button>`
+    ? `<button class="btn pri" data-act="ordready" data-id="${esc(o._id)}" ${!S.canWrite?"disabled":""}>Klaar</button><button class="btn ghost" data-act="ordcancel" data-id="${esc(o._id)}" style="color:var(--bad);border-color:var(--bad)" ${!S.canWrite?"disabled":""}>${S.confirmCancel===o._id?"Zeker? Klik nog eens":"Annuleren"}</button>`
     : `<button class="btn pri" data-act="orddone" data-id="${esc(o._id)}" ${!S.canWrite?"disabled":""}>Opgehaald</button><button class="btn ghost" data-act="ordback" data-id="${esc(o._id)}" ${!S.canWrite?"disabled":""}>Terug naar te maken</button>${canMail()&&o.email&&o.mailStatus!=="sent"?`<button class="btn ghost" data-act="ordmail" data-id="${esc(o._id)}">Mail opnieuw</button>`:""}`;
   return `<div class="ord ${o.status==="ready"?"ready":""}"><div class="row"><span class="ordnr">#${esc(o.nr)}<small>${ago(o.ts)}</small></span><span class="grow"></span>${mail}</div>
     ${who?`<div class="sub" style="color:var(--muted);font-size:14px">${who}</div>`:""}${o.mailStatus==="failed"&&o.mailError?`<div class="sub" style="color:var(--bad);font-size:13px">${esc(o.mailError)}</div>`:""}<ul>${items}</ul><div class="row">${btns}</div></div>`;
@@ -2333,7 +2337,7 @@ async function sendReadyMail(o){
 /* ---------- actions ---------- */
 function newCfg(p){ const size = (p.sizes||[]).find(s=>(p.colors||[]).some(c=>(stockOf(p,s,c)??1)>0)) || (p.sizes||[])[0];
   const color = (p.colors||[]).find(c=>(stockOf(p,size,c)??1)>0) || (p.colors||[])[0];
-  return {pid:p.id, design:((p.designs||[])[0]||{}).id||"", size, color, text:"", vinyl:["wit","naturel","creme","taupe"].includes(color)?"zwart":"wit", font:"block"}; }
+  return {pid:p.id, design:((p.designs||[])[0]||{}).id||"", size, color, text:"", vinyl:["wit","naturel","creme","taupe"].includes(color)?"zwart":"wit", font:"block", printSide:"voor"}; }
 async function saveCatalog(cat){ S.catalog = cat; render(); await qCat(()=>S.db.doc("shop/catalog").set(cat)); }
 async function saveTeestock(id, adult, kids){
   S.teestock = {...S.teestock, [id]:{adult,kids}}; render();
@@ -2352,10 +2356,12 @@ document.addEventListener("click", async ev => {
   if(a==="exittap"){ const now=Date.now(); S.taps=(S.taps||[]).filter(t=>now-t<1500); S.taps.push(now); if(S.taps.length>=3){ S.taps=[]; location.hash="kassa"; } return; }
   if(a==="pickd"){ const p=prodById(b.dataset.id); if(!p) return; S.cfg=newCfg(p); S.cfg.design=b.dataset.d; render(); pushCurrent(); window.scrollTo({top:0}); return; }
   if(a==="cancelcfg"){ S.cfg=null; render(); pushCurrent(); return; }
-  if(["size","color","vinyl","font","design"].includes(a)){ S.cfg[a]=b.dataset.v; if(a==="color"){ const light=["wit","naturel","creme","taupe"].includes(b.dataset.v); if(light&&S.cfg.vinyl==="wit") S.cfg.vinyl="zwart"; if(!light&&S.cfg.vinyl==="zwart") S.cfg.vinyl="wit"; } render(); pushCurrent(); return; }
+  if(["size","color","vinyl","font","design","printSide"].includes(a)){ S.cfg[a]=b.dataset.v; if(a==="color"){ const light=["wit","naturel","creme","taupe"].includes(b.dataset.v); if(light&&S.cfg.vinyl==="wit") S.cfg.vinyl="zwart"; if(!light&&S.cfg.vinyl==="zwart") S.cfg.vinyl="wit"; } if(a==="design") S.cfg.printSide="voor"; render(); pushCurrent(); return; }
   if(a==="add"){ const p=prodById(S.cfg.pid), t=S.cfg.text.trim();
-    S.cart.push({pid:p.id, name:p.name, kind:p.kind, design:designOf(p,S.cfg.design), size:S.cfg.size, color:S.cfg.color, price:priceOf(p,S.cfg.size), cost:costOf(p,S.cfg.color,S.cfg.size),
-      personal: t?{text:t, vinyl:S.cfg.vinyl, font:S.cfg.font}:null, namePrice:p.namePrice ?? namePrice(), nameCost:nameCost()});
+    const _des=designOf(p,S.cfg.design), _baseP=priceOf(p,S.cfg.size), _itemP=_des?.price??_baseP;
+    S.cart.push({pid:p.id, name:p.name, kind:p.kind, design:_des, size:S.cfg.size, color:S.cfg.color, price:_itemP, cost:costOf(p,S.cfg.color,S.cfg.size),
+      personal: t?{text:t, vinyl:S.cfg.vinyl, font:S.cfg.font}:null, namePrice:p.namePrice ?? namePrice(), nameCost:nameCost(),
+      printSide: _des&&S.cfg.printSide!=="voor" ? S.cfg.printSide : undefined});
     S.cfg=null; S.status="order"; render(); pushCurrent(null,true); return; }
   if(a==="rm"){ S.cart.splice(Number(b.dataset.ix),1); if(!S.cart.length) S.status="idle"; render(); pushCurrent(null,true); return; }
   if(a==="clear"){ S.cart=[]; S.cfg=null; S.discount=null; S.status="idle"; render(); pushCurrent(null,true); return; }
@@ -2376,6 +2382,13 @@ document.addEventListener("click", async ev => {
   if(a==="orddone"){ await setOrder(b.dataset.id,{status:"done",doneAt:Date.now()}); return; }
   if(a==="ordback"){ await setOrder(b.dataset.id,{status:"todo"}); return; }
   if(a==="ordmail"){ const o=S.orders.find(x=>x._id===b.dataset.id); if(o) sendReadyMail(o); return; }
+  if(a==="ordcancel"){ const o=S.orders.find(x=>x._id===b.dataset.id); if(!o) return;
+    if(S.confirmCancel!==o._id){ S.confirmCancel=o._id; render(); return; }
+    S.confirmCancel=null;
+    const cat=clone(S.catalog);
+    (o.items||[]).forEach(i=>{ const p=cat.products.find(x=>x.id===i.pid); const k=i.size+"|"+i.color; if(p&&p.stock&&k in p.stock) p.stock[k]=Number(p.stock[k])+1; });
+    try{ await S.db.doc("orders/"+o._id).delete(); }catch(e){ toast(errMsg(e)); return; }
+    await saveCatalog(cat); toast(`Bestelling #${o.nr} geannuleerd, voorraad teruggezet`); return; }
   if(a==="reset"){ if(!S.confirmReset){ S.confirmReset=true; render(); setTimeout(()=>{ if(S.confirmReset){ S.confirmReset=false; render(); } }, 8000); return; } S.confirmReset=false; await resetAll(); return; }
   if(a==="stockadj"){ const cat=clone(S.catalog), p=cat.products.find(x=>x.id===b.dataset.id); p.stock=p.stock||{}; const cur=Math.max(0,Number(p.stock[b.dataset.k]||0)); p.stock[b.dataset.k]=Math.max(0,cur+Number(b.dataset.d)); await saveCatalog(cat); return; }
   if(a==="teestockadj"){ const id=b.dataset.id, f=b.dataset.f, cur=S.teestock[id]||{adult:0,kids:0}; const nv=Math.max(0,Number(cur[f]||0)+Number(b.dataset.d)); const upd={...cur,[f]:nv}; await saveTeestock(id,upd.adult,upd.kids); return; }

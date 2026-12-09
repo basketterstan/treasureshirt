@@ -1426,7 +1426,141 @@
         "One size|wit": 1,
         "One size|groen": 0,
         "One size|roos": 0
-      }
+      },
+      "designs": [
+        {
+          "id": "stadlanden",
+          "name": "Stad Landen",
+          "img": "",
+          "price": 4.99
+        },
+        {
+          "id": "luiaard",
+          "name": "Ik ben niet traag. Ik spaar energie.",
+          "img": "images/dieren/luiaard.png",
+          "price": 7.99
+        },
+        {
+          "id": "egel",
+          "name": "Sociale batterij bijna leeg.",
+          "img": "images/dieren/egel.png",
+          "price": 7.99
+        },
+        {
+          "id": "hamster",
+          "name": "Hoofd vol plannen. Handen vol snacks.",
+          "img": "images/dieren/hamster.png",
+          "price": 7.99
+        },
+        {
+          "id": "kat",
+          "name": "Druk bezig met niks.",
+          "img": "images/dieren/kat.png",
+          "price": 7.99
+        },
+        {
+          "id": "panda",
+          "name": "Vandaag is een morgenprobleem.",
+          "img": "images/dieren/panda.png",
+          "price": 7.99
+        },
+        {
+          "id": "otter",
+          "name": "Gewoon lekker meedrijven.",
+          "img": "images/dieren/otter.png",
+          "price": 7.99
+        },
+        {
+          "id": "konijn",
+          "name": "Kleine stapjes. Grootse plannen.",
+          "img": "images/dieren/konijn.png",
+          "price": 7.99
+        },
+        {
+          "id": "vos",
+          "name": "Beetje eigenwijs. Helemaal mezelf.",
+          "img": "images/dieren/vos.png",
+          "price": 7.99
+        },
+        {
+          "id": "schildpad",
+          "name": "Rustig aan. Ik kom er wel.",
+          "img": "images/dieren/schildpad.png",
+          "price": 7.99
+        },
+        {
+          "id": "uil",
+          "name": "Ik ben wakker. Dat is al heel wat.",
+          "img": "images/dieren/uil.png",
+          "price": 7.99
+        },
+        {
+          "id": "alpaca",
+          "name": "Geen drama. Wel een mening.",
+          "img": "images/dieren/alpaca.png",
+          "price": 7.99
+        },
+        {
+          "id": "muis",
+          "name": "Grootse dromen. Kleine pootjes.",
+          "img": "images/dieren/muis.png",
+          "price": 7.99
+        },
+        {
+          "id": "pinguin",
+          "name": "Netjes gekleed. Totaal geen plan.",
+          "img": "images/dieren/pinguin.png",
+          "price": 7.99
+        },
+        {
+          "id": "krokodil",
+          "name": "Zacht vanbinnen. Grote mond.",
+          "img": "images/dieren/krokodil.png",
+          "price": 7.99
+        },
+        {
+          "id": "gluhwein",
+          "name": "Team Glühwein",
+          "img": "images/kerst/gluhwein-tee-zwart.jpg",
+          "price": 7.99
+        },
+        {
+          "id": "ikpiek",
+          "name": "Ik piek met kerst",
+          "img": "images/kerst/ikpiek-tee-zwart.jpg",
+          "price": 7.99
+        },
+        {
+          "id": "kerstwarmer",
+          "name": "Jij maakt kerst warmer",
+          "img": "images/kerst/kerstwarmer-tee-zwart.jpg",
+          "price": 7.99
+        },
+        {
+          "id": "koekje",
+          "name": "Koekje erbij?",
+          "img": "images/kerst/koekje-tee-zwart.jpg",
+          "price": 7.99
+        },
+        {
+          "id": "warm",
+          "name": "Koud weer",
+          "img": "images/kerst/warm-tee-zwart.jpg",
+          "price": 7.99
+        },
+        {
+          "id": "hohoho",
+          "name": "Ho ho ho maar",
+          "img": "images/kerst/hohoho-tee-zwart.jpg",
+          "price": 7.99
+        },
+        {
+          "id": "warme-choco",
+          "name": "Team Warme Choco",
+          "img": "",
+          "price": 7.99
+        }
+      ]
     },
     {
       "id": "beer",
@@ -1508,7 +1642,7 @@
   "mailFrom": "Treasureshirt <bestelling@treasureshirt.com>",
   "namePrice": 5,
   "nameCost": 1,
-  "version": 18,
+  "version": 19,
   "priceUpdates": {
     "tee": 24.99,
     "shopper": 3.99
@@ -1598,6 +1732,7 @@
     "schort",
     "kinderschort",
     "kersttas",
-    "beer"
+    "beer",
+    "shopper"
   ]
 }
