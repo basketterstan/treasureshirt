@@ -1611,7 +1611,7 @@ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+s+' '+s+'" shape-
       const pid = window.__S?.catalog?.payconiqId;
       if (!pid) return `<div class="k-pay"><div>${amt}<p style="font-size:18px;margin-top:16px">Geen Payconiq product-ID ingesteld.</p>${back}</div></div>`;
       const cents = Math.round(Number(total) * 100);
-      const url = `https://payconiq.com/pay/3/${pid}?amount=${cents}&currency=EUR`;
+      const url = `https://payconiq.com/pay/3/${pid}?amount=${cents}`;
       return `<div class="k-pay"><div><div class="paygrid">
         <div class="qrcard">${window.tsQR(url)}<b>Scan met Payconiq of Bancontact</b><span style="font-size:15px">Bedrag staat al ingevuld</span></div>
         <div>${amt}<p style="font-size:18px;margin-top:16px">Scan de QR met je bank-app.</p></div></div>${back}</div></div>`;
@@ -2287,7 +2287,7 @@ async function saveTeestock(id, adult, kids){
   batch.set(fs.collection('teestock').doc(id), {adult,kids});
   batch.set(fs.collection('products').doc('tee-'+id), {stock:adult}, {merge:true});
   batch.set(fs.collection('products').doc('kidtee-'+id), {stock:kids}, {merge:true});
-  await batch.commit();
+  try { await batch.commit(); } catch(e) { toast('Opslaan mislukt: ' + e.message); console.error('saveTeestock', e); }
 }
 
 document.addEventListener("click", async ev => {
