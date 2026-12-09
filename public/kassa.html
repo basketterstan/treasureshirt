@@ -2296,10 +2296,11 @@ function newCfg(p){ const size = (p.sizes||[]).find(s=>(p.colors||[]).some(c=>(s
 async function saveCatalog(cat){ S.catalog = cat; render(); await qCat(()=>S.db.doc("shop/catalog").set(cat)); }
 async function saveTeestock(id, adult, kids){
   S.teestock = {...S.teestock, [id]:{adult,kids}}; render();
-  const batch = fs.batch();
-  batch.set(fs.collection('teestock').doc(id), {adult,kids});
-  batch.set(fs.collection('products').doc('tee-'+id), {stock:adult}, {merge:true});
-  batch.set(fs.collection('products').doc('kidtee-'+id), {stock:kids}, {merge:true});
+  const _fs = firebase.firestore();
+  const batch = _fs.batch();
+  batch.set(_fs.collection('teestock').doc(id), {adult,kids});
+  batch.set(_fs.collection('products').doc('tee-'+id), {stock:adult}, {merge:true});
+  batch.set(_fs.collection('products').doc('kidtee-'+id), {stock:kids}, {merge:true});
   try { await batch.commit(); } catch(e) { toast('Opslaan mislukt: ' + e.message); console.error('saveTeestock', e); }
 }
 
@@ -2480,7 +2481,7 @@ setView();
     S.orders = snap.docs.map(d=>Object.assign({_id:d.id}, d.data())); updateOrdCount();
     const ae=document.activeElement; if(["bestellingen","klant","kassa"].includes(S.view) && !(ae && ae.tagName==="INPUT")) render();
   }, ()=>{});
-  fs.collection('teestock').onSnapshot(snap => {
+  firebase.firestore().collection('teestock').onSnapshot(snap => {
     const ts={}; snap.docs.forEach(d=>{ ts[d.id]={adult:d.data().adult??0,kids:d.data().kids??0}; }); S.teestock=ts;
     const ae=document.activeElement; if(S.view==="voorraad" && !(ae && ae.tagName==="INPUT")) render();
   }, ()=>{});
