@@ -2107,7 +2107,7 @@ function bonHTML(){
       <div class="total"><span>Totaal</span><span class="num">${eur(fin)}</span></div>`;
     })()}
     ${S.cart.length?custHTML():""}
-    ${S.current&&S.current.by==="klant"&&S.current.draft&&!pay?`<div class="note" style="margin:0">De klant kiest nu op de iPad: <b>${esc(S.current.draft.name)}</b> · ${esc(S.current.draft.size)} · ${esc(cap(S.current.draft.color))}${S.current.draft.design?" · "+esc(S.current.draft.design.name):""}${S.current.draft.text?" · ""+esc(S.current.draft.text)+""":""}</div>`:""}
+    ${S.current&&S.current.by==="klant"&&S.current.draft&&!pay?`<div class="note" style="margin:0">De klant kiest nu op de iPad: <b>${esc(S.current.draft.name)}</b> · ${esc(S.current.draft.size)} · ${esc(cap(S.current.draft.color))}${S.current.draft.design?" · "+esc(S.current.draft.design.name):""}${S.current.draft.text?' · "'+esc(S.current.draft.text)+'"':""}</div>`:""}
     ${pay?`<div class="paybanner">Klant betaalt nu ${eur(finalTotal())}. ${(window.__tsPayBanner&&window.__tsPayBanner(cartTotal()))||(S.qr?"De klant ziet je Bancontact-QR op de iPad. Kijk in het Bancontact Pro-portaal of de betaling binnen is, of tik het bedrag in Revolut voor een kaart.":"Tik dit bedrag in Revolut op je iPhone.")}</div>`:""}
     ${S.status==="paid"?`<div class="paybanner" style="background:var(--ok);color:#fff">Verkoop opgeslagen.</div>`:""}
     <div class="row">
@@ -2200,7 +2200,7 @@ function voorraadHTML(){
   }).join("");
 
   const recent = sales.slice().sort((a,b)=>b.ts-a.ts).slice(0,40).map(s=>`<li><div>${s.nr?`<b>#${esc(s.nr)}</b> · `:""}<b class="num">${eur(s.total)}</b> <span class="tag ${s.method==="cash"?"cash":s.method==="bancontact"?"bc":""}">${esc(s.method)}</span>
-      <div class="sub" style="color:var(--muted);font-size:13px">${new Date(s.ts).toLocaleString("nl-BE",{weekday:"short",hour:"2-digit",minute:"2-digit"})} · ${(s.items||[]).map(i=>esc(i.name+" "+i.size)+(i.personal?" ""+esc(i.personal.text)+""":"")).join(", ")}</div></div>
+      <div class="sub" style="color:var(--muted);font-size:13px">${new Date(s.ts).toLocaleString("nl-BE",{weekday:"short",hour:"2-digit",minute:"2-digit"})} · ${(s.items||[]).map(i=>esc(i.name+" "+i.size)+(i.personal?' "'+esc(i.personal.text)+'"':'')).join(", ")}</div></div>
       <button class="btn ghost" data-act="undo" data-id="${esc(s._id)}" ${!S.canWrite?"disabled":""}>${S.confirmUndo===s._id?"Zeker?":"Ongedaan maken"}</button></li>`).join("");
 
   return `<div class="stats">
@@ -2293,7 +2293,7 @@ function bestellingenHTML(){
   return `${mailNote}<div class="ordcols">
     <section class="panel"><div class="row"><h2 class="grow">Te maken</h2><span class="eyebrow">${todo.length}</span></div>${todo.length?todo.map(ordCard).join(""):`<div class="empty">Niets meer te maken.</div>`}</section>
     <section class="panel"><div class="row"><h2 class="grow">Klaar, wacht op klant</h2><span class="eyebrow">${ready.length}</span></div>${ready.length?ready.map(ordCard).join(""):`<div class="empty">Nog niets klaar.</div>`}
-      ${done.length?`<details><summary>Opgehaald (${done.length})</summary><ul class="salelist">${done.map(o=>`<li><div><b>#${esc(o.nr)}</b> ${esc(o.name||"")} <span class="sub" style="color:var(--muted);font-size:13px">· ${(o.items||[]).map(i=>esc(i.name)+(i.personal?" ""+esc(i.personal.text)+""":"")).join(", ")}</span></div></li>`).join("")}</ul></details>`:""}</section></div>`;
+      ${done.length?`<details><summary>Opgehaald (${done.length})</summary><ul class="salelist">${done.map(o=>`<li><div><b>#${esc(o.nr)}</b> ${esc(o.name||"")} <span class="sub" style="color:var(--muted);font-size:13px">· ${(o.items||[]).map(i=>esc(i.name)+(i.personal?' "'+esc(i.personal.text)+'"':'')).join(", ")}</span></div></li>`).join("")}</ul></details>`:""}</section></div>`;
 }
 function kassaOrdersHTML(){
   const todo = S.orders.filter(o=>o.status==="todo").sort((a,b)=>a.ts-b.ts);
@@ -2308,9 +2308,9 @@ const mailPlace = () => (S.catalog && S.catalog.mailPlace || "onze chalet op de 
 const canMail = () => !!(S.mcp && mailFrom());
 function mailBody(o){
   const hi = o.name ? `Hoi ${o.name},` : "Hoi,";
-  const lines = (o.items||[]).map(i=>`- ${i.name}${i.design?" ""+i.design.name+""":""} (${i.size}, ${i.color})${i.personal?" met naam ""+i.personal.text+""":""}`).join("\n");
+  const lines = (o.items||[]).map(i=>`- ${i.name}${i.design?' "'+i.design.name+'"':''} (${i.size}, ${i.color})${i.personal?' met naam "'+i.personal.text+'"':''}`).join("\n");
   const text = `${hi}\n\nGoed nieuws: je bestelling #${o.nr} is klaar! Je kunt ze ophalen bij ${mailPlace()}.\n\n${lines}\n\nToon dit nummer aan de kraam: #${o.nr}\n\nBedankt en fijne feestdagen!\nTreasureshirt\nwww.treasureshirt.com`;
-  const li = (o.items||[]).map(i=>`<li>${esc(i.name)}${i.design?" ""+esc(i.design.name)+""":""} (${esc(i.size)}, ${esc(i.color)})${i.personal?" met naam "<b>"+esc(i.personal.text)+"</b>"":""}</li>`).join("");
+  const li = (o.items||[]).map(i=>`<li>${esc(i.name)}${i.design?' "'+esc(i.design.name)+'"':''} (${esc(i.size)}, ${esc(i.color)})${i.personal?' met naam "<b>'+esc(i.personal.text)+'</b>"':''}</li>`).join("");
   const html = `<div style="font-family:Arial,sans-serif;font-size:16px;color:#16211C;max-width:520px"><p>${esc(hi)}</p><p>Goed nieuws: je bestelling is <b>klaar</b>! Je kunt ze ophalen bij ${esc(mailPlace())}.</p><p style="font-size:40px;font-weight:800;margin:16px 0;color:#1E5A44">#${esc(o.nr)}</p><ul>${li}</ul><p>Toon dit nummer aan de kraam.</p><p>Bedankt en fijne feestdagen!<br><b>Treasureshirt</b><br><a href="https://www.treasureshirt.com">www.treasureshirt.com</a></p></div>`;
   return {subject:`Je bestelling #${o.nr} bij Treasureshirt is klaar`, text, html};
 }
