@@ -6,107 +6,38 @@
       "kind": "tee",
       "price": 24.99,
       "cost": 0,
-      "sizes": [
-        "S",
-        "M",
-        "L",
-        "XL",
-        "XXL",
-        "3XL"
-      ],
-      "colors": [
-        "zwart",
-        "navy",
-        "groen",
-        "wit",
-        "grijs"
-      ],
+      "sizes": ["S","M","L","XL","XXL","3XL"],
+      "colors": ["zwart","navy","groen","wit","grijs"],
       "stock": {
-        "S|zwart": 1,
-        "S|navy": 2,
-        "S|groen": 1,
-        "M|zwart": 1,
-        "M|navy": 1,
-        "M|groen": 1,
-        "L|zwart": 1,
-        "L|navy": 1,
-        "L|groen": 1,
-        "XL|zwart": 1,
-        "XL|navy": 1,
-        "XL|groen": 1,
-        "XXL|zwart": 1,
-        "XXL|navy": 1,
-        "XXL|groen": 1,
-        "3XL|zwart": 1,
-        "3XL|navy": 1,
-        "3XL|groen": 1
+        "S|zwart": 1, "S|navy": 2, "S|groen": 1,
+        "M|zwart": 1, "M|navy": 1, "M|groen": 1,
+        "L|zwart": 1, "L|navy": 1, "L|groen": 1,
+        "XL|zwart": 1, "XL|navy": 1, "XL|groen": 1,
+        "XXL|zwart": 1, "XXL|navy": 1, "XXL|groen": 1,
+        "3XL|zwart": 1, "3XL|navy": 1, "3XL|groen": 1
       },
       "designs": [
-        {
-          "id": "gluhwein",
-          "name": "Team Glühwein",
-          "img": "images/kerst/gluhwein-tee-zwart.jpg",
-          "imgs": {
-            "groen": "images/kerst/gluhwein-tee-groen.jpg",
-            "navy": "images/kerst/gluhwein-tee-navy.jpg",
-            "zwart": "images/kerst/gluhwein-tee-zwart.jpg"
-          }
-        },
-        {
-          "id": "ikpiek",
-          "name": "Ik piek met kerst",
-          "img": "images/kerst/ikpiek-tee-zwart.jpg",
-          "imgs": {
-            "groen": "images/kerst/ikpiek-tee-groen.jpg",
-            "navy": "images/kerst/ikpiek-tee-navy.jpg",
-            "zwart": "images/kerst/ikpiek-tee-zwart.jpg"
-          }
-        },
-        {
-          "id": "kerstwarmer",
-          "name": "Jij maakt kerst warmer",
-          "img": "images/kerst/kerstwarmer-tee-zwart.jpg",
-          "imgs": {
-            "groen": "images/kerst/kerstwarmer-tee-groen.jpg",
-            "navy": "images/kerst/kerstwarmer-tee-navy.jpg",
-            "zwart": "images/kerst/kerstwarmer-tee-zwart.jpg"
-          }
-        },
-        {
-          "id": "koekje",
-          "name": "Koekje erbij?",
-          "img": "images/kerst/koekje-tee-zwart.jpg",
-          "imgs": {
-            "groen": "images/kerst/koekje-tee-groen.jpg",
-            "navy": "images/kerst/koekje-tee-navy.jpg",
-            "zwart": "images/kerst/koekje-tee-zwart.jpg"
-          }
-        },
-        {
-          "id": "warm",
-          "name": "Koud weer",
-          "img": "images/kerst/warm-tee-zwart.jpg",
-          "imgs": {
-            "groen": "images/kerst/warm-tee-groen.jpg",
-            "navy": "images/kerst/warm-tee-navy.jpg",
-            "zwart": "images/kerst/warm-tee-zwart.jpg"
-          }
-        },
-        {
-          "id": "hohoho",
-          "name": "Ho ho ho maar",
-          "img": "images/kerst/hohoho-tee-zwart.jpg",
-          "imgs": {
-            "groen": "images/kerst/hohoho-tee-groen.jpg",
-            "navy": "images/kerst/hohoho-tee-navy.jpg",
-            "zwart": "images/kerst/hohoho-tee-zwart.jpg"
-          }
-        },
-        {
-          "id": "warme-choco",
-          "name": "Team Warme Choco",
-          "img": ""
-        }
+        { "id": "gluhwein", "name": "Team Glühwein", "img": "images/kerst/gluhwein-tee-zwart.jpg", "imgs": { "groen": "images/kerst/gluhwein-tee-groen.jpg", "navy": "images/kerst/gluhwein-tee-navy.jpg", "zwart": "images/kerst/gluhwein-tee-zwart.jpg" } },
+        { "id": "ikpiek", "name": "Ik piek met kerst", "img": "images/kerst/ikpiek-tee-zwart.jpg", "imgs": { "groen": "images/kerst/ikpiek-tee-groen.jpg", "navy": "images/kerst/ikpiek-tee-navy.jpg", "zwart": "images/kerst/ikpiek-tee-zwart.jpg" } },
+        { "id": "kerstwarmer", "name": "Jij maakt kerst warmer", "img": "images/kerst/kerstwarmer-tee-zwart.jpg", "imgs": { "groen": "images/kerst/kerstwarmer-tee-groen.jpg", "navy": "images/kerst/kerstwarmer-tee-navy.jpg", "zwart": "images/kerst/kerstwarmer-tee-zwart.jpg" } },
+        { "id": "koekje", "name": "Koekje erbij?", "img": "images/kerst/koekje-tee-zwart.jpg", "imgs": { "groen": "images/kerst/koekje-tee-groen.jpg", "navy": "images/kerst/koekje-tee-navy.jpg", "zwart": "images/kerst/koekje-tee-zwart.jpg" } },
+        { "id": "warm", "name": "Koud weer", "img": "images/kerst/warm-tee-zwart.jpg", "imgs": { "groen": "images/kerst/warm-tee-groen.jpg", "navy": "images/kerst/warm-tee-navy.jpg", "zwart": "images/kerst/warm-tee-zwart.jpg" } },
+        { "id": "hohoho", "name": "Ho ho ho maar", "img": "images/kerst/hohoho-tee-zwart.jpg", "imgs": { "groen": "images/kerst/hohoho-tee-groen.jpg", "navy": "images/kerst/hohoho-tee-navy.jpg", "zwart": "images/kerst/hohoho-tee-zwart.jpg" } },
+        { "id": "warme-choco", "name": "Team Warme Choco", "img": "" },
+        { "id": "luiaard", "name": "Ik ben niet traag. Ik spaar energie.", "img": "images/dieren/luiaard-model.png", "imgs": { "zwart": "images/dieren/luiaard-model.png" } },
+        { "id": "egel", "name": "Sociale batterij bijna leeg.", "img": "images/dieren/egel-model.png", "imgs": { "zwart": "images/dieren/egel-model.png" } },
+        { "id": "hamster", "name": "Hoofd vol plannen. Handen vol snacks.", "img": "images/dieren/hamster-model.png", "imgs": { "zwart": "images/dieren/hamster-model.png" } },
+        { "id": "kat", "name": "Druk bezig met niks.", "img": "images/dieren/kat-model.png", "imgs": { "zwart": "images/dieren/kat-model.png" } },
+        { "id": "panda", "name": "Vandaag is een morgenprobleem.", "img": "images/dieren/panda-model.png", "imgs": { "zwart": "images/dieren/panda-model.png" } },
+        { "id": "otter", "name": "Gewoon lekker meedrijven.", "img": "images/dieren/otter-model.png", "imgs": { "zwart": "images/dieren/otter-model.png" } },
+        { "id": "konijn", "name": "Kleine stapjes. Grootse plannen.", "img": "images/dieren/konijn-model.png", "imgs": { "zwart": "images/dieren/konijn-model.png" } },
+        { "id": "vos", "name": "Beetje eigenwijs. Helemaal mezelf.", "img": "images/dieren/vos-model.png", "imgs": { "zwart": "images/dieren/vos-model.png" } },
+        { "id": "schildpad", "name": "Rustig aan. Ik kom er wel.", "img": "images/dieren/schildpad-model.png", "imgs": { "zwart": "images/dieren/schildpad-model.png" } },
+        { "id": "uil", "name": "Ik ben wakker. Dat is al heel wat.", "img": "images/dieren/uil-model.png", "imgs": { "zwart": "images/dieren/uil-model.png" } },
+        { "id": "alpaca", "name": "Geen drama. Wel een mening.", "img": "images/dieren/alpaca-model.png", "imgs": { "zwart": "images/dieren/alpaca-model.png" } },
+        { "id": "muis", "name": "Grootse dromen. Kleine pootjes.", "img": "images/dieren/muis-model.png", "imgs": { "zwart": "images/dieren/muis-model.png" } },
+        { "id": "pinguin", "name": "Netjes gekleed. Totaal geen plan.", "img": "images/dieren/pinguin-model.png", "imgs": { "zwart": "images/dieren/pinguin-model.png" } },
+        { "id": "krokodil", "name": "Zacht vanbinnen. Grote mond.", "img": "images/dieren/krokodil-model.png", "imgs": { "zwart": "images/dieren/krokodil-model.png" } }
       ]
     },
     {
@@ -115,86 +46,30 @@
       "kind": "kidtee",
       "price": 19.99,
       "cost": 0,
-      "sizes": [
-        "4/6 jaar",
-        "6/8 jaar",
-        "7/8 jaar",
-        "8/10 jaar",
-        "9/11 jaar",
-        "10/12 jaar",
-        "12/14 jaar"
-      ],
-      "colors": [
-        "zwart",
-        "navy",
-        "groen"
-      ],
+      "sizes": ["4/6 jaar","6/8 jaar","7/8 jaar","8/10 jaar","9/11 jaar","10/12 jaar","12/14 jaar"],
+      "colors": ["zwart","navy","groen"],
       "designs": [
-        {
-          "id": "gluhwein",
-          "name": "Team Glühwein",
-          "img": "images/kerst/gluhwein-kids-zwart-model.jpg",
-          "imgs": {
-            "zwart": "images/kerst/gluhwein-kids-zwart-model.jpg",
-            "navy": "images/kerst/gluhwein-kids-navy-model.jpg",
-            "groen": "images/kerst/gluhwein-kids-groen-model.jpg"
-          }
-        },
-        {
-          "id": "ikpiek",
-          "name": "Ik piek met kerst",
-          "img": "images/kerst/ikpiek-kids-zwart-model.jpg",
-          "imgs": {
-            "zwart": "images/kerst/ikpiek-kids-zwart-model.jpg",
-            "navy": "images/kerst/ikpiek-kids-navy-model.jpg",
-            "groen": "images/kerst/ikpiek-kids-groen-model.jpg"
-          }
-        },
-        {
-          "id": "kerstwarmer",
-          "name": "Jij maakt kerst warmer",
-          "img": "images/kerst/kerstwarmer-kids-zwart-model.jpg",
-          "imgs": {
-            "zwart": "images/kerst/kerstwarmer-kids-zwart-model.jpg",
-            "navy": "images/kerst/kerstwarmer-kids-navy-model.jpg",
-            "groen": "images/kerst/kerstwarmer-kids-groen-model.jpg"
-          }
-        },
-        {
-          "id": "koekje",
-          "name": "Koekje erbij?",
-          "img": "images/kerst/koekje-kids-zwart-model.jpg",
-          "imgs": {
-            "zwart": "images/kerst/koekje-kids-zwart-model.jpg",
-            "navy": "images/kerst/koekje-kids-navy-model.jpg",
-            "groen": "images/kerst/koekje-kids-groen-model.jpg"
-          }
-        },
-        {
-          "id": "warm",
-          "name": "Koud weer",
-          "img": "images/kerst/warm-kids-zwart-model.jpg",
-          "imgs": {
-            "zwart": "images/kerst/warm-kids-zwart-model.jpg",
-            "navy": "images/kerst/warm-kids-navy-model.jpg",
-            "groen": "images/kerst/warm-kids-groen-model.jpg"
-          }
-        },
-        {
-          "id": "hohoho",
-          "name": "Ho ho ho maar",
-          "img": "images/kerst/hohoho-kids-zwart-model.jpg",
-          "imgs": {
-            "zwart": "images/kerst/hohoho-kids-zwart-model.jpg",
-            "navy": "images/kerst/hohoho-kids-navy-model.jpg",
-            "groen": "images/kerst/hohoho-kids-groen-model.jpg"
-          }
-        },
-        {
-          "id": "warme-choco",
-          "name": "Team Warme Choco",
-          "img": ""
-        }
+        { "id": "gluhwein", "name": "Team Glühwein", "img": "images/kerst/gluhwein-kids-zwart-model.jpg", "imgs": { "zwart": "images/kerst/gluhwein-kids-zwart-model.jpg", "navy": "images/kerst/gluhwein-kids-navy-model.jpg", "groen": "images/kerst/gluhwein-kids-groen-model.jpg" } },
+        { "id": "ikpiek", "name": "Ik piek met kerst", "img": "images/kerst/ikpiek-kids-zwart-model.jpg", "imgs": { "zwart": "images/kerst/ikpiek-kids-zwart-model.jpg", "navy": "images/kerst/ikpiek-kids-navy-model.jpg", "groen": "images/kerst/ikpiek-kids-groen-model.jpg" } },
+        { "id": "kerstwarmer", "name": "Jij maakt kerst warmer", "img": "images/kerst/kerstwarmer-kids-zwart-model.jpg", "imgs": { "zwart": "images/kerst/kerstwarmer-kids-zwart-model.jpg", "navy": "images/kerst/kerstwarmer-kids-navy-model.jpg", "groen": "images/kerst/kerstwarmer-kids-groen-model.jpg" } },
+        { "id": "koekje", "name": "Koekje erbij?", "img": "images/kerst/koekje-kids-zwart-model.jpg", "imgs": { "zwart": "images/kerst/koekje-kids-zwart-model.jpg", "navy": "images/kerst/koekje-kids-navy-model.jpg", "groen": "images/kerst/koekje-kids-groen-model.jpg" } },
+        { "id": "warm", "name": "Koud weer", "img": "images/kerst/warm-kids-zwart-model.jpg", "imgs": { "zwart": "images/kerst/warm-kids-zwart-model.jpg", "navy": "images/kerst/warm-kids-navy-model.jpg", "groen": "images/kerst/warm-kids-groen-model.jpg" } },
+        { "id": "hohoho", "name": "Ho ho ho maar", "img": "images/kerst/hohoho-kids-zwart-model.jpg", "imgs": { "zwart": "images/kerst/hohoho-kids-zwart-model.jpg", "navy": "images/kerst/hohoho-kids-navy-model.jpg", "groen": "images/kerst/hohoho-kids-groen-model.jpg" } },
+        { "id": "warme-choco", "name": "Team Warme Choco", "img": "" },
+        { "id": "luiaard", "name": "Ik ben niet traag. Ik spaar energie.", "img": "images/dieren/luiaard-model.png", "imgs": { "zwart": "images/dieren/luiaard-model.png" } },
+        { "id": "egel", "name": "Sociale batterij bijna leeg.", "img": "images/dieren/egel-model.png", "imgs": { "zwart": "images/dieren/egel-model.png" } },
+        { "id": "hamster", "name": "Hoofd vol plannen. Handen vol snacks.", "img": "images/dieren/hamster-model.png", "imgs": { "zwart": "images/dieren/hamster-model.png" } },
+        { "id": "kat", "name": "Druk bezig met niks.", "img": "images/dieren/kat-model.png", "imgs": { "zwart": "images/dieren/kat-model.png" } },
+        { "id": "panda", "name": "Vandaag is een morgenprobleem.", "img": "images/dieren/panda-model.png", "imgs": { "zwart": "images/dieren/panda-model.png" } },
+        { "id": "otter", "name": "Gewoon lekker meedrijven.", "img": "images/dieren/otter-model.png", "imgs": { "zwart": "images/dieren/otter-model.png" } },
+        { "id": "konijn", "name": "Kleine stapjes. Grootse plannen.", "img": "images/dieren/konijn-model.png", "imgs": { "zwart": "images/dieren/konijn-model.png" } },
+        { "id": "vos", "name": "Beetje eigenwijs. Helemaal mezelf.", "img": "images/dieren/vos-model.png", "imgs": { "zwart": "images/dieren/vos-model.png" } },
+        { "id": "schildpad", "name": "Rustig aan. Ik kom er wel.", "img": "images/dieren/schildpad-model.png", "imgs": { "zwart": "images/dieren/schildpad-model.png" } },
+        { "id": "uil", "name": "Ik ben wakker. Dat is al heel wat.", "img": "images/dieren/uil-model.png", "imgs": { "zwart": "images/dieren/uil-model.png" } },
+        { "id": "alpaca", "name": "Geen drama. Wel een mening.", "img": "images/dieren/alpaca-model.png", "imgs": { "zwart": "images/dieren/alpaca-model.png" } },
+        { "id": "muis", "name": "Grootse dromen. Kleine pootjes.", "img": "images/dieren/muis-model.png", "imgs": { "zwart": "images/dieren/muis-model.png" } },
+        { "id": "pinguin", "name": "Netjes gekleed. Totaal geen plan.", "img": "images/dieren/pinguin-model.png", "imgs": { "zwart": "images/dieren/pinguin-model.png" } },
+        { "id": "krokodil", "name": "Zacht vanbinnen. Grote mond.", "img": "images/dieren/krokodil-model.png", "imgs": { "zwart": "images/dieren/krokodil-model.png" } }
       ]
     },
     {
@@ -203,79 +78,29 @@
       "kind": "hoodie",
       "price": 29.99,
       "cost": 0,
-      "sizes": [
-        "S/110-116",
-        "M/122-128",
-        "L/134-140",
-        "XL/146-152",
-        "XXL/158-164"
-      ],
-      "colors": [
-        "zwart",
-        "navy",
-        "groen"
-      ],
+      "sizes": ["S/110-116","M/122-128","L/134-140","XL/146-152","XXL/158-164"],
+      "colors": ["zwart","navy","groen"],
       "designs": [
-        {
-          "id": "gluhwein",
-          "name": "Team Glühwein",
-          "img": "images/kerst/gluhwein-kidshoodie-zwart-model.jpg",
-          "imgs": {
-            "zwart": "images/kerst/gluhwein-kidshoodie-zwart-model.jpg",
-            "navy": "images/kerst/gluhwein-kidshoodie-navy-model.jpg",
-            "groen": "images/kerst/gluhwein-kidshoodie-groen-model.jpg"
-          }
-        },
-        {
-          "id": "ikpiek",
-          "name": "Ik piek met kerst",
-          "img": "images/kerst/ikpiek-kidshoodie-zwart-model.jpg",
-          "imgs": {
-            "zwart": "images/kerst/ikpiek-kidshoodie-zwart-model.jpg",
-            "navy": "images/kerst/ikpiek-kidshoodie-navy-model.jpg",
-            "groen": "images/kerst/ikpiek-kidshoodie-groen-model.jpg"
-          }
-        },
-        {
-          "id": "kerstwarmer",
-          "name": "Jij maakt kerst warmer",
-          "img": "images/kerst/kerstwarmer-kidshoodie-zwart-model.jpg",
-          "imgs": {
-            "zwart": "images/kerst/kerstwarmer-kidshoodie-zwart-model.jpg",
-            "navy": "images/kerst/kerstwarmer-kidshoodie-navy-model.jpg",
-            "groen": "images/kerst/kerstwarmer-kidshoodie-groen-model.jpg"
-          }
-        },
-        {
-          "id": "koekje",
-          "name": "Koekje erbij?",
-          "img": "images/kerst/koekje-kidshoodie-zwart-model.jpg",
-          "imgs": {
-            "zwart": "images/kerst/koekje-kidshoodie-zwart-model.jpg",
-            "navy": "images/kerst/koekje-kidshoodie-navy-model.jpg",
-            "groen": "images/kerst/koekje-kidshoodie-groen-model.jpg"
-          }
-        },
-        {
-          "id": "warm",
-          "name": "Koud weer",
-          "img": "images/kerst/warm-kidshoodie-zwart-model.jpg",
-          "imgs": {
-            "zwart": "images/kerst/warm-kidshoodie-zwart-model.jpg",
-            "navy": "images/kerst/warm-kidshoodie-navy-model.jpg",
-            "groen": "images/kerst/warm-kidshoodie-groen-model.jpg"
-          }
-        },
-        {
-          "id": "hohoho",
-          "name": "Ho ho ho maar",
-          "img": "images/kerst/hohoho-kidshoodie-zwart-model.jpg",
-          "imgs": {
-            "zwart": "images/kerst/hohoho-kidshoodie-zwart-model.jpg",
-            "navy": "images/kerst/hohoho-kidshoodie-navy-model.jpg",
-            "groen": "images/kerst/hohoho-kidshoodie-groen-model.jpg"
-          }
-        }
+        { "id": "gluhwein", "name": "Team Glühwein", "img": "images/kerst/gluhwein-kidshoodie-zwart-model.jpg", "imgs": { "zwart": "images/kerst/gluhwein-kidshoodie-zwart-model.jpg", "navy": "images/kerst/gluhwein-kidshoodie-navy-model.jpg", "groen": "images/kerst/gluhwein-kidshoodie-groen-model.jpg" } },
+        { "id": "ikpiek", "name": "Ik piek met kerst", "img": "images/kerst/ikpiek-kidshoodie-zwart-model.jpg", "imgs": { "zwart": "images/kerst/ikpiek-kidshoodie-zwart-model.jpg", "navy": "images/kerst/ikpiek-kidshoodie-navy-model.jpg", "groen": "images/kerst/ikpiek-kidshoodie-groen-model.jpg" } },
+        { "id": "kerstwarmer", "name": "Jij maakt kerst warmer", "img": "images/kerst/kerstwarmer-kidshoodie-zwart-model.jpg", "imgs": { "zwart": "images/kerst/kerstwarmer-kidshoodie-zwart-model.jpg", "navy": "images/kerst/kerstwarmer-kidshoodie-navy-model.jpg", "groen": "images/kerst/kerstwarmer-kidshoodie-groen-model.jpg" } },
+        { "id": "koekje", "name": "Koekje erbij?", "img": "images/kerst/koekje-kidshoodie-zwart-model.jpg", "imgs": { "zwart": "images/kerst/koekje-kidshoodie-zwart-model.jpg", "navy": "images/kerst/koekje-kidshoodie-navy-model.jpg", "groen": "images/kerst/koekje-kidshoodie-groen-model.jpg" } },
+        { "id": "warm", "name": "Koud weer", "img": "images/kerst/warm-kidshoodie-zwart-model.jpg", "imgs": { "zwart": "images/kerst/warm-kidshoodie-zwart-model.jpg", "navy": "images/kerst/warm-kidshoodie-navy-model.jpg", "groen": "images/kerst/warm-kidshoodie-groen-model.jpg" } },
+        { "id": "hohoho", "name": "Ho ho ho maar", "img": "images/kerst/hohoho-kidshoodie-zwart-model.jpg", "imgs": { "zwart": "images/kerst/hohoho-kidshoodie-zwart-model.jpg", "navy": "images/kerst/hohoho-kidshoodie-navy-model.jpg", "groen": "images/kerst/hohoho-kidshoodie-groen-model.jpg" } },
+        { "id": "luiaard", "name": "Ik ben niet traag. Ik spaar energie.", "img": "images/dieren/luiaard-model.png", "imgs": { "zwart": "images/dieren/luiaard-model.png" } },
+        { "id": "egel", "name": "Sociale batterij bijna leeg.", "img": "images/dieren/egel-model.png", "imgs": { "zwart": "images/dieren/egel-model.png" } },
+        { "id": "hamster", "name": "Hoofd vol plannen. Handen vol snacks.", "img": "images/dieren/hamster-model.png", "imgs": { "zwart": "images/dieren/hamster-model.png" } },
+        { "id": "kat", "name": "Druk bezig met niks.", "img": "images/dieren/kat-model.png", "imgs": { "zwart": "images/dieren/kat-model.png" } },
+        { "id": "panda", "name": "Vandaag is een morgenprobleem.", "img": "images/dieren/panda-model.png", "imgs": { "zwart": "images/dieren/panda-model.png" } },
+        { "id": "otter", "name": "Gewoon lekker meedrijven.", "img": "images/dieren/otter-model.png", "imgs": { "zwart": "images/dieren/otter-model.png" } },
+        { "id": "konijn", "name": "Kleine stapjes. Grootse plannen.", "img": "images/dieren/konijn-model.png", "imgs": { "zwart": "images/dieren/konijn-model.png" } },
+        { "id": "vos", "name": "Beetje eigenwijs. Helemaal mezelf.", "img": "images/dieren/vos-model.png", "imgs": { "zwart": "images/dieren/vos-model.png" } },
+        { "id": "schildpad", "name": "Rustig aan. Ik kom er wel.", "img": "images/dieren/schildpad-model.png", "imgs": { "zwart": "images/dieren/schildpad-model.png" } },
+        { "id": "uil", "name": "Ik ben wakker. Dat is al heel wat.", "img": "images/dieren/uil-model.png", "imgs": { "zwart": "images/dieren/uil-model.png" } },
+        { "id": "alpaca", "name": "Geen drama. Wel een mening.", "img": "images/dieren/alpaca-model.png", "imgs": { "zwart": "images/dieren/alpaca-model.png" } },
+        { "id": "muis", "name": "Grootse dromen. Kleine pootjes.", "img": "images/dieren/muis-model.png", "imgs": { "zwart": "images/dieren/muis-model.png" } },
+        { "id": "pinguin", "name": "Netjes gekleed. Totaal geen plan.", "img": "images/dieren/pinguin-model.png", "imgs": { "zwart": "images/dieren/pinguin-model.png" } },
+        { "id": "krokodil", "name": "Zacht vanbinnen. Grote mond.", "img": "images/dieren/krokodil-model.png", "imgs": { "zwart": "images/dieren/krokodil-model.png" } }
       ]
     },
     {
@@ -284,79 +109,29 @@
       "kind": "sweater",
       "price": 27.99,
       "cost": 0,
-      "sizes": [
-        "S/110-116",
-        "M/122-128",
-        "L/134-140",
-        "XL/146-152",
-        "XXL/158-164"
-      ],
-      "colors": [
-        "zwart",
-        "navy",
-        "groen"
-      ],
+      "sizes": ["S/110-116","M/122-128","L/134-140","XL/146-152","XXL/158-164"],
+      "colors": ["zwart","navy","groen"],
       "designs": [
-        {
-          "id": "gluhwein",
-          "name": "Team Glühwein",
-          "img": "images/kerst/gluhwein-kidstrui-zwart-model.jpg",
-          "imgs": {
-            "zwart": "images/kerst/gluhwein-kidstrui-zwart-model.jpg",
-            "navy": "images/kerst/gluhwein-kidstrui-navy-model.jpg",
-            "groen": "images/kerst/gluhwein-kidstrui-groen-model.jpg"
-          }
-        },
-        {
-          "id": "ikpiek",
-          "name": "Ik piek met kerst",
-          "img": "images/kerst/ikpiek-kidstrui-zwart-model.jpg",
-          "imgs": {
-            "zwart": "images/kerst/ikpiek-kidstrui-zwart-model.jpg",
-            "navy": "images/kerst/ikpiek-kidstrui-navy-model.jpg",
-            "groen": "images/kerst/ikpiek-kidstrui-groen-model.jpg"
-          }
-        },
-        {
-          "id": "kerstwarmer",
-          "name": "Jij maakt kerst warmer",
-          "img": "images/kerst/kerstwarmer-kidstrui-zwart-model.jpg",
-          "imgs": {
-            "zwart": "images/kerst/kerstwarmer-kidstrui-zwart-model.jpg",
-            "navy": "images/kerst/kerstwarmer-kidstrui-navy-model.jpg",
-            "groen": "images/kerst/kerstwarmer-kidstrui-groen-model.jpg"
-          }
-        },
-        {
-          "id": "koekje",
-          "name": "Koekje erbij?",
-          "img": "images/kerst/koekje-kidstrui-zwart-model.jpg",
-          "imgs": {
-            "zwart": "images/kerst/koekje-kidstrui-zwart-model.jpg",
-            "navy": "images/kerst/koekje-kidstrui-navy-model.jpg",
-            "groen": "images/kerst/koekje-kidstrui-groen-model.jpg"
-          }
-        },
-        {
-          "id": "warm",
-          "name": "Koud weer",
-          "img": "images/kerst/warm-kidstrui-zwart-model.jpg",
-          "imgs": {
-            "zwart": "images/kerst/warm-kidstrui-zwart-model.jpg",
-            "navy": "images/kerst/warm-kidstrui-navy-model.jpg",
-            "groen": "images/kerst/warm-kidstrui-groen-model.jpg"
-          }
-        },
-        {
-          "id": "hohoho",
-          "name": "Ho ho ho maar",
-          "img": "images/kerst/hohoho-kidstrui-zwart-model.jpg",
-          "imgs": {
-            "zwart": "images/kerst/hohoho-kidstrui-zwart-model.jpg",
-            "navy": "images/kerst/hohoho-kidstrui-navy-model.jpg",
-            "groen": "images/kerst/hohoho-kidstrui-groen-model.jpg"
-          }
-        }
+        { "id": "gluhwein", "name": "Team Glühwein", "img": "images/kerst/gluhwein-kidstrui-zwart-model.jpg", "imgs": { "zwart": "images/kerst/gluhwein-kidstrui-zwart-model.jpg", "navy": "images/kerst/gluhwein-kidstrui-navy-model.jpg", "groen": "images/kerst/gluhwein-kidstrui-groen-model.jpg" } },
+        { "id": "ikpiek", "name": "Ik piek met kerst", "img": "images/kerst/ikpiek-kidstrui-zwart-model.jpg", "imgs": { "zwart": "images/kerst/ikpiek-kidstrui-zwart-model.jpg", "navy": "images/kerst/ikpiek-kidstrui-navy-model.jpg", "groen": "images/kerst/ikpiek-kidstrui-groen-model.jpg" } },
+        { "id": "kerstwarmer", "name": "Jij maakt kerst warmer", "img": "images/kerst/kerstwarmer-kidstrui-zwart-model.jpg", "imgs": { "zwart": "images/kerst/kerstwarmer-kidstrui-zwart-model.jpg", "navy": "images/kerst/kerstwarmer-kidstrui-navy-model.jpg", "groen": "images/kerst/kerstwarmer-kidstrui-groen-model.jpg" } },
+        { "id": "koekje", "name": "Koekje erbij?", "img": "images/kerst/koekje-kidstrui-zwart-model.jpg", "imgs": { "zwart": "images/kerst/koekje-kidstrui-zwart-model.jpg", "navy": "images/kerst/koekje-kidstrui-navy-model.jpg", "groen": "images/kerst/koekje-kidstrui-groen-model.jpg" } },
+        { "id": "warm", "name": "Koud meer", "img": "images/kerst/warm-kidstrui-zwart-model.jpg", "imgs": { "zwart": "images/kerst/warm-kidstrui-zwart-model.jpg", "navy": "images/kerst/warm-kidstrui-navy-model.jpg", "groen": "images/kerst/warm-kidstrui-groen-model.jpg" } },
+        { "id": "hohoho", "name": "Ho ho ho maar", "img": "images/kerst/hohoho-kidstrui-zwart-model.jpg", "imgs": { "zwart": "images/kerst/hohoho-kidstrui-zwart-model.jpg", "navy": "images/kerst/hohoho-kidstrui-navy-model.jpg", "groen": "images/kerst/hohoho-kidstrui-groen-model.jpg" } },
+        { "id": "luiaard", "name": "Ik ben niet traag. Ik spaar energie.", "img": "images/dieren/luiaard-model.png", "imgs": { "zwart": "images/dieren/luiaard-model.png" } },
+        { "id": "egel", "name": "Sociale batterij bijna leeg.", "img": "images/dieren/egel-model.png", "imgs": { "zwart": "images/dieren/egel-model.png" } },
+        { "id": "hamster", "name": "Hoofd vol plannen. Handen vol snacks.", "img": "images/dieren/hamster-model.png", "imgs": { "zwart": "images/dieren/hamster-model.png" } },
+        { "id": "kat", "name": "Druk bezig met niks.", "img": "images/dieren/kat-model.png", "imgs": { "zwart": "images/dieren/kat-model.png" } },
+        { "id": "panda", "name": "Vandaag is een morgenprobleem.", "img": "images/dieren/panda-model.png", "imgs": { "zwart": "images/dieren/panda-model.png" } },
+        { "id": "otter", "name": "Gewoon lekker meedrijven.", "img": "images/dieren/otter-model.png", "imgs": { "zwart": "images/dieren/otter-model.png" } },
+        { "id": "konijn", "name": "Kleine stapjes. Grootse plannen.", "img": "images/dieren/konijn-model.png", "imgs": { "zwart": "images/dieren/konijn-model.png" } },
+        { "id": "vos", "name": "Beetje eigenwijs. Helemaal mezelf.", "img": "images/dieren/vos-model.png", "imgs": { "zwart": "images/dieren/vos-model.png" } },
+        { "id": "schildpad", "name": "Rustig aan. Ik kom er wel.", "img": "images/dieren/schildpad-model.png", "imgs": { "zwart": "images/dieren/schildpad-model.png" } },
+        { "id": "uil", "name": "Ik ben wakker. Dat is al heel wat.", "img": "images/dieren/uil-model.png", "imgs": { "zwart": "images/dieren/uil-model.png" } },
+        { "id": "alpaca", "name": "Geen drama. Wel een mening.", "img": "images/dieren/alpaca-model.png", "imgs": { "zwart": "images/dieren/alpaca-model.png" } },
+        { "id": "muis", "name": "Grootse dromen. Kleine pootjes.", "img": "images/dieren/muis-model.png", "imgs": { "zwart": "images/dieren/muis-model.png" } },
+        { "id": "pinguin", "name": "Netjes gekleed. Totaal geen plan.", "img": "images/dieren/pinguin-model.png", "imgs": { "zwart": "images/dieren/pinguin-model.png" } },
+        { "id": "krokodil", "name": "Zacht vanbinnen. Grote mond.", "img": "images/dieren/krokodil-model.png", "imgs": { "zwart": "images/dieren/krokodil-model.png" } }
       ]
     },
     {
@@ -365,100 +140,37 @@
       "kind": "hoodie",
       "price": 38.99,
       "cost": 0,
-      "sizes": [
-        "S",
-        "M",
-        "L",
-        "XL",
-        "XXL",
-        "3XL"
-      ],
-      "colors": [
-        "zwart",
-        "navy",
-        "groen"
-      ],
+      "sizes": ["S","M","L","XL","XXL","3XL"],
+      "colors": ["zwart","navy","groen"],
       "stock": {
-        "S|zwart": 1,
-        "S|navy": 1,
-        "S|groen": 1,
-        "M|zwart": 1,
-        "M|navy": 1,
-        "M|groen": 1,
-        "L|zwart": 1,
-        "L|navy": 1,
-        "L|groen": 1,
-        "XL|zwart": 1,
-        "XL|navy": 1,
-        "XL|groen": 1,
-        "XXL|zwart": 1,
-        "XXL|navy": 1,
-        "XXL|groen": 1,
-        "3XL|zwart": 1,
-        "3XL|navy": 1,
-        "3XL|groen": 1
+        "S|zwart": 1, "S|navy": 1, "S|groen": 1,
+        "M|zwart": 1, "M|navy": 1, "M|groen": 1,
+        "L|zwart": 1, "L|navy": 1, "L|groen": 1,
+        "XL|zwart": 1, "XL|navy": 1, "XL|groen": 1,
+        "XXL|zwart": 1, "XXL|navy": 1, "XXL|groen": 1,
+        "3XL|zwart": 1, "3XL|navy": 1, "3XL|groen": 1
       },
       "designs": [
-        {
-          "id": "gluhwein",
-          "name": "Team Glühwein",
-          "img": "images/kerst/gluhwein-hoodie-zwart.jpg",
-          "imgs": {
-            "groen": "images/kerst/gluhwein-hoodie-groen.jpg",
-            "navy": "images/kerst/gluhwein-hoodie-navy.jpg",
-            "zwart": "images/kerst/gluhwein-hoodie-zwart.jpg"
-          }
-        },
-        {
-          "id": "ikpiek",
-          "name": "Ik piek met kerst",
-          "img": "images/kerst/ikpiek-hoodie-zwart.jpg",
-          "imgs": {
-            "groen": "images/kerst/ikpiek-hoodie-groen.jpg",
-            "navy": "images/kerst/ikpiek-hoodie-navy.jpg",
-            "zwart": "images/kerst/ikpiek-hoodie-zwart.jpg"
-          }
-        },
-        {
-          "id": "kerstwarmer",
-          "name": "Jij maakt kerst warmer",
-          "img": "images/kerst/kerstwarmer-hoodie-zwart.jpg",
-          "imgs": {
-            "groen": "images/kerst/kerstwarmer-hoodie-groen.jpg",
-            "navy": "images/kerst/kerstwarmer-hoodie-navy.jpg",
-            "zwart": "images/kerst/kerstwarmer-hoodie-zwart.jpg"
-          }
-        },
-        {
-          "id": "koekje",
-          "name": "Koekje erbij?",
-          "img": "images/kerst/koekje-hoodie-zwart.jpg",
-          "imgs": {
-            "groen": "images/kerst/koekje-hoodie-groen.jpg",
-            "navy": "images/kerst/koekje-hoodie-navy.jpg",
-            "zwart": "images/kerst/koekje-hoodie-zwart.jpg"
-          }
-        },
-        {
-          "id": "warm",
-          "name": "Koud weer",
-          "img": "images/kerst/warm-hoodie-zwart.jpg",
-          "imgs": {
-            "groen": "images/kerst/warm-hoodie-groen.jpg",
-            "navy": "images/kerst/warm-hoodie-navy.jpg",
-            "zwart": "images/kerst/warm-hoodie-zwart.jpg"
-          }
-        },
-        {
-          "id": "hohoho",
-          "name": "Ho ho ho maar",
-          "img": "images/kerst/hohoho-hoodie-zwart.jpg",
-          "imgs": {
-            "groen": "images/kerst/hohoho-hoodie-groen.jpg",
-            "navy": "images/kerst/hohoho-hoodie-navy.jpg",
-            "zwart": "images/kerst/hohoho-hoodie-zwart.jpg"
-          }
-        }
+        { "id": "gluhwein", "name": "Team Glühwein", "img": "images/kerst/gluhwein-hoodie-zwart.jpg", "imgs": { "groen": "images/kerst/gluhwein-hoodie-groen.jpg", "navy": "images/kerst/gluhwein-hoodie-navy.jpg", "zwart": "images/kerst/gluhwein-hoodie-zwart.jpg" } },
+        { "id": "ikpiek", "name": "Ik piek met kerst", "img": "images/kerst/ikpiek-hoodie-zwart.jpg", "imgs": { "groen": "images/kerst/ikpiek-hoodie-groen.jpg", "navy": "images/kerst/ikpiek-hoodie-navy.jpg", "zwart": "images/kerst/ikpiek-hoodie-zwart.jpg" } },
+        { "id": "kerstwarmer", "name": "Jij maakt kerst warmer", "img": "images/kerst/kerstwarmer-hoodie-zwart.jpg", "imgs": { "groen": "images/kerst/kerstwarmer-hoodie-groen.jpg", "navy": "images/kerst/kerstwarmer-hoodie-navy.jpg", "zwart": "images/kerst/kerstwarmer-hoodie-zwart.jpg" } },
+        { "id": "koekje", "name": "Koekje erbij?", "img": "images/kerst/koekje-hoodie-zwart.jpg", "imgs": { "groen": "images/kerst/koekje-hoodie-groen.jpg", "navy": "images/kerst/koekje-hoodie-navy.jpg", "zwart": "images/kerst/koekje-hoodie-zwart.jpg" } },
+        { "id": "warm", "name": "Koud weer", "img": "images/kerst/warm-hoodie-zwart.jpg", "imgs": { "groen": "images/kerst/warm-hoodie-groen.jpg", "navy": "images/kerst/warm-hoodie-navy.jpg", "zwart": "images/kerst/warm-hoodie-zwart.jpg" } },
+        { "id": "hohoho", "name": "Ho ho ho maar", "img": "images/kerst/hohoho-hoodie-zwart.jpg", "imgs": { "groen": "images/kerst/hohoho-hoodie-groen.jpg", "navy": "images/kerst/hohoho-hoodie-navy.jpg", "zwart": "images/kerst/hohoho-hoodie-zwart.jpg" } },
+        { "id": "luiaard", "name": "Ik ben niet traag. Ik spaar energie.", "img": "images/dieren/luiaard-model.png", "imgs": { "zwart": "images/dieren/luiaard-model.png" } },
+        { "id": "egel", "name": "Sociale batterij bijna leeg.", "img": "images/dieren/egel-model.png", "imgs": { "zwart": "images/dieren/egel-model.png" } },
+        { "id": "hamster", "name": "Hoofd vol plannen. Handen vol snacks.", "img": "images/dieren/hamster-model.png", "imgs": { "zwart": "images/dieren/hamster-model.png" } },
+        { "id": "kat", "name": "Druk bezig met niks.", "img": "images/dieren/kat-model.png", "imgs": { "zwart": "images/dieren/kat-model.png" } },
+        { "id": "panda", "name": "Vandaag is een morgenprobleem.", "img": "images/dieren/panda-model.png", "imgs": { "zwart": "images/dieren/panda-model.png" } },
+        { "id": "otter", "name": "Gewoon lekker meedrijven.", "img": "images/dieren/otter-model.png", "imgs": { "zwart": "images/dieren/otter-model.png" } },
+        { "id": "konijn", "name": "Kleine stapjes. Grootse plannen.", "img": "images/dieren/konijn-model.png", "imgs": { "zwart": "images/dieren/konijn-model.png" } },
+        { "id": "vos", "name": "Beetje eigenwijs. Helemaal mezelf.", "img": "images/dieren/vos-model.png", "imgs": { "zwart": "images/dieren/vos-model.png" } },
+        { "id": "schildpad", "name": "Rustig aan. Ik kom er wel.", "img": "images/dieren/schildpad-model.png", "imgs": { "zwart": "images/dieren/schildpad-model.png" } },
+        { "id": "uil", "name": "Ik ben wakker. Dat is al heel wat.", "img": "images/dieren/uil-model.png", "imgs": { "zwart": "images/dieren/uil-model.png" } },
+        { "id": "alpaca", "name": "Geen drama. Wel een mening.", "img": "images/dieren/alpaca-model.png", "imgs": { "zwart": "images/dieren/alpaca-model.png" } },
+        { "id": "muis", "name": "Grootse dromen. Kleine pootjes.", "img": "images/dieren/muis-model.png", "imgs": { "zwart": "images/dieren/muis-model.png" } },
+        { "id": "pinguin", "name": "Netjes gekleed. Totaal geen plan.", "img": "images/dieren/pinguin-model.png", "imgs": { "zwart": "images/dieren/pinguin-model.png" } },
+        { "id": "krokodil", "name": "Zacht vanbinnen. Grote mond.", "img": "images/dieren/krokodil-model.png", "imgs": { "zwart": "images/dieren/krokodil-model.png" } }
       ]
     },
     {
@@ -467,875 +179,34 @@
       "kind": "sweater",
       "price": 34.99,
       "cost": 0,
-      "sizes": [
-        "S",
-        "M",
-        "L",
-        "XL",
-        "XXL",
-        "3XL"
-      ],
-      "colors": [
-        "zwart",
-        "navy",
-        "groen"
-      ],
+      "sizes": ["S","M","L","XL","XXL","3XL"],
+      "colors": ["zwart","navy","groen"],
       "stock": {
-        "S|zwart": 1,
-        "S|navy": 1,
-        "S|groen": 1,
-        "M|zwart": 1,
-        "M|navy": 1,
-        "M|groen": 1,
-        "L|zwart": 1,
-        "L|navy": 1,
-        "L|groen": 1,
-        "XL|zwart": 1,
-        "XL|navy": 1,
-        "XL|groen": 1,
-        "XXL|zwart": 1,
-        "XXL|navy": 1,
-        "XXL|groen": 1,
-        "3XL|zwart": 1,
-        "3XL|navy": 1,
-        "3XL|groen": 1
+        "S|zwart": 1, "S|navy": 1, "S|groen": 1,
+        "M|zwart": 1, "M|navy": 1, "M|groen": 1,
+        "L|zwart": 1, "L|navy": 1, "L|groen": 1,
+        "XL|zwart": 1, "XL|navy": 1, "XL|groen": 1,
+        "XXL|zwart": 1, "XXL|navy": 1, "XXL|groen": 1,
+        "3XL|zwart": 1, "3XL|navy": 1, "3XL|groen": 1
       },
       "designs": [
-        {
-          "id": "gluhwein",
-          "name": "Team Glühwein",
-          "img": "images/kerst/gluhwein-trui-zwart.jpg",
-          "imgs": {
-            "groen": "images/kerst/gluhwein-trui-groen.jpg",
-            "navy": "images/kerst/gluhwein-trui-navy.jpg",
-            "zwart": "images/kerst/gluhwein-trui-zwart.jpg"
-          }
-        },
-        {
-          "id": "ikpiek",
-          "name": "Ik piek met kerst",
-          "img": "images/kerst/ikpiek-trui-zwart.jpg",
-          "imgs": {
-            "groen": "images/kerst/ikpiek-trui-groen.jpg",
-            "navy": "images/kerst/ikpiek-trui-navy.jpg",
-            "zwart": "images/kerst/ikpiek-trui-zwart.jpg"
-          }
-        },
-        {
-          "id": "warm",
-          "name": "Koud weer",
-          "img": "images/kerst/warm-trui-zwart.jpg",
-          "imgs": {
-            "groen": "images/kerst/warm-trui-groen.jpg",
-            "navy": "images/kerst/warm-trui-navy.jpg",
-            "zwart": "images/kerst/warm-trui-zwart.jpg"
-          }
-        }
-      ]
-    },
-    {
-      "id": "dieren",
-      "name": "Dieren T-shirt",
-      "kind": "tee",
-      "price": 24.99,
-      "cost": 0,
-      "sizes": [
-        "S",
-        "M",
-        "L",
-        "XL",
-        "XXL",
-        "3XL"
-      ],
-      "colors": [
-        "zwart",
-        "navy",
-        "groen",
-        "wit",
-        "grijs"
-      ],
-      "designs": [
-        {
-          "id": "luiaard",
-          "name": "Ik ben niet traag. Ik spaar energie.",
-          "img": "images/dieren/luiaard-model.png",
-          "imgs": {
-            "zwart": "images/dieren/luiaard-model.png"
-          }
-        },
-        {
-          "id": "egel",
-          "name": "Sociale batterij bijna leeg.",
-          "img": "images/dieren/egel-model.png",
-          "imgs": {
-            "zwart": "images/dieren/egel-model.png"
-          }
-        },
-        {
-          "id": "hamster",
-          "name": "Hoofd vol plannen. Handen vol snacks.",
-          "img": "images/dieren/hamster-model.png",
-          "imgs": {
-            "zwart": "images/dieren/hamster-model.png"
-          }
-        },
-        {
-          "id": "kat",
-          "name": "Druk bezig met niks.",
-          "img": "images/dieren/kat-model.png",
-          "imgs": {
-            "zwart": "images/dieren/kat-model.png"
-          }
-        },
-        {
-          "id": "panda",
-          "name": "Vandaag is een morgenprobleem.",
-          "img": "images/dieren/panda-model.png",
-          "imgs": {
-            "zwart": "images/dieren/panda-model.png"
-          }
-        },
-        {
-          "id": "otter",
-          "name": "Gewoon lekker meedrijven.",
-          "img": "images/dieren/otter-model.png",
-          "imgs": {
-            "zwart": "images/dieren/otter-model.png"
-          }
-        },
-        {
-          "id": "konijn",
-          "name": "Kleine stapjes. Grootse plannen.",
-          "img": "images/dieren/konijn-model.png",
-          "imgs": {
-            "zwart": "images/dieren/konijn-model.png"
-          }
-        },
-        {
-          "id": "vos",
-          "name": "Beetje eigenwijs. Helemaal mezelf.",
-          "img": "images/dieren/vos-model.png",
-          "imgs": {
-            "zwart": "images/dieren/vos-model.png"
-          }
-        },
-        {
-          "id": "schildpad",
-          "name": "Rustig aan. Ik kom er wel.",
-          "img": "images/dieren/schildpad-model.png",
-          "imgs": {
-            "zwart": "images/dieren/schildpad-model.png"
-          }
-        },
-        {
-          "id": "uil",
-          "name": "Ik ben wakker. Dat is al heel wat.",
-          "img": "images/dieren/uil-model.png",
-          "imgs": {
-            "zwart": "images/dieren/uil-model.png"
-          }
-        },
-        {
-          "id": "alpaca",
-          "name": "Geen drama. Wel een mening.",
-          "img": "images/dieren/alpaca-model.png",
-          "imgs": {
-            "zwart": "images/dieren/alpaca-model.png"
-          }
-        },
-        {
-          "id": "muis",
-          "name": "Grootse dromen. Kleine pootjes.",
-          "img": "images/dieren/muis-model.png",
-          "imgs": {
-            "zwart": "images/dieren/muis-model.png"
-          }
-        },
-        {
-          "id": "pinguin",
-          "name": "Netjes gekleed. Totaal geen plan.",
-          "img": "images/dieren/pinguin-model.png",
-          "imgs": {
-            "zwart": "images/dieren/pinguin-model.png"
-          }
-        },
-        {
-          "id": "krokodil",
-          "name": "Zacht vanbinnen. Grote mond.",
-          "img": "images/dieren/krokodil-model.png",
-          "imgs": {
-            "zwart": "images/dieren/krokodil-model.png"
-          }
-        }
-      ]
-    },
-    {
-      "id": "kidsdieren",
-      "name": "Dieren Kinder-T-shirt",
-      "kind": "kidtee",
-      "price": 19.99,
-      "cost": 0,
-      "sizes": [
-        "4/6 jaar",
-        "6/8 jaar",
-        "7/8 jaar",
-        "8/10 jaar",
-        "9/11 jaar",
-        "10/12 jaar",
-        "12/14 jaar"
-      ],
-      "colors": [
-        "zwart",
-        "navy",
-        "groen"
-      ],
-      "designs": [
-        {
-          "id": "luiaard",
-          "name": "Ik ben niet traag. Ik spaar energie.",
-          "img": "images/dieren/luiaard-model.png",
-          "imgs": {
-            "zwart": "images/dieren/luiaard-model.png"
-          }
-        },
-        {
-          "id": "egel",
-          "name": "Sociale batterij bijna leeg.",
-          "img": "images/dieren/egel-model.png",
-          "imgs": {
-            "zwart": "images/dieren/egel-model.png"
-          }
-        },
-        {
-          "id": "hamster",
-          "name": "Hoofd vol plannen. Handen vol snacks.",
-          "img": "images/dieren/hamster-model.png",
-          "imgs": {
-            "zwart": "images/dieren/hamster-model.png"
-          }
-        },
-        {
-          "id": "kat",
-          "name": "Druk bezig met niks.",
-          "img": "images/dieren/kat-model.png",
-          "imgs": {
-            "zwart": "images/dieren/kat-model.png"
-          }
-        },
-        {
-          "id": "panda",
-          "name": "Vandaag is een morgenprobleem.",
-          "img": "images/dieren/panda-model.png",
-          "imgs": {
-            "zwart": "images/dieren/panda-model.png"
-          }
-        },
-        {
-          "id": "otter",
-          "name": "Gewoon lekker meedrijven.",
-          "img": "images/dieren/otter-model.png",
-          "imgs": {
-            "zwart": "images/dieren/otter-model.png"
-          }
-        },
-        {
-          "id": "konijn",
-          "name": "Kleine stapjes. Grootse plannen.",
-          "img": "images/dieren/konijn-model.png",
-          "imgs": {
-            "zwart": "images/dieren/konijn-model.png"
-          }
-        },
-        {
-          "id": "vos",
-          "name": "Beetje eigenwijs. Helemaal mezelf.",
-          "img": "images/dieren/vos-model.png",
-          "imgs": {
-            "zwart": "images/dieren/vos-model.png"
-          }
-        },
-        {
-          "id": "schildpad",
-          "name": "Rustig aan. Ik kom er wel.",
-          "img": "images/dieren/schildpad-model.png",
-          "imgs": {
-            "zwart": "images/dieren/schildpad-model.png"
-          }
-        },
-        {
-          "id": "uil",
-          "name": "Ik ben wakker. Dat is al heel wat.",
-          "img": "images/dieren/uil-model.png",
-          "imgs": {
-            "zwart": "images/dieren/uil-model.png"
-          }
-        },
-        {
-          "id": "alpaca",
-          "name": "Geen drama. Wel een mening.",
-          "img": "images/dieren/alpaca-model.png",
-          "imgs": {
-            "zwart": "images/dieren/alpaca-model.png"
-          }
-        },
-        {
-          "id": "muis",
-          "name": "Grootse dromen. Kleine pootjes.",
-          "img": "images/dieren/muis-model.png",
-          "imgs": {
-            "zwart": "images/dieren/muis-model.png"
-          }
-        },
-        {
-          "id": "pinguin",
-          "name": "Netjes gekleed. Totaal geen plan.",
-          "img": "images/dieren/pinguin-model.png",
-          "imgs": {
-            "zwart": "images/dieren/pinguin-model.png"
-          }
-        },
-        {
-          "id": "krokodil",
-          "name": "Zacht vanbinnen. Grote mond.",
-          "img": "images/dieren/krokodil-model.png",
-          "imgs": {
-            "zwart": "images/dieren/krokodil-model.png"
-          }
-        }
-      ]
-    },
-    {
-      "id": "dieren-hoodie",
-      "name": "Dieren Hoodie",
-      "kind": "hoodie",
-      "price": 38.99,
-      "cost": 0,
-      "sizes": [
-        "S",
-        "M",
-        "L",
-        "XL",
-        "XXL",
-        "3XL"
-      ],
-      "colors": [
-        "zwart",
-        "navy",
-        "groen"
-      ],
-      "designs": [
-        {
-          "id": "luiaard",
-          "name": "Ik ben niet traag. Ik spaar energie.",
-          "img": "images/dieren/luiaard-model.png",
-          "imgs": {
-            "zwart": "images/dieren/luiaard-model.png"
-          }
-        },
-        {
-          "id": "egel",
-          "name": "Sociale batterij bijna leeg.",
-          "img": "images/dieren/egel-model.png",
-          "imgs": {
-            "zwart": "images/dieren/egel-model.png"
-          }
-        },
-        {
-          "id": "hamster",
-          "name": "Hoofd vol plannen. Handen vol snacks.",
-          "img": "images/dieren/hamster-model.png",
-          "imgs": {
-            "zwart": "images/dieren/hamster-model.png"
-          }
-        },
-        {
-          "id": "kat",
-          "name": "Druk bezig met niks.",
-          "img": "images/dieren/kat-model.png",
-          "imgs": {
-            "zwart": "images/dieren/kat-model.png"
-          }
-        },
-        {
-          "id": "panda",
-          "name": "Vandaag is een morgenprobleem.",
-          "img": "images/dieren/panda-model.png",
-          "imgs": {
-            "zwart": "images/dieren/panda-model.png"
-          }
-        },
-        {
-          "id": "otter",
-          "name": "Gewoon lekker meedrijven.",
-          "img": "images/dieren/otter-model.png",
-          "imgs": {
-            "zwart": "images/dieren/otter-model.png"
-          }
-        },
-        {
-          "id": "konijn",
-          "name": "Kleine stapjes. Grootse plannen.",
-          "img": "images/dieren/konijn-model.png",
-          "imgs": {
-            "zwart": "images/dieren/konijn-model.png"
-          }
-        },
-        {
-          "id": "vos",
-          "name": "Beetje eigenwijs. Helemaal mezelf.",
-          "img": "images/dieren/vos-model.png",
-          "imgs": {
-            "zwart": "images/dieren/vos-model.png"
-          }
-        },
-        {
-          "id": "schildpad",
-          "name": "Rustig aan. Ik kom er wel.",
-          "img": "images/dieren/schildpad-model.png",
-          "imgs": {
-            "zwart": "images/dieren/schildpad-model.png"
-          }
-        },
-        {
-          "id": "uil",
-          "name": "Ik ben wakker. Dat is al heel wat.",
-          "img": "images/dieren/uil-model.png",
-          "imgs": {
-            "zwart": "images/dieren/uil-model.png"
-          }
-        },
-        {
-          "id": "alpaca",
-          "name": "Geen drama. Wel een mening.",
-          "img": "images/dieren/alpaca-model.png",
-          "imgs": {
-            "zwart": "images/dieren/alpaca-model.png"
-          }
-        },
-        {
-          "id": "muis",
-          "name": "Grootse dromen. Kleine pootjes.",
-          "img": "images/dieren/muis-model.png",
-          "imgs": {
-            "zwart": "images/dieren/muis-model.png"
-          }
-        },
-        {
-          "id": "pinguin",
-          "name": "Netjes gekleed. Totaal geen plan.",
-          "img": "images/dieren/pinguin-model.png",
-          "imgs": {
-            "zwart": "images/dieren/pinguin-model.png"
-          }
-        },
-        {
-          "id": "krokodil",
-          "name": "Zacht vanbinnen. Grote mond.",
-          "img": "images/dieren/krokodil-model.png",
-          "imgs": {
-            "zwart": "images/dieren/krokodil-model.png"
-          }
-        }
-      ]
-    },
-    {
-      "id": "dieren-trui",
-      "name": "Dieren Trui",
-      "kind": "tee",
-      "price": 34.99,
-      "cost": 0,
-      "sizes": [
-        "S",
-        "M",
-        "L",
-        "XL",
-        "XXL",
-        "3XL"
-      ],
-      "colors": [
-        "zwart",
-        "navy",
-        "groen"
-      ],
-      "designs": [
-        {
-          "id": "luiaard",
-          "name": "Ik ben niet traag. Ik spaar energie.",
-          "img": "images/dieren/luiaard-model.png",
-          "imgs": {
-            "zwart": "images/dieren/luiaard-model.png"
-          }
-        },
-        {
-          "id": "egel",
-          "name": "Sociale batterij bijna leeg.",
-          "img": "images/dieren/egel-model.png",
-          "imgs": {
-            "zwart": "images/dieren/egel-model.png"
-          }
-        },
-        {
-          "id": "hamster",
-          "name": "Hoofd vol plannen. Handen vol snacks.",
-          "img": "images/dieren/hamster-model.png",
-          "imgs": {
-            "zwart": "images/dieren/hamster-model.png"
-          }
-        },
-        {
-          "id": "kat",
-          "name": "Druk bezig met niks.",
-          "img": "images/dieren/kat-model.png",
-          "imgs": {
-            "zwart": "images/dieren/kat-model.png"
-          }
-        },
-        {
-          "id": "panda",
-          "name": "Vandaag is een morgenprobleem.",
-          "img": "images/dieren/panda-model.png",
-          "imgs": {
-            "zwart": "images/dieren/panda-model.png"
-          }
-        },
-        {
-          "id": "otter",
-          "name": "Gewoon lekker meedrijven.",
-          "img": "images/dieren/otter-model.png",
-          "imgs": {
-            "zwart": "images/dieren/otter-model.png"
-          }
-        },
-        {
-          "id": "konijn",
-          "name": "Kleine stapjes. Grootse plannen.",
-          "img": "images/dieren/konijn-model.png",
-          "imgs": {
-            "zwart": "images/dieren/konijn-model.png"
-          }
-        },
-        {
-          "id": "vos",
-          "name": "Beetje eigenwijs. Helemaal mezelf.",
-          "img": "images/dieren/vos-model.png",
-          "imgs": {
-            "zwart": "images/dieren/vos-model.png"
-          }
-        },
-        {
-          "id": "schildpad",
-          "name": "Rustig aan. Ik kom er wel.",
-          "img": "images/dieren/schildpad-model.png",
-          "imgs": {
-            "zwart": "images/dieren/schildpad-model.png"
-          }
-        },
-        {
-          "id": "uil",
-          "name": "Ik ben wakker. Dat is al heel wat.",
-          "img": "images/dieren/uil-model.png",
-          "imgs": {
-            "zwart": "images/dieren/uil-model.png"
-          }
-        },
-        {
-          "id": "alpaca",
-          "name": "Geen drama. Wel een mening.",
-          "img": "images/dieren/alpaca-model.png",
-          "imgs": {
-            "zwart": "images/dieren/alpaca-model.png"
-          }
-        },
-        {
-          "id": "muis",
-          "name": "Grootse dromen. Kleine pootjes.",
-          "img": "images/dieren/muis-model.png",
-          "imgs": {
-            "zwart": "images/dieren/muis-model.png"
-          }
-        },
-        {
-          "id": "pinguin",
-          "name": "Netjes gekleed. Totaal geen plan.",
-          "img": "images/dieren/pinguin-model.png",
-          "imgs": {
-            "zwart": "images/dieren/pinguin-model.png"
-          }
-        },
-        {
-          "id": "krokodil",
-          "name": "Zacht vanbinnen. Grote mond.",
-          "img": "images/dieren/krokodil-model.png",
-          "imgs": {
-            "zwart": "images/dieren/krokodil-model.png"
-          }
-        }
-      ]
-    },
-    {
-      "id": "dieren-kidshoodie",
-      "name": "Dieren Kinderhoodie",
-      "kind": "kidtee",
-      "price": 29.99,
-      "cost": 0,
-      "sizes": [
-        "S/110-116",
-        "M/122-128",
-        "L/134-140",
-        "XL/146-152",
-        "XXL/158-164"
-      ],
-      "colors": [
-        "zwart",
-        "navy",
-        "groen"
-      ],
-      "designs": [
-        {
-          "id": "luiaard",
-          "name": "Ik ben niet traag. Ik spaar energie.",
-          "img": "images/dieren/luiaard-model.png",
-          "imgs": {
-            "zwart": "images/dieren/luiaard-model.png"
-          }
-        },
-        {
-          "id": "egel",
-          "name": "Sociale batterij bijna leeg.",
-          "img": "images/dieren/egel-model.png",
-          "imgs": {
-            "zwart": "images/dieren/egel-model.png"
-          }
-        },
-        {
-          "id": "hamster",
-          "name": "Hoofd vol plannen. Handen vol snacks.",
-          "img": "images/dieren/hamster-model.png",
-          "imgs": {
-            "zwart": "images/dieren/hamster-model.png"
-          }
-        },
-        {
-          "id": "kat",
-          "name": "Druk bezig met niks.",
-          "img": "images/dieren/kat-model.png",
-          "imgs": {
-            "zwart": "images/dieren/kat-model.png"
-          }
-        },
-        {
-          "id": "panda",
-          "name": "Vandaag is een morgenprobleem.",
-          "img": "images/dieren/panda-model.png",
-          "imgs": {
-            "zwart": "images/dieren/panda-model.png"
-          }
-        },
-        {
-          "id": "otter",
-          "name": "Gewoon lekker meedrijven.",
-          "img": "images/dieren/otter-model.png",
-          "imgs": {
-            "zwart": "images/dieren/otter-model.png"
-          }
-        },
-        {
-          "id": "konijn",
-          "name": "Kleine stapjes. Grootse plannen.",
-          "img": "images/dieren/konijn-model.png",
-          "imgs": {
-            "zwart": "images/dieren/konijn-model.png"
-          }
-        },
-        {
-          "id": "vos",
-          "name": "Beetje eigenwijs. Helemaal mezelf.",
-          "img": "images/dieren/vos-model.png",
-          "imgs": {
-            "zwart": "images/dieren/vos-model.png"
-          }
-        },
-        {
-          "id": "schildpad",
-          "name": "Rustig aan. Ik kom er wel.",
-          "img": "images/dieren/schildpad-model.png",
-          "imgs": {
-            "zwart": "images/dieren/schildpad-model.png"
-          }
-        },
-        {
-          "id": "uil",
-          "name": "Ik ben wakker. Dat is al heel wat.",
-          "img": "images/dieren/uil-model.png",
-          "imgs": {
-            "zwart": "images/dieren/uil-model.png"
-          }
-        },
-        {
-          "id": "alpaca",
-          "name": "Geen drama. Wel een mening.",
-          "img": "images/dieren/alpaca-model.png",
-          "imgs": {
-            "zwart": "images/dieren/alpaca-model.png"
-          }
-        },
-        {
-          "id": "muis",
-          "name": "Grootse dromen. Kleine pootjes.",
-          "img": "images/dieren/muis-model.png",
-          "imgs": {
-            "zwart": "images/dieren/muis-model.png"
-          }
-        },
-        {
-          "id": "pinguin",
-          "name": "Netjes gekleed. Totaal geen plan.",
-          "img": "images/dieren/pinguin-model.png",
-          "imgs": {
-            "zwart": "images/dieren/pinguin-model.png"
-          }
-        },
-        {
-          "id": "krokodil",
-          "name": "Zacht vanbinnen. Grote mond.",
-          "img": "images/dieren/krokodil-model.png",
-          "imgs": {
-            "zwart": "images/dieren/krokodil-model.png"
-          }
-        }
-      ]
-    },
-    {
-      "id": "dieren-kidstrui",
-      "name": "Dieren Kindertrui",
-      "kind": "kidtee",
-      "price": 27.99,
-      "cost": 0,
-      "sizes": [
-        "S/110-116",
-        "M/122-128",
-        "L/134-140",
-        "XL/146-152",
-        "XXL/158-164"
-      ],
-      "colors": [
-        "zwart",
-        "navy",
-        "groen"
-      ],
-      "designs": [
-        {
-          "id": "luiaard",
-          "name": "Ik ben niet traag. Ik spaar energie.",
-          "img": "images/dieren/luiaard-model.png",
-          "imgs": {
-            "zwart": "images/dieren/luiaard-model.png"
-          }
-        },
-        {
-          "id": "egel",
-          "name": "Sociale batterij bijna leeg.",
-          "img": "images/dieren/egel-model.png",
-          "imgs": {
-            "zwart": "images/dieren/egel-model.png"
-          }
-        },
-        {
-          "id": "hamster",
-          "name": "Hoofd vol plannen. Handen vol snacks.",
-          "img": "images/dieren/hamster-model.png",
-          "imgs": {
-            "zwart": "images/dieren/hamster-model.png"
-          }
-        },
-        {
-          "id": "kat",
-          "name": "Druk bezig met niks.",
-          "img": "images/dieren/kat-model.png",
-          "imgs": {
-            "zwart": "images/dieren/kat-model.png"
-          }
-        },
-        {
-          "id": "panda",
-          "name": "Vandaag is een morgenprobleem.",
-          "img": "images/dieren/panda-model.png",
-          "imgs": {
-            "zwart": "images/dieren/panda-model.png"
-          }
-        },
-        {
-          "id": "otter",
-          "name": "Gewoon lekker meedrijven.",
-          "img": "images/dieren/otter-model.png",
-          "imgs": {
-            "zwart": "images/dieren/otter-model.png"
-          }
-        },
-        {
-          "id": "konijn",
-          "name": "Kleine stapjes. Grootse plannen.",
-          "img": "images/dieren/konijn-model.png",
-          "imgs": {
-            "zwart": "images/dieren/konijn-model.png"
-          }
-        },
-        {
-          "id": "vos",
-          "name": "Beetje eigenwijs. Helemaal mezelf.",
-          "img": "images/dieren/vos-model.png",
-          "imgs": {
-            "zwart": "images/dieren/vos-model.png"
-          }
-        },
-        {
-          "id": "schildpad",
-          "name": "Rustig aan. Ik kom er wel.",
-          "img": "images/dieren/schildpad-model.png",
-          "imgs": {
-            "zwart": "images/dieren/schildpad-model.png"
-          }
-        },
-        {
-          "id": "uil",
-          "name": "Ik ben wakker. Dat is al heel wat.",
-          "img": "images/dieren/uil-model.png",
-          "imgs": {
-            "zwart": "images/dieren/uil-model.png"
-          }
-        },
-        {
-          "id": "alpaca",
-          "name": "Geen drama. Wel een mening.",
-          "img": "images/dieren/alpaca-model.png",
-          "imgs": {
-            "zwart": "images/dieren/alpaca-model.png"
-          }
-        },
-        {
-          "id": "muis",
-          "name": "Grootse dromen. Kleine pootjes.",
-          "img": "images/dieren/muis-model.png",
-          "imgs": {
-            "zwart": "images/dieren/muis-model.png"
-          }
-        },
-        {
-          "id": "pinguin",
-          "name": "Netjes gekleed. Totaal geen plan.",
-          "img": "images/dieren/pinguin-model.png",
-          "imgs": {
-            "zwart": "images/dieren/pinguin-model.png"
-          }
-        },
-        {
-          "id": "krokodil",
-          "name": "Zacht vanbinnen. Grote mond.",
-          "img": "images/dieren/krokodil-model.png",
-          "imgs": {
-            "zwart": "images/dieren/krokodil-model.png"
-          }
-        }
+        { "id": "gluhwein", "name": "Team Glühwein", "img": "images/kerst/gluhwein-trui-zwart.jpg", "imgs": { "groen": "images/kerst/gluhwein-trui-groen.jpg", "navy": "images/kerst/gluhwein-trui-navy.jpg", "zwart": "images/kerst/gluhwein-trui-zwart.jpg" } },
+        { "id": "ikpiek", "name": "Ik piek met kerst", "img": "images/kerst/ikpiek-trui-zwart.jpg", "imgs": { "groen": "images/kerst/ikpiek-trui-groen.jpg", "navy": "images/kerst/ikpiek-trui-navy.jpg", "zwart": "images/kerst/ikpiek-trui-zwart.jpg" } },
+        { "id": "warm", "name": "Koud weer", "img": "images/kerst/warm-trui-zwart.jpg", "imgs": { "groen": "images/kerst/warm-trui-groen.jpg", "navy": "images/kerst/warm-trui-navy.jpg", "zwart": "images/kerst/warm-trui-zwart.jpg" } },
+        { "id": "luiaard", "name": "Ik ben niet traag. Ik spaar energie.", "img": "images/dieren/luiaard-model.png", "imgs": { "zwart": "images/dieren/luiaard-model.png" } },
+        { "id": "egel", "name": "Sociale batterij bijna leeg.", "img": "images/dieren/egel-model.png", "imgs": { "zwart": "images/dieren/egel-model.png" } },
+        { "id": "hamster", "name": "Hoofd vol plannen. Handen vol snacks.", "img": "images/dieren/hamster-model.png", "imgs": { "zwart": "images/dieren/hamster-model.png" } },
+        { "id": "kat", "name": "Druk bezig met niks.", "img": "images/dieren/kat-model.png", "imgs": { "zwart": "images/dieren/kat-model.png" } },
+        { "id": "panda", "name": "Vandaag is een morgenprobleem.", "img": "images/dieren/panda-model.png", "imgs": { "zwart": "images/dieren/panda-model.png" } },
+        { "id": "otter", "name": "Gewoon lekker meedrijven.", "img": "images/dieren/otter-model.png", "imgs": { "zwart": "images/dieren/otter-model.png" } },
+        { "id": "konijn", "name": "Kleine stapjes. Grootse plannen.", "img": "images/dieren/konijn-model.png", "imgs": { "zwart": "images/dieren/konijn-model.png" } },
+        { "id": "vos", "name": "Beetje eigenwijs. Helemaal mezelf.", "img": "images/dieren/vos-model.png", "imgs": { "zwart": "images/dieren/vos-model.png" } },
+        { "id": "schildpad", "name": "Rustig aan. Ik kom er wel.", "img": "images/dieren/schildpad-model.png", "imgs": { "zwart": "images/dieren/schildpad-model.png" } },
+        { "id": "uil", "name": "Ik ben wakker. Dat is al heel wat.", "img": "images/dieren/uil-model.png", "imgs": { "zwart": "images/dieren/uil-model.png" } },
+        { "id": "alpaca", "name": "Geen drama. Wel een mening.", "img": "images/dieren/alpaca-model.png", "imgs": { "zwart": "images/dieren/alpaca-model.png" } },
+        { "id": "muis", "name": "Grootse dromen. Kleine pootjes.", "img": "images/dieren/muis-model.png", "imgs": { "zwart": "images/dieren/muis-model.png" } },
+        { "id": "pinguin", "name": "Netjes gekleed. Totaal geen plan.", "img": "images/dieren/pinguin-model.png", "imgs": { "zwart": "images/dieren/pinguin-model.png" } },
+        { "id": "krokodil", "name": "Zacht vanbinnen. Grote mond.", "img": "images/dieren/krokodil-model.png", "imgs": { "zwart": "images/dieren/krokodil-model.png" } }
       ]
     },
     {
@@ -1344,33 +215,14 @@
       "kind": "apron",
       "price": 17.99,
       "cost": 8.1,
-      "sizes": [
-        "One size"
-      ],
-      "colors": [
-        "bordeaux",
-        "navy",
-        "taupe",
-        "zwart"
-      ],
+      "sizes": ["One size"],
+      "colors": ["bordeaux","navy","taupe","zwart"],
       "stock": {
-        "One size|bordeaux": 1,
-        "One size|navy": 1,
-        "One size|taupe": 1,
-        "One size|zwart": 1
+        "One size|bordeaux": 1, "One size|navy": 1,
+        "One size|taupe": 1, "One size|zwart": 1
       },
       "designs": [
-        {
-          "id": "koekje",
-          "name": "Koekje erbij?",
-          "img": "images/kerst/koekje-schort-zwart.jpg",
-          "imgs": {
-            "bordeaux": "images/kerst/koekje-schort-bordeaux.jpg",
-            "navy": "images/kerst/koekje-schort-navy.jpg",
-            "taupe": "images/kerst/koekje-schort-taupe.jpg",
-            "zwart": "images/kerst/koekje-schort-zwart.jpg"
-          }
-        }
+        { "id": "koekje", "name": "Koekje erbij?", "img": "images/kerst/koekje-schort-zwart.jpg", "imgs": { "bordeaux": "images/kerst/koekje-schort-bordeaux.jpg", "navy": "images/kerst/koekje-schort-navy.jpg", "taupe": "images/kerst/koekje-schort-taupe.jpg", "zwart": "images/kerst/koekje-schort-zwart.jpg" } }
       ]
     },
     {
@@ -1379,27 +231,10 @@
       "kind": "apron",
       "price": 14.99,
       "cost": 8.1,
-      "sizes": [
-        "One size"
-      ],
-      "colors": [
-        "bordeaux",
-        "navy",
-        "taupe",
-        "zwart"
-      ],
+      "sizes": ["One size"],
+      "colors": ["bordeaux","navy","taupe","zwart"],
       "designs": [
-        {
-          "id": "koekje",
-          "name": "Koekje erbij?",
-          "img": "images/kerst/koekje-kinderschort-bordeaux-model.jpg",
-          "imgs": {
-            "bordeaux": "images/kerst/koekje-kinderschort-bordeaux-model.jpg",
-            "navy": "images/kerst/koekje-kinderschort-navy-model.jpg",
-            "taupe": "images/kerst/koekje-kinderschort-taupe-model.jpg",
-            "zwart": "images/kerst/koekje-kinderschort-zwart-model.jpg"
-          }
-        }
+        { "id": "koekje", "name": "Koekje erbij?", "img": "images/kerst/koekje-kinderschort-bordeaux-model.jpg", "imgs": { "bordeaux": "images/kerst/koekje-kinderschort-bordeaux-model.jpg", "navy": "images/kerst/koekje-kinderschort-navy-model.jpg", "taupe": "images/kerst/koekje-kinderschort-taupe-model.jpg", "zwart": "images/kerst/koekje-kinderschort-zwart-model.jpg" } }
       ]
     },
     {
@@ -1408,158 +243,35 @@
       "kind": "tote",
       "price": 7.99,
       "cost": 3.2,
-      "sizes": [
-        "One size"
-      ],
-      "colors": [
-        "naturel",
-        "zwart",
-        "navy",
-        "wit",
-        "groen",
-        "roos"
-      ],
+      "sizes": ["One size"],
+      "colors": ["naturel","zwart","navy","wit","groen","roos"],
       "stock": {
-        "One size|naturel": 1,
-        "One size|zwart": 1,
-        "One size|navy": 1,
-        "One size|wit": 1,
-        "One size|groen": 0,
-        "One size|roos": 0
+        "One size|naturel": 1, "One size|zwart": 1, "One size|navy": 1,
+        "One size|wit": 1, "One size|groen": 0, "One size|roos": 0
       },
       "designs": [
-        {
-          "id": "stadlanden",
-          "name": "Stad Landen",
-          "img": "",
-          "price": 4.99
-        },
-        {
-          "id": "luiaard",
-          "name": "Ik ben niet traag. Ik spaar energie.",
-          "img": "images/dieren/luiaard.png",
-          "price": 7.99
-        },
-        {
-          "id": "egel",
-          "name": "Sociale batterij bijna leeg.",
-          "img": "images/dieren/egel.png",
-          "price": 7.99
-        },
-        {
-          "id": "hamster",
-          "name": "Hoofd vol plannen. Handen vol snacks.",
-          "img": "images/dieren/hamster.png",
-          "price": 7.99
-        },
-        {
-          "id": "kat",
-          "name": "Druk bezig met niks.",
-          "img": "images/dieren/kat.png",
-          "price": 7.99
-        },
-        {
-          "id": "panda",
-          "name": "Vandaag is een morgenprobleem.",
-          "img": "images/dieren/panda.png",
-          "price": 7.99
-        },
-        {
-          "id": "otter",
-          "name": "Gewoon lekker meedrijven.",
-          "img": "images/dieren/otter.png",
-          "price": 7.99
-        },
-        {
-          "id": "konijn",
-          "name": "Kleine stapjes. Grootse plannen.",
-          "img": "images/dieren/konijn.png",
-          "price": 7.99
-        },
-        {
-          "id": "vos",
-          "name": "Beetje eigenwijs. Helemaal mezelf.",
-          "img": "images/dieren/vos.png",
-          "price": 7.99
-        },
-        {
-          "id": "schildpad",
-          "name": "Rustig aan. Ik kom er wel.",
-          "img": "images/dieren/schildpad.png",
-          "price": 7.99
-        },
-        {
-          "id": "uil",
-          "name": "Ik ben wakker. Dat is al heel wat.",
-          "img": "images/dieren/uil.png",
-          "price": 7.99
-        },
-        {
-          "id": "alpaca",
-          "name": "Geen drama. Wel een mening.",
-          "img": "images/dieren/alpaca.png",
-          "price": 7.99
-        },
-        {
-          "id": "muis",
-          "name": "Grootse dromen. Kleine pootjes.",
-          "img": "images/dieren/muis.png",
-          "price": 7.99
-        },
-        {
-          "id": "pinguin",
-          "name": "Netjes gekleed. Totaal geen plan.",
-          "img": "images/dieren/pinguin.png",
-          "price": 7.99
-        },
-        {
-          "id": "krokodil",
-          "name": "Zacht vanbinnen. Grote mond.",
-          "img": "images/dieren/krokodil.png",
-          "price": 7.99
-        },
-        {
-          "id": "gluhwein",
-          "name": "Team Glühwein",
-          "img": "images/kerst/gluhwein-tee-zwart.jpg",
-          "price": 7.99
-        },
-        {
-          "id": "ikpiek",
-          "name": "Ik piek met kerst",
-          "img": "images/kerst/ikpiek-tee-zwart.jpg",
-          "price": 7.99
-        },
-        {
-          "id": "kerstwarmer",
-          "name": "Jij maakt kerst warmer",
-          "img": "images/kerst/kerstwarmer-tee-zwart.jpg",
-          "price": 7.99
-        },
-        {
-          "id": "koekje",
-          "name": "Koekje erbij?",
-          "img": "images/kerst/koekje-tee-zwart.jpg",
-          "price": 7.99
-        },
-        {
-          "id": "warm",
-          "name": "Koud weer",
-          "img": "images/kerst/warm-tee-zwart.jpg",
-          "price": 7.99
-        },
-        {
-          "id": "hohoho",
-          "name": "Ho ho ho maar",
-          "img": "images/kerst/hohoho-tee-zwart.jpg",
-          "price": 7.99
-        },
-        {
-          "id": "warme-choco",
-          "name": "Team Warme Choco",
-          "img": "",
-          "price": 7.99
-        }
+        { "id": "stadlanden", "name": "Stad Landen", "img": "", "price": 4.99 },
+        { "id": "luiaard", "name": "Ik ben niet traag. Ik spaar energie.", "img": "images/dieren/luiaard.png", "price": 7.99 },
+        { "id": "egel", "name": "Sociale batterij bijna leeg.", "img": "images/dieren/egel.png", "price": 7.99 },
+        { "id": "hamster", "name": "Hoofd vol plannen. Handen vol snacks.", "img": "images/dieren/hamster.png", "price": 7.99 },
+        { "id": "kat", "name": "Druk bezig met niks.", "img": "images/dieren/kat.png", "price": 7.99 },
+        { "id": "panda", "name": "Vandaag is een morgenprobleem.", "img": "images/dieren/panda.png", "price": 7.99 },
+        { "id": "otter", "name": "Gewoon lekker meedrijven.", "img": "images/dieren/otter.png", "price": 7.99 },
+        { "id": "konijn", "name": "Kleine stapjes. Grootse plannen.", "img": "images/dieren/konijn.png", "price": 7.99 },
+        { "id": "vos", "name": "Beetje eigenwijs. Helemaal mezelf.", "img": "images/dieren/vos.png", "price": 7.99 },
+        { "id": "schildpad", "name": "Rustig aan. Ik kom er wel.", "img": "images/dieren/schildpad.png", "price": 7.99 },
+        { "id": "uil", "name": "Ik ben wakker. Dat is al heel wat.", "img": "images/dieren/uil.png", "price": 7.99 },
+        { "id": "alpaca", "name": "Geen drama. Wel een mening.", "img": "images/dieren/alpaca.png", "price": 7.99 },
+        { "id": "muis", "name": "Grootse dromen. Kleine pootjes.", "img": "images/dieren/muis.png", "price": 7.99 },
+        { "id": "pinguin", "name": "Netjes gekleed. Totaal geen plan.", "img": "images/dieren/pinguin.png", "price": 7.99 },
+        { "id": "krokodil", "name": "Zacht vanbinnen. Grote mond.", "img": "images/dieren/krokodil.png", "price": 7.99 },
+        { "id": "gluhwein", "name": "Team Glühwein", "img": "images/kerst/gluhwein-tee-zwart.jpg", "price": 7.99 },
+        { "id": "ikpiek", "name": "Ik piek met kerst", "img": "images/kerst/ikpiek-tee-zwart.jpg", "price": 7.99 },
+        { "id": "kerstwarmer", "name": "Jij maakt kerst warmer", "img": "images/kerst/kerstwarmer-tee-zwart.jpg", "price": 7.99 },
+        { "id": "koekje", "name": "Koekje erbij?", "img": "images/kerst/koekje-tee-zwart.jpg", "price": 7.99 },
+        { "id": "warm", "name": "Koud weer", "img": "images/kerst/warm-tee-zwart.jpg", "price": 7.99 },
+        { "id": "hohoho", "name": "Ho ho ho maar", "img": "images/kerst/hohoho-tee-zwart.jpg", "price": 7.99 },
+        { "id": "warme-choco", "name": "Team Warme Choco", "img": "", "price": 7.99 }
       ]
     },
     {
@@ -1568,39 +280,14 @@
       "kind": "bear",
       "price": 0,
       "cost": 8.4,
-      "sizes": [
-        "M",
-        "L"
-      ],
-      "colors": [
-        "creme",
-        "bruin"
-      ],
-      "stock": {
-        "M|creme": 1,
-        "L|creme": 1,
-        "M|bruin": 0,
-        "L|bruin": 0
-      },
+      "sizes": ["M","L"],
+      "colors": ["creme","bruin"],
+      "stock": { "M|creme": 1, "L|creme": 1, "M|bruin": 0, "L|bruin": 0 },
       "designs": [
-        {
-          "id": "beer",
-          "img": "images/kerst/beer.jpg",
-          "imgs": {
-            "creme": "images/kerst/beer.jpg",
-            "bruin": "images/kerst/beer.jpg"
-          },
-          "name": "Beer met bedrukt shirtje"
-        }
+        { "id": "beer", "img": "images/kerst/beer.jpg", "imgs": { "creme": "images/kerst/beer.jpg", "bruin": "images/kerst/beer.jpg" }, "name": "Beer met bedrukt shirtje" }
       ],
-      "sizePrices": {
-        "M": 19.99,
-        "L": 24.99
-      },
-      "sizeCosts": {
-        "M": 11.16,
-        "L": 16.8
-      }
+      "sizePrices": { "M": 19.99, "L": 24.99 },
+      "sizeCosts": { "M": 11.16, "L": 16.8 }
     },
     {
       "id": "kersttas",
@@ -1608,18 +295,10 @@
       "kind": "tote",
       "price": 6.99,
       "cost": 0,
-      "sizes": [
-        "One size"
-      ],
-      "colors": [
-        "rood"
-      ],
+      "sizes": ["One size"],
+      "colors": ["rood"],
       "designs": [
-        {
-          "id": "rendier",
-          "name": "Rendier",
-          "img": ""
-        }
+        { "id": "rendier", "name": "Rendier", "img": "" }
       ]
     },
     {
@@ -1628,21 +307,15 @@
       "kind": "tote",
       "price": 3.0,
       "cost": 0,
-      "sizes": [
-        "One size"
-      ],
-      "colors": [
-        "zwart",
-        "navy",
-        "groen"
-      ],
+      "sizes": ["One size"],
+      "colors": ["zwart","navy","groen"],
       "designs": []
     }
   ],
   "mailFrom": "Treasureshirt <bestelling@treasureshirt.com>",
   "namePrice": 5,
   "nameCost": 1,
-  "version": 19,
+  "version": 20,
   "priceUpdates": {
     "tee": 24.99,
     "shopper": 3.99
@@ -1654,85 +327,26 @@
     "shopper": "Shopper"
   },
   "sizeUpdates": {
-    "kidtee": [
-      "4/6 jaar",
-      "6/8 jaar",
-      "7/8 jaar",
-      "8/10 jaar",
-      "9/11 jaar",
-      "10/12 jaar",
-      "12/14 jaar"
-    ],
-    "kidshoodie": [
-      "S/110-116",
-      "M/122-128",
-      "L/134-140",
-      "XL/146-152",
-      "XXL/158-164"
-    ],
-    "kidstrui": [
-      "S/110-116",
-      "M/122-128",
-      "L/134-140",
-      "XL/146-152",
-      "XXL/158-164"
-    ],
-    "tee": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL",
-      "3XL"
-    ],
-    "hoodie": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL",
-      "3XL"
-    ],
-    "trui": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL",
-      "3XL"
-    ]
+    "kidtee": ["4/6 jaar","6/8 jaar","7/8 jaar","8/10 jaar","9/11 jaar","10/12 jaar","12/14 jaar"],
+    "kidshoodie": ["S/110-116","M/122-128","L/134-140","XL/146-152","XXL/158-164"],
+    "kidstrui": ["S/110-116","M/122-128","L/134-140","XL/146-152","XXL/158-164"],
+    "tee": ["S","M","L","XL","XXL","3XL"],
+    "hoodie": ["S","M","L","XL","XXL","3XL"],
+    "trui": ["S","M","L","XL","XXL","3XL"]
   },
   "removeColors": [],
   "colorsUpdates": {
-    "tee": [
-      "wit",
-      "grijs"
-    ],
-    "beer": [
-      "bruin"
-    ],
-    "kersttas": [
-      "rood"
-    ],
-    "turnzakje": [
-      "blauw"
-    ],
-    "shopper": [
-      "groen",
-      "roos"
-    ]
+    "tee": ["wit","grijs"],
+    "beer": ["bruin"],
+    "kersttas": ["rood"],
+    "turnzakje": ["blauw"],
+    "shopper": ["groen","roos"]
   },
   "designUpdates": [
-    "tee",
-    "kidtee",
-    "kidshoodie",
-    "kidstrui",
-    "hoodie",
-    "trui",
-    "schort",
-    "kinderschort",
-    "kersttas",
-    "beer",
-    "shopper"
+    "tee", "kidtee", "kidshoodie", "kidstrui", "hoodie", "trui",
+    "schort", "kinderschort", "kersttas", "beer", "shopper"
+  ],
+  "removeProducts": [
+    "dieren", "kidsdieren", "dieren-hoodie", "dieren-trui", "dieren-kidshoodie", "dieren-kidstrui"
   ]
 }

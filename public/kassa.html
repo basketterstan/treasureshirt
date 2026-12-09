@@ -1690,6 +1690,7 @@ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+s+' '+s+'" shape-
           if (p.colors) p.colors = p.colors.filter(c => c !== col);
           if (p.stock) Object.keys(p.stock).forEach(k => { if (k.endsWith('|' + col)) delete p.stock[k]; });
         }));
+        (cat.removeProducts || []).forEach(id => { const i = list.findIndex(p => p.id === id); if (i !== -1) list.splice(i, 1); });
         await ref.set({ ...cur, products: list, version: cat.version });
       }
     } catch (e) { console.error(e); }
@@ -2131,7 +2132,7 @@ function klantHTML(){
           <p style="font-size:18px;margin-top:16px">Of houd je kaart of gsm tegen de iPhone.<br>Cash kan ook.</p></div></div>
         <button class="btn ghost" data-act="unpay" style="margin-top:24px;color:inherit;border-color:currentColor">Toch nog iets wijzigen</button></div></div>`
     : `<div class="k-pay"><div><div class="arrow"><span>↑</span>Houd je kaart of gsm tegen de iPhone</div><div class="eyebrow" style="color:inherit;opacity:.8">Te betalen</div><div class="amt num">${eur(finalTotal())}</div><button class="btn ghost" data-act="unpay" style="margin-top:24px;color:inherit;border-color:currentColor">Toch nog iets wijzigen</button></div></div>`);
-  if(S.status==="paid") overlay = `<div class="k-pay paid" data-act="dismisspaid" style="cursor:pointer"><div><div class="amt">Bedankt!</div>${c.lastNr?`<p style="font-size:22px;margin-bottom:4px">Je bestelnummer</p><div class="amt num">#${esc(c.lastNr)}</div><p style="font-size:20px">${!c.lastMake?"Bedankt voor je aankoop, fijne feestdagen!":c.lastMail?"Je krijgt een mail zodra het klaar is.":"Kom over 10 minuutjes terug, of kijk op dit scherm."}</p>`:`<p style="font-size:22px">Bedankt voor je aankoop!</p>`}<p style="opacity:.75;font-size:15px;margin-top:18px">Tik om te sluiten</p></div></div>`;
+  if(S.status==="paid") overlay = `<div class="k-pay paid" data-act="dismisspaid" style="cursor:pointer"><div><div class="amt">Bedankt!</div>${c.lastNr?`<p style="font-size:22px;margin-bottom:4px">Je bestelnummer</p><div class="amt num">#${esc(c.lastNr)}</div><p style="font-size:20px">${!c.lastMake?"Bedankt voor je aankoop, fijne feestdagen!":c.lastMail?"Je ontvangt een bevestigingsmail. Je wordt ook verwittigd als het klaar is.":"Kom over 10 minuutjes terug, of kijk op dit scherm."}</p>`:`<p style="font-size:22px">Bedankt voor je aankoop!</p>`}<p style="opacity:.75;font-size:15px;margin-top:18px">Tik om te sluiten</p></div></div>`;
   const exit = `<button class="k-exit" data-act="exittap" aria-label="Terug naar kassa (3 keer tikken)"></button>`;
   const prodBtns = `<div class="kprods">${prods().map(p=>`<button class="prod" data-act="pick" data-id="${esc(p.id)}" aria-pressed="${S.cfg&&S.cfg.pid===p.id}"><b>${esc(p.name)}</b><span class="num">${priceLabel(p)}</span></button>`).join("")}</div>`;
   const d = c.by==="kassa" ? c.draft : null;
@@ -2333,6 +2334,18 @@ async function sendReadyMail(o){
     await setOrder(o._id,{mailStatus:"sent"}); toast(`Mail verstuurd voor #${o.nr}`);
   }catch(e){ await setOrder(o._id,{mailStatus:"failed", mailError:mailErr(e)}); toast(mailErr(e)); }
 }
+async function sendConfirmMail({nr, name, email, items}){
+  if(!email || !S.mcp || !mailFrom()) return;
+  const hi = name ? `Hoi ${name},` : "Hoi,";
+  const lines = items.map(i=>`- ${i.name}${i.design?` "${i.design.name}"`:""} (${i.size}, ${i.color})${i.personal?` met naam "${i.personal.text}"`:""}`).join("\n");
+  const li = items.map(i=>`<li>${esc(i.name)}${i.design?` "${esc(i.design.name)}"`:""} (${esc(i.size)}, ${esc(i.color)})${i.personal?` met naam "<b>${esc(i.personal.text)}</b>"`:""}</li>`).join("");
+  const text = `${hi}\n\nJe bestelling is ontvangen! Je bestelnummer is:\n\n#${nr}\n\n${lines}\n\nWe laten je weten van zodra het klaar is.\n\nBedankt en fijne feestdagen!\nTreasureshirt\nwww.treasureshirt.com`;
+  const html = `<div style="font-family:Arial,sans-serif;font-size:16px;color:#16211C;max-width:520px"><p>${esc(hi)}</p><p>Je bestelling is ontvangen! Je bestelnummer is:</p><p style="font-size:40px;font-weight:800;margin:16px 0;color:#1E5A44">#${esc(String(nr))}</p><ul>${li}</ul><p>We laten je weten van zodra het klaar is om af te halen bij ${esc(mailPlace())}.</p><p>Bedankt en fijne feestdagen!<br><b>Treasureshirt</b><br><a href="https://www.treasureshirt.com">www.treasureshirt.com</a></p></div>`;
+  try{
+    await S.mcp.callTool("Resend","send-email",{to:[email], from:mailFrom(), subject:`Bestelling #${nr} ontvangen – Treasureshirt`, text, html,
+      context:"Confirming order receipt to a market customer.", llm_model:"unknown"}, {cache:false});
+  }catch(e){ console.warn("Bevestigingsmail mislukt:", mailErr(e)); }
+}
 
 /* ---------- actions ---------- */
 function newCfg(p){ const size = (p.sizes||[]).find(s=>(p.colors||[]).some(c=>(stockOf(p,s,c)??1)>0)) || (p.sizes||[])[0];
@@ -2453,11 +2466,13 @@ async function completeSale(method){
   }catch(e){ toast(errMsg(e)); return; }
   await saveCatalog(cat);
   const email = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(S.cust.email) ? S.cust.email : "";
+  const custName = S.cust.name.trim();
   let madeOrder = false;
   if(make){
-    try{ await S.db.collection("orders").add({nr, ts, items, name:S.cust.name.trim(), email, status:"todo", saleId:(saleRef&&saleRef.id)||null}); madeOrder = true; }
+    try{ await S.db.collection("orders").add({nr, ts, items, name:custName, email, status:"todo", saleId:(saleRef&&saleRef.id)||null}); madeOrder = true; }
     catch(e){ toast("Verkoop opgeslagen, maar de bestelling niet: "+errMsg(e)); }
   }
+  if(madeOrder && email) sendConfirmMail({nr, name:custName, email, items}).catch(()=>{});
   S.cust={name:"",email:"",make:null};
   S.cart=[]; S.cfg=null; S.discount=null; S.status="paid"; render();
   pushCurrent({lastCount:items.length, lastNr:nr, lastMake:madeOrder, lastMail:!!(madeOrder&&email)}, true);
