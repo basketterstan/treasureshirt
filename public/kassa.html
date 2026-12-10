@@ -1683,6 +1683,8 @@ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+s+' '+s+'" shape-
             if (cat.sizeUpdates && np.id in cat.sizeUpdates) old.sizes = cat.sizeUpdates[np.id];
             if (cat.colorsUpdates && np.id in cat.colorsUpdates) { const add = cat.colorsUpdates[np.id]; add.forEach(c => { if (!old.colors.includes(c)) old.colors.push(c); }); }
             if ((cat.designUpdates || []).includes(np.id)) old.designs = np.designs;
+            if ('bundleSteps' in np) old.bundleSteps = np.bundleSteps;
+            if ('kind' in np) old.kind = np.kind;
           }
           else list.splice(Math.min(i, list.length), 0, np);
         });
@@ -1889,7 +1891,7 @@ const FONTS = {block:{label:"Blok", css:"'Bebas Neue', Impact, sans-serif", k:.5
 const KINDS = {bear:"Knuffelbeer", tee:"T-shirt", kidtee:"Kinder-t-shirt", hoodie:"Hoodie", sweater:"Trui", apron:"Keukenschort", tote:"Tasje", pakket:"Pakket"};
 
 const S = {db:null, dl:null, canWrite:true, catalog:null, catLoaded:false, current:null, sales:[], salesLoaded:false, orders:[], cust:{name:"",email:"",make:null},
-  view:"kassa", cart:[], status:"idle", cfg:null, live:false, restored:false, confirmUndo:null, rev:0, wid:Math.random().toString(36).slice(2), teestock:{}, discount:null, confirmCancel:null};
+  view:"kassa", cart:[], status:"idle", cfg:null, bundle:null, live:false, restored:false, confirmUndo:null, rev:0, wid:Math.random().toString(36).slice(2), teestock:{}, discount:null, confirmCancel:null};
 window.__S = S;
 
 const $ = s => document.querySelector(s);
@@ -2068,8 +2070,16 @@ function cfgHTML(){
   const dchips = ds.length ? `<div class="field"><span class="eyebrow">Ontwerp</span><div class="dchips">${ds.map(d=>{const dImg=(d.imgs&&d.imgs[c.color])||d.img; const dPriceDiff = d.price!=null&&d.price!==baseP?`<small>${eur(d.price)}</small>`:""; return `<button class="dchip" data-act="design" data-v="${esc(d.id)}" aria-pressed="${c.design===d.id}">${dImg?`<img src="${esc(dImg)}" alt="">`:`<span class="none">•</span>`}${esc(d.name)}${dPriceDiff}</button>`;}).join("")}<button class="dchip" data-act="design" data-v="" aria-pressed="${!c.design}"><span class="none">—</span>Zonder</button></div></div>` : "";
   const selDesign = designOf(p,c.design);
   const price = (selDesign?.price ?? baseP) + (c.text.trim()?(p.namePrice ?? namePrice()):0);
+  const bundleStep = S.bundle ? S.bundle.steps[S.bundle.step] : null;
+  const isLastBundleStep = S.bundle && S.bundle.step === S.bundle.steps.length - 1;
+  const bundleHeader = S.bundle ? `<div style="background:var(--pine);color:var(--pine-ink);border-radius:8px;padding:10px 14px;margin-bottom:10px;font-size:14px"><b>📦 ${esc(S.bundle.name)}</b> <span style="opacity:.75">· Stap ${S.bundle.step+1} van ${S.bundle.steps.length}: ${esc(bundleStep.name)}${bundleStep.alt?` / ${esc(bundleStep.alt.name)}`:""}</span></div>` : "";
+  const altToggle = bundleStep?.alt ? `<div style="display:flex;gap:8px;margin-bottom:10px"><button class="chip" data-act="bundlealt" data-pid="${esc(bundleStep.pid)}" aria-pressed="${c.pid===bundleStep.pid||S.cfg.pid===bundleStep.pid}">${esc(bundleStep.name)}</button><button class="chip" data-act="bundlealt" data-pid="${esc(bundleStep.alt.pid)}" aria-pressed="${S.cfg.pid===bundleStep.alt.pid}">${esc(bundleStep.alt.name)}</button></div>` : "";
+  const addBtnLabel = S.bundle ? (isLastBundleStep ? "✓ Klaar, pakket toevoegen" : "Volgende →") : (S.view==="klant"?"In mijn mandje":"Toevoegen aan bon");
+  const cancelBtnLabel = S.bundle ? "✕ Annuleer pakket" : "Annuleren";
   return `<div class="panel" style="margin-top:14px">
+    ${bundleHeader}
     <div class="row"><h2 class="grow">${esc(p.name)}</h2><span class="num">${eur(price)}</span></div>
+    ${altToggle}
     <div class="cfg">
       <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
         <div class="step"><div class="stephead"><span class="stepnr">1</span>Kies je kleur <b>${esc(cap(c.color))}</b></div><div class="chips big">${colors}</div></div>
@@ -2087,8 +2097,8 @@ function cfgHTML(){
         <div class="pick-sum">${esc(cap(c.color))} · Maat ${esc(c.size)}</div>
         <div class="preview" id="cfgPrev">${previewHTML(p.kind,c.color,{text:c.text.trim(),vinyl:c.vinyl,font:c.font,design:c.design?"":p.design},designOf(p,c.design))}</div>
         ${left!==null&&left<=0?`<span class="note" style="margin:0">Niet meer op voorraad in deze maat en kleur.</span>`:""}
-        <button class="btn pri" data-act="add" ${!S.canWrite?"disabled":""}>${S.view==="klant"?"In mijn mandje":"Toevoegen aan bon"}</button>
-        <button class="btn ghost" data-act="cancelcfg">Annuleren</button>
+        <button class="btn pri" data-act="add" ${!S.canWrite?"disabled":""}>${addBtnLabel}</button>
+        <button class="btn ghost" data-act="cancelcfg">${cancelBtnLabel}</button>
       </div>
     </div>
   </div>`;
@@ -2373,16 +2383,40 @@ async function saveTeestock(id, adult, kids){
 document.addEventListener("click", async ev => {
   const b = ev.target.closest("[data-act]"); if(!b || b.tagName==="INPUT") return;
   const a = b.dataset.act;
-  if(a==="pick"){ const p=prodById(b.dataset.id); if(!p) return; S.cfg = (S.cfg&&S.cfg.pid===p.id) ? null : newCfg(p); render(); pushCurrent(); return; }
+  if(a==="pick"){ const p=prodById(b.dataset.id); if(!p) return;
+    if(p.bundleSteps && p.bundleSteps.length){
+      const sp=prodById(p.bundleSteps[0].pid);
+      S.bundle={pid:p.id, name:p.name, targetPrice:p.price, steps:p.bundleSteps, step:0, configured:[]};
+      S.cfg=sp?newCfg(sp):null; render(); pushCurrent(); return;
+    }
+    S.cfg=(S.cfg&&S.cfg.pid===p.id)?null:newCfg(p); render(); pushCurrent(); return; }
   if(a==="exittap"){ const now=Date.now(); S.taps=(S.taps||[]).filter(t=>now-t<1500); S.taps.push(now); if(S.taps.length>=3){ S.taps=[]; location.hash="kassa"; } return; }
   if(a==="pickd"){ const p=prodById(b.dataset.id); if(!p) return; S.cfg=newCfg(p); S.cfg.design=b.dataset.d; render(); pushCurrent(); window.scrollTo({top:0}); return; }
-  if(a==="cancelcfg"){ S.cfg=null; render(); pushCurrent(); return; }
+  if(a==="cancelcfg"){ S.cfg=null; S.bundle=null; render(); pushCurrent(); return; }
+  if(a==="bundlealt"){ if(!S.bundle) return; const np=prodById(b.dataset.pid); if(np) S.cfg=newCfg(np); render(); return; }
   if(["size","color","vinyl","font","design","printSide"].includes(a)){ S.cfg[a]=b.dataset.v; if(a==="color"){ const light=["wit","naturel","creme","taupe"].includes(b.dataset.v); if(light&&S.cfg.vinyl==="wit") S.cfg.vinyl="zwart"; if(!light&&S.cfg.vinyl==="zwart") S.cfg.vinyl="wit"; } if(a==="design") S.cfg.printSide="voor"; render(); pushCurrent(); return; }
   if(a==="add"){ const p=prodById(S.cfg.pid), t=S.cfg.text.trim();
     const _des=designOf(p,S.cfg.design), _baseP=priceOf(p,S.cfg.size), _itemP=_des?.price??_baseP;
-    S.cart.push({pid:p.id, name:p.name, kind:p.kind, design:_des, size:S.cfg.size, color:S.cfg.color, price:_itemP, cost:costOf(p,S.cfg.color,S.cfg.size),
+    const _item={pid:p.id, name:p.name, kind:p.kind, design:_des, size:S.cfg.size, color:S.cfg.color, price:_itemP, cost:costOf(p,S.cfg.color,S.cfg.size),
       personal: t?{text:t, vinyl:S.cfg.vinyl, font:S.cfg.font}:null, namePrice:p.namePrice ?? namePrice(), nameCost:nameCost(),
-      printSide: _des&&S.cfg.printSide!=="voor" ? S.cfg.printSide : undefined});
+      printSide: _des&&S.cfg.printSide!=="voor" ? S.cfg.printSide : undefined};
+    if(S.bundle){
+      S.bundle.configured.push(_item);
+      const nextStep=S.bundle.step+1;
+      if(nextStep < S.bundle.steps.length){
+        S.bundle.step=nextStep;
+        const nsDef=S.bundle.steps[nextStep], nsp=prodById(nsDef.pid);
+        if(nsp) S.cfg=newCfg(nsp);
+      } else {
+        const bundleTotal=S.bundle.configured.reduce((a,i)=>a+itemPrice(i),0);
+        const disc=Math.round((bundleTotal-S.bundle.targetPrice)*100)/100;
+        S.bundle.configured.forEach(i=>S.cart.push(i));
+        if(disc>0) S.discount={euro:disc};
+        S.bundle=null; S.cfg=null; S.status="order";
+      }
+      render(); pushCurrent(null,true); return;
+    }
+    S.cart.push(_item);
     S.cfg=null; S.status="order"; render(); pushCurrent(null,true); return; }
   if(a==="rm"){ S.cart.splice(Number(b.dataset.ix),1); if(!S.cart.length) S.status="idle"; render(); pushCurrent(null,true); return; }
   if(a==="clear"){ S.cart=[]; S.cfg=null; S.discount=null; S.status="idle"; render(); pushCurrent(null,true); return; }

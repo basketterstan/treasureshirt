@@ -314,28 +314,39 @@
     {
       "id": "kinderpakket",
       "name": "Kinderpakket",
-      "kind": "pakket",
+      "kind": "bundle",
       "price": 59.99,
       "cost": 0,
-      "sizes": ["4/6 jaar","6/8 jaar","7/8 jaar","8/10 jaar","9/11 jaar","10/12 jaar","12/14 jaar"],
+      "sizes": ["One size"],
       "colors": ["naar keuze"],
-      "designs": []
+      "designs": [],
+      "bundleSteps": [
+        {"pid": "kidshoodie", "name": "Hoodie"},
+        {"pid": "kidtee", "name": "T-shirt", "alt": {"pid": "kinderschort", "name": "Koksset"}},
+        {"pid": "beer", "name": "Knuffelbeer"},
+        {"pid": "turnzakje", "name": "Turnzakje"}
+      ]
     },
     {
       "id": "volwassenenpakket",
       "name": "Volwassenenpakket",
-      "kind": "pakket",
+      "kind": "bundle",
       "price": 59.99,
       "cost": 0,
-      "sizes": ["S","M","L","XL","XXL"],
+      "sizes": ["One size"],
       "colors": ["naar keuze"],
-      "designs": []
+      "designs": [],
+      "bundleSteps": [
+        {"pid": "hoodie", "name": "Hoodie", "alt": {"pid": "trui", "name": "Trui"}},
+        {"pid": "tee", "name": "T-shirt", "alt": {"pid": "schort", "name": "Schort"}},
+        {"pid": "kersttas", "name": "Kerstzak"}
+      ]
     }
   ],
   "mailFrom": "Treasureshirt <bestelling@treasureshirt.com>",
   "namePrice": 5,
   "nameCost": 1,
-  "version": 21,
+  "version": 22,
   "priceUpdates": {
     "tee": 24.99,
     "shopper": 3.99
