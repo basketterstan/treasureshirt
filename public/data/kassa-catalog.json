@@ -310,12 +310,32 @@
       "sizes": ["One size"],
       "colors": ["zwart","navy","groen"],
       "designs": []
+    },
+    {
+      "id": "kinderpakket",
+      "name": "Kinderpakket",
+      "kind": "pakket",
+      "price": 59.99,
+      "cost": 0,
+      "sizes": ["4/6 jaar","6/8 jaar","7/8 jaar","8/10 jaar","9/11 jaar","10/12 jaar","12/14 jaar"],
+      "colors": ["naar keuze"],
+      "designs": []
+    },
+    {
+      "id": "volwassenenpakket",
+      "name": "Volwassenenpakket",
+      "kind": "pakket",
+      "price": 59.99,
+      "cost": 0,
+      "sizes": ["S","M","L","XL","XXL"],
+      "colors": ["naar keuze"],
+      "designs": []
     }
   ],
   "mailFrom": "Treasureshirt <bestelling@treasureshirt.com>",
   "namePrice": 5,
   "nameCost": 1,
-  "version": 20,
+  "version": 21,
   "priceUpdates": {
     "tee": 24.99,
     "shopper": 3.99

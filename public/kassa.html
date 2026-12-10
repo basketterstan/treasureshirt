@@ -1886,7 +1886,7 @@ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+s+' '+s+'" shape-
 const GARMENT = {taupe:"#B8AE9F", bordeaux:"#6B1B26", antraciet:"#3A3B3E", creme:"#ECE6D6", zwart:"#1B1C1E", navy:"#1F2A44", groen:"#1F5134", wit:"#F3F3EF", naturel:"#E7DCC4", grijs:"#8A8F93", rood:"#9E1B2E", bruin:"#8B5E3C", blauw:"#4169E1", roos:"#F4A7B9"};
 const VINYL = {wit:"#FFFFFF", zwart:"#111111", rood:"#C8102E"};
 const FONTS = {block:{label:"Blok", css:"'Bebas Neue', Impact, sans-serif", k:.5}, college:{label:"College", css:"'Graduate', Georgia, serif", k:.68}, script:{label:"Script", css:"'Pacifico', cursive", k:.62}};
-const KINDS = {bear:"Knuffelbeer", tee:"T-shirt", kidtee:"Kinder-t-shirt", hoodie:"Hoodie", sweater:"Trui", apron:"Keukenschort", tote:"Tasje"};
+const KINDS = {bear:"Knuffelbeer", tee:"T-shirt", kidtee:"Kinder-t-shirt", hoodie:"Hoodie", sweater:"Trui", apron:"Keukenschort", tote:"Tasje", pakket:"Pakket"};
 
 const S = {db:null, dl:null, canWrite:true, catalog:null, catLoaded:false, current:null, sales:[], salesLoaded:false, orders:[], cust:{name:"",email:"",make:null},
   view:"kassa", cart:[], status:"idle", cfg:null, live:false, restored:false, confirmUndo:null, rev:0, wid:Math.random().toString(36).slice(2), teestock:{}, discount:null, confirmCancel:null};
@@ -1941,6 +1941,13 @@ function garmentSVG(kind, color, p){
     body = `<path d="M115 96 Q115 30 150 30 Q185 30 185 96" fill="none" stroke="${fill}" stroke-width="12" stroke-linecap="round"/>
       <rect x="66" y="92" width="168" height="210" rx="6" fill="${fill}" stroke="${edge}" stroke-width="2"/>`;
     ty = 205; maxW = 140;
+  } else if(kind==="pakket"){
+    body = `<rect x="60" y="120" width="180" height="160" rx="8" fill="${fill}" stroke="${edge}" stroke-width="2"/>
+      <rect x="60" y="110" width="180" height="30" rx="6" fill="${fill}" stroke="${edge}" stroke-width="2"/>
+      <line x1="150" y1="110" x2="150" y2="280" stroke="${edge}" stroke-width="4"/>
+      <path d="M150 110 Q130 80 110 90 Q90 100 110 115 Q130 125 150 110Z" fill="${lightG?"rgba(0,0,0,.12)":"rgba(255,255,255,.25)"}"/>
+      <path d="M150 110 Q170 80 190 90 Q210 100 190 115 Q170 125 150 110Z" fill="${lightG?"rgba(0,0,0,.12)":"rgba(255,255,255,.25)"}"/>`;
+    ty = 210; maxW = 120;
   } else {
     const s = kind==="kidtee" ? .86 : 1;
     body = `<g transform="translate(150 166) scale(${s}) translate(-150 -166)"><path d="M92 32 L122 22 Q150 44 178 22 L208 32 L270 78 L244 118 L214 102 L214 302 L86 302 L86 102 L56 118 L30 78 Z" fill="${fill}" stroke="${edge}" stroke-width="2"/>
