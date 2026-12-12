@@ -16,7 +16,11 @@ export default function ShopPage() {
   return <Suspense><ShopInner /></Suspense>;
 }
 
-const isKids = (p: Product) => /kinder|kind\b/i.test(p.name);
+const KIDS_URL_TYPES = ['-kids-', '-kidshoodie-', '-kidstrui-'];
+const isKids = (p: Product) =>
+  /kinder|kind\b|kids/i.test(p.name) ||
+  /kinder|kind\b|kids/i.test(p.description || '') ||
+  (!!p.imageUrl && KIDS_URL_TYPES.some(t => p.imageUrl!.includes(t)));
 
 function ShopInner() {
   const searchParams = useSearchParams();
