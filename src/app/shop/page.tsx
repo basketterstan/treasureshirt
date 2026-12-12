@@ -16,10 +16,13 @@ export default function ShopPage() {
   return <Suspense><ShopInner /></Suspense>;
 }
 
+const isKids = (p: Product) => /kinder|kind\b/i.test(p.name);
+
 function ShopInner() {
   const searchParams = useSearchParams();
   const [products, setProducts] = useState<Product[]>([]);
   const [activeFilter, setActiveFilter] = useState(() => searchParams.get('cat') || 'Alles');
+  const [ageFilter, setAgeFilter] = useState<'Alles' | 'Kinderen' | 'Volwassenen'>('Alles');
   const [modalProduct, setModalProduct] = useState<Product | null>(null);
 
   useEffect(() => {
@@ -35,7 +38,10 @@ function ShopInner() {
   }, []);
 
   const categories = ['Alles', ...new Set(products.map(p => p.category).filter(Boolean) as string[])];
-  const filtered = activeFilter === 'Alles' ? products : products.filter(p => p.category === activeFilter);
+  const byCat = activeFilter === 'Alles' ? products : products.filter(p => p.category === activeFilter);
+  const filtered = ageFilter === 'Alles' ? byCat
+    : ageFilter === 'Kinderen' ? byCat.filter(isKids)
+    : byCat.filter(p => !isKids(p));
 
   return (
     <>
@@ -55,6 +61,17 @@ function ShopInner() {
               onClick={() => setActiveFilter(cat)}
             >
               {cat}
+            </button>
+          ))}
+        </div>
+        <div className="filter-bar" style={{ marginTop: '10px' }}>
+          {(['Alles', 'Kinderen', 'Volwassenen'] as const).map(a => (
+            <button
+              key={a}
+              className={`filter-btn${ageFilter === a ? ' active' : ''}`}
+              onClick={() => setAgeFilter(a)}
+            >
+              {a === 'Alles' ? '👤 Alle leeftijden' : a === 'Kinderen' ? '🧒 Kinderen' : '🧑 Volwassenen'}
             </button>
           ))}
         </div>
