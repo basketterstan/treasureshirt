@@ -2279,7 +2279,7 @@ function voorraadHTML(){
 }
 
 /* ---- bestellingen ---- */
-const needsMakeAuto = () => S.cart.some(i=>i.personal);
+const needsMakeAuto = () => true;
 const wantsMake = () => S.cust.make===null ? needsMakeAuto() : S.cust.make;
 function custHTML(){
   return `<div class="field" style="gap:8px"><span class="eyebrow">Klant (optioneel)</span>
