@@ -346,7 +346,12 @@
   "mailFrom": "Treasureshirt <bestelling@treasureshirt.com>",
   "namePrice": 5,
   "nameCost": 1,
-  "version": 22,
+  "version": 23,
+  "designNumbers": {
+    "gluhwein": 1, "warme-choco": 2, "koekje": 3, "hohoho": 4, "kerstwarmer": 5, "warm": 6, "ikpiek": 7,
+    "luiaard": 8, "egel": 9, "hamster": 10, "kat": 11, "panda": 12, "konijn": 13, "vos": 14,
+    "schildpad": 15, "uil": 16, "alpaca": 17, "muis": 18, "otter": 19, "pinguin": 20, "krokodil": 21
+  },
   "priceUpdates": {
     "tee": 24.99,
     "shopper": 3.99

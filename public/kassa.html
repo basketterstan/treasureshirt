@@ -91,7 +91,7 @@ input:focus{border-color:var(--pine);outline:none}
 .mockname{position:absolute;left:0;right:0;bottom:16%;text-align:center;line-height:1;text-shadow:0 1px 2px rgba(0,0,0,.25)}
 .mocklabel{position:absolute;left:8px;top:8px;background:var(--surface);color:var(--ink);font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;opacity:.9}
 .dchips{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
-.dchip{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:4px;display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;text-align:center}
+.dchip{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:4px;display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;text-align:center;position:relative}
 .dchip img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px}
 .dchip[aria-pressed="true"]{border-color:var(--pine);box-shadow:0 0 0 2px var(--pine)}
 .dchip .none{aspect-ratio:1;display:grid;place-items:center;background:var(--sunk);border-radius:6px;color:var(--muted)}
@@ -1693,7 +1693,7 @@ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+s+' '+s+'" shape-
           if (p.stock) Object.keys(p.stock).forEach(k => { if (k.endsWith('|' + col)) delete p.stock[k]; });
         }));
         (cat.removeProducts || []).forEach(id => { const i = list.findIndex(p => p.id === id); if (i !== -1) list.splice(i, 1); });
-        await ref.set({ ...cur, products: list, version: cat.version });
+        await ref.set({ ...cur, products: list, version: cat.version, designNumbers: cat.designNumbers || cur.designNumbers || {} });
       }
     } catch (e) { console.error(e); }
     // ── Voorraad: kopie voor de webshop (public/stock) ──
@@ -2067,7 +2067,8 @@ function cfgHTML(){
   const st = stockOf(p,c.size,c.color), left = st===null?null:st-reservedInCart(p.id,c.size,c.color);
   const ds = (p.designs||[]);
   const baseP = priceOf(p,c.size);
-  const dchips = ds.length ? `<div class="field"><span class="eyebrow">Ontwerp</span><div class="dchips">${ds.map(d=>{const dImg=(d.imgs&&d.imgs[c.color])||d.img; const dPriceDiff = d.price!=null&&d.price!==baseP?`<small>${eur(d.price)}</small>`:""; return `<button class="dchip" data-act="design" data-v="${esc(d.id)}" aria-pressed="${c.design===d.id}">${dImg?`<img src="${esc(dImg)}" alt="">`:`<span class="none">•</span>`}${esc(d.name)}${dPriceDiff}</button>`;}).join("")}<button class="dchip" data-act="design" data-v="" aria-pressed="${!c.design}"><span class="none">—</span>Zonder</button></div></div>` : "";
+  const dNums = S.catalog?.designNumbers || {};
+  const dchips = ds.length ? `<div class="field"><span class="eyebrow">Ontwerp</span><div class="dchips">${ds.map(d=>{const dImg=(d.imgs&&d.imgs[c.color])||d.img; const dPriceDiff = d.price!=null&&d.price!==baseP?`<small>${eur(d.price)}</small>`:""; const dNum = dNums[d.id]; return `<button class="dchip" data-act="design" data-v="${esc(d.id)}" aria-pressed="${c.design===d.id}">${dImg?`<img src="${esc(dImg)}" alt="">`:`<span class="none">•</span>`}${dNum?`<b style="position:absolute;top:3px;left:3px;background:rgba(0,0,0,.6);color:#fff;font-size:10px;line-height:1;padding:2px 4px;border-radius:3px">${dNum}</b>`:""}${esc(d.name)}${dPriceDiff}</button>`;}).join("")}<button class="dchip" data-act="design" data-v="" aria-pressed="${!c.design}"><span class="none">—</span>Zonder</button></div></div>` : "";
   const selDesign = designOf(p,c.design);
   const price = (selDesign?.price ?? baseP) + (c.text.trim()?(p.namePrice ?? namePrice()):0);
   const bundleStep = S.bundle ? S.bundle.steps[S.bundle.step] : null;
