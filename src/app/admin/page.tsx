@@ -187,7 +187,7 @@ export default function AdminPage() {
     const now = Date.now();
     let idx = 0;
 
-    type KassaDesign = { id: string; name: string; img: string };
+    type KassaDesign = { id: string; name: string; img: string; imgs?: Record<string, string> };
     type KassaProduct = { id: string; name: string; kind: string; price: number; sizes?: string[]; colors?: string[]; designs?: KassaDesign[]; sizePrices?: Record<string, number>; stock?: Record<string, number> };
 
     for (const p of catalog.products as KassaProduct[]) {
@@ -203,6 +203,9 @@ export default function AdminPage() {
           const docId = `${p.id}-${design.id}`;
           const description = `${p.name} · Kleuren: ${colors.join(', ')}`;
           const imageUrl = modelImg(design.img, p.kind);
+          const imagesByColor = design.imgs
+            ? Object.fromEntries(Object.entries(design.imgs).map(([c, url]) => [c, `/${url}`]))
+            : undefined;
           batch.set(doc(db, 'products', docId), {
             name: design.name,
             description,
@@ -213,6 +216,7 @@ export default function AdminPage() {
             sizes,
             stock: 0,
             imageUrl,
+            ...(imagesByColor ? { imagesByColor } : {}),
             createdAt: Timestamp.fromDate(new Date(now + idx * 300)),
           });
           idx++;
