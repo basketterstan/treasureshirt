@@ -5,9 +5,8 @@ import { useCart } from '@/contexts/CartContext';
 import type { CheckoutData } from '@/contexts/CartContext';
 
 const LEVERINGEN = [
-  { id: 'afhalen-kerstmarkt', label: '🎄 Afhalen kerstmarkt Landen', sub: '11–13 december, gratis', extra: 0 },
-  { id: 'verzending',         label: '📦 Verzending België',          sub: '+ € 7,00',              extra: 7 },
-  { id: 'verzending-nl',      label: '🚚 Verzending Nederland',       sub: '+ € 14,99',             extra: 14.99 },
+  { id: 'verzending',    label: '📦 Verzending België',   sub: '+ € 7,00',   extra: 7 },
+  { id: 'verzending-nl', label: '🚚 Verzending Nederland', sub: '+ € 14,99', extra: 14.99 },
 ];
 
 const inp: React.CSSProperties = {
@@ -24,7 +23,7 @@ export default function CartDrawer() {
   const { items, isOpen, close, remove, updateQty, total, checkout, checkoutLoading, toast } = useCart();
 
   const [form, setForm] = useState<CheckoutData>({
-    naam: '', email: '', telefoon: '', levering: 'afhalen-kerstmarkt', adres: '', opmerking: '',
+    naam: '', email: '', telefoon: '', levering: 'verzending', adres: '', opmerking: '',
   });
 
   const set = (k: keyof CheckoutData) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
