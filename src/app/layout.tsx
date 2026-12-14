@@ -25,7 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <AuthProvider>
           <CartProvider>
             <div className="announce-bar">
-              🎄 Kerstcollectie beschikbaar · Kom langs op de kerstmarkt in Landen
+              🎄 Kerstcollectie beschikbaar · Bestel online en afhalen in Landen
             </div>
             <Navbar />
             <CartDrawer />
