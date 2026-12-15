@@ -1,22 +1,25 @@
 {
-  "name": "treasureshirt-next",
-  "version": "0.1.0",
-  "private": true,
+  "name": "treasureshirt",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start"
+    "test": "echo \"Error: no test specified\" && exit 1"
   },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/basketterstan/treasureshirt.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/basketterstan/treasureshirt/issues"
+  },
+  "homepage": "https://github.com/basketterstan/treasureshirt#readme",
   "dependencies": {
-    "firebase": "^13.4.0",
-    "next": "16.5.0",
-    "react": "19.3.1",
-    "react-dom": "19.3.1"
-  },
-  "devDependencies": {
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "typescript": "^5"
+    "firebase": "^12.13.0",
+    "stripe": "^22.1.1"
   }
 }
