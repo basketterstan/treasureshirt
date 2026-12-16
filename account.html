@@ -378,6 +378,15 @@
           <button class="btn-secondary" id="savePassBtn">Wachtwoord opslaan</button>
           <p class="form-error" id="passError"></p>
           <p class="form-success" id="passSuccess"></p>
+
+          <hr class="form-divider" />
+
+          <p class="section-label" style="color:#e74c3c">Account verwijderen</p>
+          <p style="font-size:.78rem;color:var(--gray);font-style:italic;margin-bottom:1.25rem;line-height:1.6">
+            Je account en gegevens worden permanent verwijderd. Je bestellingsgeschiedenis blijft bewaard voor administratieve doeleinden.
+          </p>
+          <button class="btn-secondary" id="deleteAccountBtn" style="border-color:rgba(231,76,60,.4);color:#e74c3c">Account permanent verwijderen</button>
+          <p class="form-error" id="deleteError"></p>
         </div>
 
         <!-- ADRES -->
@@ -420,9 +429,10 @@
       onAuthStateChanged,
       signOut,
       sendPasswordResetEmail,
+      deleteUser,
     } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
     import {
-      doc, getDoc, setDoc, collection, query, where, getDocs,
+      doc, getDoc, setDoc, deleteDoc, collection, query, where, getDocs,
     } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
 
     let currentUser = null;
@@ -639,6 +649,29 @@
         errEl.style.display = 'block';
       }
       btn.disabled = false; btn.classList.remove('loading');
+    });
+
+    // Account verwijderen
+    document.getElementById('deleteAccountBtn').addEventListener('click', async () => {
+      const confirmed = window.confirm('Ben je zeker? Je account wordt permanent verwijderd. Dit kan niet ongedaan worden gemaakt.');
+      if (!confirmed) return;
+      const btn   = document.getElementById('deleteAccountBtn');
+      const errEl = document.getElementById('deleteError');
+      errEl.style.display = 'none';
+      btn.disabled = true; btn.classList.add('loading');
+      try {
+        const uid = currentUser.uid;
+        await deleteDoc(doc(db, 'users', uid));
+        await deleteUser(currentUser);
+      } catch (e) {
+        if (e.code === 'auth/requires-recent-login') {
+          errEl.textContent = 'Log opnieuw in en probeer opnieuw.';
+        } else {
+          errEl.textContent = 'Kon account niet verwijderen. Probeer opnieuw.';
+        }
+        errEl.style.display = 'block';
+        btn.disabled = false; btn.classList.remove('loading');
+      }
     });
 
     function vertaalFout(code) {
