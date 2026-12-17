@@ -2,7 +2,7 @@
 
 import { useEffect, useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { collection, query, orderBy, onSnapshot } from 'firebase/firestore';
+import { collection, query, onSnapshot } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import ProductModal, { Product } from '@/components/ProductModal';
 
@@ -35,9 +35,10 @@ function ShopInner() {
   }, [searchParams]);
 
   useEffect(() => {
-    const q = query(collection(db, 'products'), orderBy('createdAt', 'asc'));
+    const q = query(collection(db, 'products'));
     return onSnapshot(q, snap => {
-      setProducts(snap.docs.map(d => ({ id: d.id, ...d.data() } as Product)));
+      const all = snap.docs.map(d => ({ id: d.id, ...d.data() } as Product));
+      setProducts(all.sort((a, b) => (a.createdAt?.seconds ?? 0) - (b.createdAt?.seconds ?? 0)));
     });
   }, []);
 
