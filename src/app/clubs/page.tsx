@@ -155,19 +155,33 @@ export default function ClubsPage() {
   return (
     <>
       {/* HERO */}
-      <section style={{ paddingTop: '8rem', paddingBottom: '4rem', background: 'var(--bg)' }}>
-        <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '0 2rem' }}>
-          <p className="section-label">Op maat voor jouw groep</p>
-          <h1 className="section-title" style={{ maxWidth: '640px' }}>
-            Teamkledij voor clubs<br /><em>en verenigingen</em>
-          </h1>
-          <div className="divider" />
-          <p style={{ maxWidth: '560px', lineHeight: 1.8, color: 'var(--text-muted)', marginTop: '1.5rem', fontSize: '1.05rem' }}>
-            Van sportclub tot fanclub, van jeugdbeweging tot bedrijfsuitje — wij drukken jullie logo of ontwerp op kwaliteitsvolle kledij. Kleine en grote aantallen welkom, scherpe groepsprijs vanaf 10 stuks.
-          </p>
-          <div style={{ display: 'flex', gap: '1rem', marginTop: '2.5rem', flexWrap: 'wrap' }}>
-            <Link href="/contact" className="btn btn-filled">Vraag een offerte</Link>
-            <a href="tel:+32468574374" className="btn" style={{ border: '1px solid rgba(0,0,0,.15)', color: 'var(--text)' }}>0468 57 43 74</a>
+      <section style={{ paddingTop: '8rem', paddingBottom: '5rem', background: 'var(--bg)' }}>
+        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 var(--pad)', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4rem', alignItems: 'center' }}>
+          <div>
+            <p className="section-label">Op maat voor jouw groep</p>
+            <h1 className="page-hero-title" style={{ marginBottom: '1.25rem' }}>
+              Teamkledij<br />voor clubs &amp;<br />verenigingen.
+            </h1>
+            <p style={{ lineHeight: 1.8, color: 'var(--text-muted)', fontSize: '1rem', marginBottom: '2rem', maxWidth: '440px' }}>
+              Sportclub, fanclub, bedrijfsuitje — wij drukken jullie logo op kwaliteitsvolle kledij.
+              Scherpe groepsprijs <strong>vanaf 10 stuks</strong>. Levertijd 7–14 werkdagen.
+            </p>
+            <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+              <Link href="/contact" className="btn btn-dark">Vraag een offerte</Link>
+              <a href="tel:+32468574374" className="btn btn-ghost">0468 57 43 74</a>
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: '1.5rem', marginTop: '3rem', paddingTop: '2.5rem', borderTop: '1px solid rgba(0,0,0,.1)' }}>
+              {[['10+', 'stuks minimum'], ['7–14', 'werkdagen'], ['BE & NL', 'levering']].map(([n, l]) => (
+                <div key={n}>
+                  <span style={{ display: 'block', fontWeight: 800, fontSize: '1.3rem', letterSpacing: '-0.02em' }}>{n}</span>
+                  <span style={{ fontSize: '.75rem', color: 'var(--text-muted)', letterSpacing: '.06em', textTransform: 'uppercase' }}>{l}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+            <div style={{ aspectRatio: '3/4', background: 'var(--bg-sand)', backgroundImage: `url('/images/ib402/PS_IB402_IDEALBLACK.png')`, backgroundSize: 'cover', backgroundPosition: 'center' }} />
+            <div style={{ aspectRatio: '3/4', background: 'var(--bg-sand)', backgroundImage: `url('/images/wk302/PS_WK302_NAVY.png')`, backgroundSize: 'cover', backgroundPosition: 'center', marginTop: '2rem' }} />
           </div>
         </div>
       </section>
@@ -176,7 +190,7 @@ export default function ClubsPage() {
       <section style={{ background: 'var(--bg-sand)', padding: '5rem 2rem' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
           <p className="section-label">T-shirt · effen · ecologisch</p>
-          <h2 className="section-title">WK302</h2>
+          <h2 style={{ fontSize: "1.75rem", fontWeight: 800, letterSpacing: "-0.02em", margin: "0" }}>WK302</h2>
           <div className="divider" />
           <p style={{ color: 'var(--text-muted)', marginTop: '1rem', marginBottom: '3rem', maxWidth: '580px', lineHeight: 1.75 }}>
             Ecologisch heren T-shirt met ronde hals. Gemaakt van biologisch katoen en gerecycled polyester. Zachte enzymbehandeling voor een perfect bedrukkingsvlak en duurzame versterkte schoudernaad.
@@ -220,7 +234,7 @@ export default function ClubsPage() {
       <section style={{ background: 'var(--bg)', padding: '5rem 2rem' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
           <p className="section-label">T-shirt · tweekleurig · professioneel</p>
-          <h2 className="section-title">WK3020</h2>
+          <h2 style={{ fontSize: "1.75rem", fontWeight: 800, letterSpacing: "-0.02em", margin: "0" }}>WK3020</h2>
           <div className="divider" />
           <p style={{ color: 'var(--text-muted)', marginTop: '1rem', marginBottom: '3rem', maxWidth: '580px', lineHeight: 1.75 }}>
             T-shirt Day To Day met contrasterende biesjes aan schouders en mouwuiteinden. Stevig en wasbaar op 60°C. Anti-pluisbehandeling voor een langdurig verzorgde look. Deel van de professionele Day To Day werkcollectie.
@@ -267,7 +281,7 @@ export default function ClubsPage() {
       <section style={{ background: 'var(--bg-sand)', padding: '5rem 2rem' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
           <p className="section-label">Basketbalshirt · heren</p>
-          <h2 className="section-title">PA4050</h2>
+          <h2 style={{ fontSize: "1.75rem", fontWeight: 800, letterSpacing: "-0.02em", margin: "0" }}>PA4050</h2>
           <div className="divider" />
           <p style={{ color: 'var(--text-muted)', marginTop: '1rem', marginBottom: '3rem', maxWidth: '580px', lineHeight: 1.75 }}>
             Professioneel basketbalshirt in ademende birdseye-polyester met microventilatie. V-hals met contrasterende biezen, antistatische behandeling en BIONIC-FINISH moisture management voor optimaal comfort tijdens het spel.
@@ -311,7 +325,7 @@ export default function ClubsPage() {
       <section style={{ background: 'var(--bg)', padding: '5rem 2rem' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
           <p className="section-label">Basketshort · heren · matching set met PA4050</p>
-          <h2 className="section-title">PA1050</h2>
+          <h2 style={{ fontSize: "1.75rem", fontWeight: 800, letterSpacing: "-0.02em", margin: "0" }}>PA1050</h2>
           <div className="divider" />
           <p style={{ color: 'var(--text-muted)', marginTop: '1rem', marginBottom: '3rem', maxWidth: '580px', lineHeight: 1.75 }}>
             Professioneel basketshort in dezelfde ademende birdseye-polyester als de PA4050. Elastische tailleband met aanrijgkoordjes, zijsplitten voor extra bewegingsvrijheid en BIONIC-FINISH moisture management. Perfect als matchend tenue met het PA4050 shirt.
@@ -365,7 +379,7 @@ export default function ClubsPage() {
       <section style={{ background: 'var(--bg-sand)', padding: '5rem 2rem' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
           <p className="section-label">Hoodie · uniseks</p>
-          <h2 className="section-title">IB402</h2>
+          <h2 style={{ fontSize: "1.75rem", fontWeight: 800, letterSpacing: "-0.02em", margin: "0" }}>IB402</h2>
           <div className="divider" />
           <p style={{ color: 'var(--text-muted)', marginTop: '1rem', marginBottom: '3rem', maxWidth: '580px', lineHeight: 1.75 }}>
             Uniseks sweater met capuchon in geborsteld fleece-molton. Kangoeroezak, gevoerde capuchon in jersey met toon-op-toon aantrekkoorden. Strakke look dankzij ingezette mouwen en 1×1 ribboord.
@@ -425,7 +439,7 @@ export default function ClubsPage() {
       <section style={{ padding: '5rem 2rem', background: 'var(--bg)' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
           <p className="section-label">Hoe werkt het?</p>
-          <h2 className="section-title">Zo eenvoudig</h2>
+          <h2 style={{ fontSize: "1.75rem", fontWeight: 800, letterSpacing: "-0.02em", margin: "0" }}>Zo eenvoudig</h2>
           <div className="divider" />
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '2rem', marginTop: '2.5rem' }}>
             {[
