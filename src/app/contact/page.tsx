@@ -33,7 +33,7 @@ export default function ContactPage() {
   };
 
   return (
-    <section style={{ paddingTop: '8rem', minHeight: '100vh' }}>
+    <section style={{ paddingTop: '8rem', paddingBottom: '6rem', paddingLeft: 'var(--pad)', paddingRight: 'var(--pad)', maxWidth: 'var(--max)', margin: '0 auto', minHeight: '100vh' }}>
       <p className="section-label">Neem Contact Op</p>
       <h1 className="section-title">Contact</h1>
       <div className="divider" />
