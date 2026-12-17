@@ -93,12 +93,13 @@ export default function HomePage() {
         <div className="hero-right">
           <div
             className="hero-image-block"
-            style={dropProducts[0]?.imageUrl
-              ? { backgroundImage: `url('${dropProducts[0].imageUrl}')` }
-              : undefined}
+            style={{
+              backgroundImage: dropProducts[0]?.imageUrl
+                ? `url('${dropProducts[0].imageUrl}')`
+                : `url('/images/drop01-hero.jpg')`,
+            }}
             onClick={() => dropProducts[0] && setModalProduct(dropProducts[0])}
           >
-            {!dropProducts[0]?.imageUrl && <span className="hero-image-placeholder">01</span>}
             <div className="hero-image-tag">Drop 01</div>
           </div>
         </div>
