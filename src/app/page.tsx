@@ -159,24 +159,33 @@ export default function HomePage() {
       {/* ── STORY ── */}
       <section className="story-section">
         <div className="story-inner">
-          <span className="story-label">Ons verhaal</span>
-          <h2 className="story-h2">
-            Elk stuk begint<br />met een idee<br />in Landen.
-          </h2>
-          <p className="story-body">
-            Treasureshirt is geen fabriek. Elk ontwerp wordt met de hand geperst op
-            kwaliteitskleding, in kleine oplages. Geen overproductie. Geen wegwerpmode.
-            Gewoon iets goed maken, dicht bij huis.
-          </p>
-          <Link href="/contact" className="btn btn-gold">Neem contact op</Link>
-        </div>
-        <div className="story-visual">
-          <div className="story-block story-block-1">
-            <span className="story-block-num">— Landen, BE</span>
+          <div className="story-text">
+            <span className="story-label">Ons verhaal</span>
+            <h2 className="story-h2">
+              Elk stuk begint<br />met een idee<br />in Landen.
+            </h2>
+            <p className="story-body">
+              Treasureshirt is geen fabriek. Elk ontwerp wordt met de hand geperst op
+              kwaliteitskleding, in kleine oplages. Geen overproductie. Geen wegwerpmode.
+              Gewoon iets goed maken, dicht bij huis.
+            </p>
+            <div className="story-stats">
+              <div className="story-stat">
+                <span className="story-stat-num">2024</span>
+                <span className="story-stat-label">Opgericht</span>
+              </div>
+              <div className="story-stat">
+                <span className="story-stat-num">100%</span>
+                <span className="story-stat-label">Handgeperst</span>
+              </div>
+              <div className="story-stat">
+                <span className="story-stat-num">Landen</span>
+                <span className="story-stat-label">België</span>
+              </div>
+            </div>
+            <Link href="/contact" className="btn btn-gold">Neem contact op</Link>
           </div>
-          <div className="story-block story-block-2">
-            <span className="story-block-num">Sinds 2024</span>
-          </div>
+          <div className="story-img" style={{ backgroundImage: `url('/images/original-black.jpg')` }} />
         </div>
       </section>
 
