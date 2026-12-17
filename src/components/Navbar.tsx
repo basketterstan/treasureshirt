@@ -16,38 +16,47 @@ export default function Navbar() {
 
   return (
     <nav>
-      <Link href="/" className="nav-logo">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/logo.png" alt="Treasureshirt" style={{ height: '44px', width: 'auto', display: 'block' }} />
-      </Link>
-
-      <ul className={`nav-links${menuOpen ? ' open' : ''}`}>
-        <li><Link href="/shop">Shop</Link></li>
-        <li><Link href="/shop?cat=T-Shirts">T-shirts</Link></li>
-        <li><Link href="/shop?cat=Hoodies">Hoodies</Link></li>
-        <li><Link href="/shop?cat=Accessoires">Accessoires</Link></li>
-        <li><Link href="/contact">Contact</Link></li>
-      </ul>
-
-      <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-        <Link
-          href="/account"
-          style={{ fontSize: '.82rem', fontWeight: 500, color: 'var(--muted)', textDecoration: 'none', transition: 'color .2s' }}
-        >
-          {user ? (user.displayName?.split(' ')[0] || 'Account') : 'Account'}
+      <div className="nav-inner">
+        <Link href="/" className="nav-logo">
+          Treasure<span>shirt</span>
         </Link>
 
-        <button className="nav-cart" onClick={open}>
-          🛍 <span className={`cart-badge${count > 0 ? ' visible' : ''}`}>{count}</span>
-        </button>
+        <ul className={`nav-links${menuOpen ? ' open' : ''}`}>
+          <li><Link href="/shop">Shop</Link></li>
+          <li><Link href="/shop?cat=drops">Drops</Link></li>
+          <li><Link href="/shop?cat=The+Original">The Original</Link></li>
+          <li><Link href="/clubs">Clubs</Link></li>
+          <li><Link href="/contact">Contact</Link></li>
+        </ul>
 
-        <button
-          className="nav-toggle"
-          aria-label="Menu openen"
-          onClick={() => setMenuOpen(v => !v)}
-        >
-          <span /><span /><span />
-        </button>
+        <div className="nav-actions">
+          <Link href="/account" className="nav-account" aria-label="Account">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+            </svg>
+            <span className="nav-account-name">
+              {user ? (user.displayName?.split(' ')[0] || 'Account') : 'Account'}
+            </span>
+          </Link>
+
+          <button className="nav-cart" onClick={open} aria-label="Winkelwagen">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+              <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 01-8 0" />
+            </svg>
+            {count > 0 && <span className="cart-badge visible">{count}</span>}
+          </button>
+
+          <button
+            className="nav-toggle"
+            aria-label="Menu openen"
+            onClick={() => setMenuOpen(v => !v)}
+          >
+            <span /><span /><span />
+          </button>
+        </div>
       </div>
     </nav>
   );
