@@ -30,9 +30,7 @@ export default function Footer() {
               <li><Link href="/shop">Alle producten</Link></li>
               <li><Link href="/shop?cat=drops">Drops</Link></li>
               <li><Link href="/shop?cat=The+Original">The Original</Link></li>
-              <li><Link href="/shop?cat=T-Shirts">T-shirts</Link></li>
               <li><Link href="/shop?cat=Hoodies">Hoodies</Link></li>
-              <li><Link href="/shop?cat=Accessoires">Accessoires</Link></li>
             </ul>
           </div>
 

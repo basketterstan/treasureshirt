@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { collection, query, orderBy, where, limit, onSnapshot } from 'firebase/firestore';
+import { collection, query, where, limit, onSnapshot } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import ProductModal, { Product } from '@/components/ProductModal';
 
@@ -35,34 +35,25 @@ export default function HomePage() {
   const countdown = useCountdown(DROP_END);
 
   useEffect(() => {
-    const qDrop = query(
-      collection(db, 'products'),
-      where('isDrop', '==', true),
-      orderBy('createdAt', 'desc'),
-      limit(4)
-    );
+    const qDrop = query(collection(db, 'products'), where('isDrop', '==', true), limit(4));
     const unsubDrop = onSnapshot(qDrop, snap => {
-      setDropProducts(snap.docs.map(d => ({ id: d.id, ...d.data() } as Product)));
+      const docs = snap.docs.map(d => ({ id: d.id, ...d.data() } as Product));
+      docs.sort((a, b) => (b.createdAt?.seconds ?? 0) - (a.createdAt?.seconds ?? 0));
+      setDropProducts(docs);
     });
 
-    const qOriginal = query(
-      collection(db, 'products'),
-      where('isOriginal', '==', true),
-      orderBy('createdAt', 'asc'),
-      limit(4)
-    );
+    const qOriginal = query(collection(db, 'products'), where('isOriginal', '==', true), limit(4));
     const unsubOriginal = onSnapshot(qOriginal, snap => {
-      setOriginalProducts(snap.docs.map(d => ({ id: d.id, ...d.data() } as Product)));
+      const docs = snap.docs.map(d => ({ id: d.id, ...d.data() } as Product));
+      docs.sort((a, b) => (a.createdAt?.seconds ?? 0) - (b.createdAt?.seconds ?? 0));
+      setOriginalProducts(docs);
     });
 
-    const qArchive = query(
-      collection(db, 'products'),
-      where('isArchive', '==', true),
-      orderBy('createdAt', 'desc'),
-      limit(4)
-    );
+    const qArchive = query(collection(db, 'products'), where('isArchive', '==', true), limit(4));
     const unsubArchive = onSnapshot(qArchive, snap => {
-      setArchiveProducts(snap.docs.map(d => ({ id: d.id, ...d.data() } as Product)));
+      const docs = snap.docs.map(d => ({ id: d.id, ...d.data() } as Product));
+      docs.sort((a, b) => (b.createdAt?.seconds ?? 0) - (a.createdAt?.seconds ?? 0));
+      setArchiveProducts(docs);
     });
 
     return () => { unsubDrop(); unsubOriginal(); unsubArchive(); };
@@ -241,9 +232,9 @@ export default function HomePage() {
             </div>
           </div>
           <div className="clubs-visual">
-            <div className="clubs-visual-block">
-              <span className="clubs-visual-num">10+</span>
-              <span className="clubs-visual-label">stuks</span>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', height: '100%' }}>
+              <div style={{ backgroundImage: `url('/images/ib402/PS_IB402_IDEALBLACK.png')`, backgroundSize: 'cover', backgroundPosition: 'center', aspectRatio: '3/4', background: 'var(--bg-sand)' }} />
+              <div style={{ backgroundImage: `url('/images/wk302/PS_WK302_NAVY.png')`, backgroundSize: 'cover', backgroundPosition: 'center', aspectRatio: '3/4', background: 'var(--bg-sand)', marginTop: '24px' }} />
             </div>
           </div>
         </div>
