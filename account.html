@@ -349,6 +349,9 @@
             <a href="shop.html" class="acc-link">
               Verder winkelen <span>→</span>
             </a>
+            <a href="/admin/" class="acc-link acc-link-admin" id="adminLink" style="display:none; border-color: #C9A961; color: #C9A961;">
+              Admin dashboard <span>→</span>
+            </a>
           </div>
           <button class="btn-logout-acc" id="logoutAccBtn">Uitloggen</button>
         </div>
@@ -447,6 +450,10 @@
         document.getElementById('accountDashboard').style.display = 'block';
         document.getElementById('accGreeting').textContent = `Welkom, ${user.displayName || user.email.split('@')[0]}`;
         document.getElementById('accEmail').textContent = user.email;
+        const ADMIN_EMAILS = ['daenen.stan@gmail.com', 'admin@treasureshirt.com', 'contact@treasureshirt.com'];
+        if (ADMIN_EMAILS.includes(user.email)) {
+          document.getElementById('adminLink').style.display = '';
+        }
         document.getElementById('profileName').value = user.displayName || '';
         await loadStats(user.uid);
         await loadAddress(user.uid);
