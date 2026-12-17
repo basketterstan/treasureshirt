@@ -186,7 +186,7 @@ export default function AccountPage() {
         <div style={{ ...innerStyle, maxWidth: isAdmin ? '480px' : '420px' }}>
           <p style={{ textAlign: 'center', fontSize: '1.1rem', letterSpacing: '.35em', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '.4rem' }}>Treasureshirt</p>
           <p style={{ textAlign: 'center', fontSize: '.65rem', letterSpacing: '.25em', textTransform: 'uppercase', color: '#8A8680', marginBottom: '2rem' }}>Mijn Account</p>
-          <p style={{ fontSize: '1.1rem', letterSpacing: '.1em', marginBottom: '.3rem' }}>
+          <p style={{ fontSize: '1.1rem', letterSpacing: '.1em', marginBottom: '.3rem', color: '#F2F0EB' }}>
             Welkom, {user.displayName || user.email?.split('@')[0]}
           </p>
           <p style={{ fontSize: '.78rem', color: '#8A8680', fontStyle: 'italic', marginBottom: '2rem' }}>{user.email}</p>

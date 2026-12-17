@@ -17,6 +17,10 @@ export interface Product {
   stockPerSize?: Record<string, number>;
   category?: string;
   stock?: number;
+  isDrop?: boolean;
+  isOriginal?: boolean;
+  isArchive?: boolean;
+  createdAt?: { seconds: number };
 }
 
 const ALL_COLORS = ['zwart', 'navy', 'groen', 'rood'];
