@@ -96,8 +96,8 @@ function ViewToggle({ view, setView, options }: { view: string; setView: (v: str
           padding: '.35rem .85rem', fontSize: '.78rem', cursor: 'pointer',
           border: '1px solid rgba(0,0,0,.15)', borderRadius: '3px',
           fontWeight: view === o.key ? 700 : 400,
-          background: view === o.key ? 'var(--dark)' : 'transparent',
-          color: view === o.key ? '#fff' : 'var(--muted)',
+          background: view === o.key ? 'var(--text)' : 'transparent',
+          color: view === o.key ? '#fff' : 'var(--text-muted)',
         }}>{o.label}</button>
       ))}
     </div>
@@ -109,8 +109,8 @@ function Specs({ rows }: { rows: [string, string][] }) {
     <div style={{ display: 'flex', flexDirection: 'column', gap: '.4rem', marginBottom: '1.5rem' }}>
       {rows.map(([label, value]) => (
         <div key={label} style={{ display: 'flex', gap: '.75rem', fontSize: '.83rem' }}>
-          <span style={{ color: 'var(--muted)', minWidth: '110px', flexShrink: 0 }}>{label}</span>
-          <span style={{ color: 'var(--dark)', fontWeight: 500 }}>{value}</span>
+          <span style={{ color: 'var(--text-muted)', minWidth: '110px', flexShrink: 0 }}>{label}</span>
+          <span style={{ color: 'var(--text)', fontWeight: 500 }}>{value}</span>
         </div>
       ))}
     </div>
@@ -120,15 +120,15 @@ function Specs({ rows }: { rows: [string, string][] }) {
 function SizeChips({ sizes }: { sizes: string[] }) {
   return (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.3rem', marginBottom: '1.5rem' }}>
-      {sizes.map(s => <span key={s} style={{ padding: '.2rem .5rem', border: '1px solid rgba(0,0,0,.12)', borderRadius: '3px', fontSize: '.78rem', color: 'var(--muted)' }}>{s}</span>)}
+      {sizes.map(s => <span key={s} style={{ padding: '.2rem .5rem', border: '1px solid rgba(0,0,0,.12)', borderRadius: '3px', fontSize: '.78rem', color: 'var(--text-muted)' }}>{s}</span>)}
     </div>
   );
 }
 
 function OfferteBlok() {
   return (
-    <div style={{ padding: '1.25rem', background: 'var(--bg)', border: '1px solid rgba(0,0,0,.07)', borderLeft: '4px solid var(--accent)', fontSize: '.85rem', lineHeight: 1.7, color: 'var(--muted)' }}>
-      <strong style={{ color: 'var(--dark)' }}>Jouw druk erop?</strong><br />
+    <div style={{ padding: '1.25rem', background: 'var(--bg)', border: '1px solid rgba(0,0,0,.07)', borderLeft: '4px solid var(--gold)', fontSize: '.85rem', lineHeight: 1.7, color: 'var(--text-muted)' }}>
+      <strong style={{ color: 'var(--text)' }}>Jouw druk erop?</strong><br />
       Stuur ons je logo of ontwerp — wij persen het er kleurecht op. Scherpe prijs vanaf 10 stuks.
     </div>
   );
@@ -162,7 +162,7 @@ export default function ClubsPage() {
             Teamkledij voor clubs<br /><em>en verenigingen</em>
           </h1>
           <div className="divider" />
-          <p style={{ maxWidth: '560px', lineHeight: 1.8, color: 'var(--muted)', marginTop: '1.5rem', fontSize: '1.05rem' }}>
+          <p style={{ maxWidth: '560px', lineHeight: 1.8, color: 'var(--text-muted)', marginTop: '1.5rem', fontSize: '1.05rem' }}>
             Van sportclub tot fanclub, van jeugdbeweging tot bedrijfsuitje — wij drukken jullie logo of ontwerp op kwaliteitsvolle kledij. Kleine en grote aantallen welkom, scherpe groepsprijs vanaf 10 stuks.
           </p>
           <div style={{ display: 'flex', gap: '1rem', marginTop: '2.5rem', flexWrap: 'wrap' }}>
@@ -173,12 +173,12 @@ export default function ClubsPage() {
       </section>
 
       {/* WK302 */}
-      <section style={{ background: 'var(--bg2)', padding: '5rem 2rem' }}>
+      <section style={{ background: 'var(--bg-sand)', padding: '5rem 2rem' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
           <p className="section-label">T-shirt · effen · ecologisch</p>
           <h2 className="section-title">WK302</h2>
           <div className="divider" />
-          <p style={{ color: 'var(--muted)', marginTop: '1rem', marginBottom: '3rem', maxWidth: '580px', lineHeight: 1.75 }}>
+          <p style={{ color: 'var(--text-muted)', marginTop: '1rem', marginBottom: '3rem', maxWidth: '580px', lineHeight: 1.75 }}>
             Ecologisch heren T-shirt met ronde hals. Gemaakt van biologisch katoen en gerecycled polyester. Zachte enzymbehandeling voor een perfect bedrukkingsvlak en duurzame versterkte schoudernaad.
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '3rem', alignItems: 'start' }}>
@@ -195,20 +195,20 @@ export default function ClubsPage() {
                 ['Wassen', 'Op 60°C'],
                 ['Certificaten', 'OEKO-TEX, OCS, Recycled Polyester'],
               ]} />
-              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--dark)', marginBottom: '.5rem' }}>Maten</h3>
+              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text)', marginBottom: '.5rem' }}>Maten</h3>
               <SizeChips sizes={['XS','S','M','L','XL','XXL','3XL','4XL','5XL','6XL','7XL','8XL']} />
-              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--dark)', marginBottom: '.75rem' }}>Kleuren</h3>
+              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text)', marginBottom: '.75rem' }}>Kleuren</h3>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.5rem', marginBottom: '.75rem' }}>
                 {WK302_COLORS.map(c => (
                   <button key={c.key} title={c.label} onClick={() => setWk302Color(c.key)} style={{
                     width: '32px', height: '32px', borderRadius: '50%', cursor: 'pointer', padding: 0, outline: 'none',
                     background: c.hex,
-                    border: wk302Color === c.key ? '3px solid var(--accent)' : '2px solid rgba(0,0,0,.18)',
+                    border: wk302Color === c.key ? '3px solid var(--gold)' : '2px solid rgba(0,0,0,.18)',
                   }} />
                 ))}
               </div>
-              <p style={{ fontSize: '.83rem', color: 'var(--muted)', marginBottom: '1.5rem' }}>
-                Geselecteerd: <strong style={{ color: 'var(--dark)' }}>{WK302_COLORS.find(c => c.key === wk302Color)?.label}</strong>
+              <p style={{ fontSize: '.83rem', color: 'var(--text-muted)', marginBottom: '1.5rem' }}>
+                Geselecteerd: <strong style={{ color: 'var(--text)' }}>{WK302_COLORS.find(c => c.key === wk302Color)?.label}</strong>
               </p>
               <OfferteBlok />
             </div>
@@ -222,7 +222,7 @@ export default function ClubsPage() {
           <p className="section-label">T-shirt · tweekleurig · professioneel</p>
           <h2 className="section-title">WK3020</h2>
           <div className="divider" />
-          <p style={{ color: 'var(--muted)', marginTop: '1rem', marginBottom: '3rem', maxWidth: '580px', lineHeight: 1.75 }}>
+          <p style={{ color: 'var(--text-muted)', marginTop: '1rem', marginBottom: '3rem', maxWidth: '580px', lineHeight: 1.75 }}>
             T-shirt Day To Day met contrasterende biesjes aan schouders en mouwuiteinden. Stevig en wasbaar op 60°C. Anti-pluisbehandeling voor een langdurig verzorgde look. Deel van de professionele Day To Day werkcollectie.
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '3rem', alignItems: 'start' }}>
@@ -239,9 +239,9 @@ export default function ClubsPage() {
                 ['Wassen', 'Op 60°C'],
                 ['Certificaten', 'OEKO-TEX Standard 100'],
               ]} />
-              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--dark)', marginBottom: '.5rem' }}>Maten</h3>
+              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text)', marginBottom: '.5rem' }}>Maten</h3>
               <SizeChips sizes={['S','M','L','XL','XXL','3XL','4XL','5XL']} />
-              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--dark)', marginBottom: '.75rem' }}>Kleurcombo&apos;s</h3>
+              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text)', marginBottom: '.75rem' }}>Kleurcombo&apos;s</h3>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.5rem', marginBottom: '.75rem' }}>
                 {WK3020_COLORS.map(c => {
                   const [c1, c2] = WK3020_SWATCH[c.key] ?? ['#999', '#333'];
@@ -249,13 +249,13 @@ export default function ClubsPage() {
                     <button key={c.key} title={c.label} onClick={() => setWk3020Color(c.key)} style={{
                       width: '32px', height: '32px', borderRadius: '50%', cursor: 'pointer', padding: 0, outline: 'none',
                       background: `linear-gradient(135deg, ${c1} 50%, ${c2} 50%)`,
-                      border: wk3020Color === c.key ? '3px solid var(--accent)' : '2px solid rgba(0,0,0,.12)',
+                      border: wk3020Color === c.key ? '3px solid var(--gold)' : '2px solid rgba(0,0,0,.12)',
                     }} />
                   );
                 })}
               </div>
-              <p style={{ fontSize: '.83rem', color: 'var(--muted)', marginBottom: '1.5rem' }}>
-                Geselecteerd: <strong style={{ color: 'var(--dark)' }}>{WK3020_COLORS.find(c => c.key === wk3020Color)?.label}</strong>
+              <p style={{ fontSize: '.83rem', color: 'var(--text-muted)', marginBottom: '1.5rem' }}>
+                Geselecteerd: <strong style={{ color: 'var(--text)' }}>{WK3020_COLORS.find(c => c.key === wk3020Color)?.label}</strong>
               </p>
               <OfferteBlok />
             </div>
@@ -264,12 +264,12 @@ export default function ClubsPage() {
       </section>
 
       {/* PA4050 */}
-      <section style={{ background: 'var(--bg2)', padding: '5rem 2rem' }}>
+      <section style={{ background: 'var(--bg-sand)', padding: '5rem 2rem' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
           <p className="section-label">Basketbalshirt · heren</p>
           <h2 className="section-title">PA4050</h2>
           <div className="divider" />
-          <p style={{ color: 'var(--muted)', marginTop: '1rem', marginBottom: '3rem', maxWidth: '580px', lineHeight: 1.75 }}>
+          <p style={{ color: 'var(--text-muted)', marginTop: '1rem', marginBottom: '3rem', maxWidth: '580px', lineHeight: 1.75 }}>
             Professioneel basketbalshirt in ademende birdseye-polyester met microventilatie. V-hals met contrasterende biezen, antistatische behandeling en BIONIC-FINISH moisture management voor optimaal comfort tijdens het spel.
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '3rem', alignItems: 'start' }}>
@@ -286,20 +286,20 @@ export default function ClubsPage() {
                 ['Wassen', 'Op 40°C'],
                 ['Certificaten', 'OEKO-TEX Standard 100'],
               ]} />
-              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--dark)', marginBottom: '.5rem' }}>Maten</h3>
+              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text)', marginBottom: '.5rem' }}>Maten</h3>
               <SizeChips sizes={['S','M','L','XL','XXL','3XL','4XL']} />
-              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--dark)', marginBottom: '.75rem' }}>Kleurcombo&apos;s</h3>
+              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text)', marginBottom: '.75rem' }}>Kleurcombo&apos;s</h3>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.5rem', marginBottom: '.75rem' }}>
                 {PA4050_COLORS.map(c => (
                   <button key={c.key} title={c.label} onClick={() => setPa4050Color(c.key)} style={{
                     width: '32px', height: '32px', borderRadius: '50%', cursor: 'pointer', padding: 0, outline: 'none',
                     background: `linear-gradient(135deg, ${c.c1} 50%, ${c.c2} 50%)`,
-                    border: pa4050Color === c.key ? '3px solid var(--accent)' : '2px solid rgba(0,0,0,.12)',
+                    border: pa4050Color === c.key ? '3px solid var(--gold)' : '2px solid rgba(0,0,0,.12)',
                   }} />
                 ))}
               </div>
-              <p style={{ fontSize: '.83rem', color: 'var(--muted)', marginBottom: '1.5rem' }}>
-                Geselecteerd: <strong style={{ color: 'var(--dark)' }}>{PA4050_COLORS.find(c => c.key === pa4050Color)?.label}</strong>
+              <p style={{ fontSize: '.83rem', color: 'var(--text-muted)', marginBottom: '1.5rem' }}>
+                Geselecteerd: <strong style={{ color: 'var(--text)' }}>{PA4050_COLORS.find(c => c.key === pa4050Color)?.label}</strong>
               </p>
               <OfferteBlok />
             </div>
@@ -313,7 +313,7 @@ export default function ClubsPage() {
           <p className="section-label">Basketshort · heren · matching set met PA4050</p>
           <h2 className="section-title">PA1050</h2>
           <div className="divider" />
-          <p style={{ color: 'var(--muted)', marginTop: '1rem', marginBottom: '3rem', maxWidth: '580px', lineHeight: 1.75 }}>
+          <p style={{ color: 'var(--text-muted)', marginTop: '1rem', marginBottom: '3rem', maxWidth: '580px', lineHeight: 1.75 }}>
             Professioneel basketshort in dezelfde ademende birdseye-polyester als de PA4050. Elastische tailleband met aanrijgkoordjes, zijsplitten voor extra bewegingsvrijheid en BIONIC-FINISH moisture management. Perfect als matchend tenue met het PA4050 shirt.
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '3rem', alignItems: 'start' }}>
@@ -329,7 +329,7 @@ export default function ClubsPage() {
                   </div>
                 ))}
               </div>
-              <p style={{ fontSize: '.75rem', color: 'var(--muted)', marginTop: '.4rem' }}>Shirt (PA4050) + short (PA1050) als matchend tenue</p>
+              <p style={{ fontSize: '.75rem', color: 'var(--text-muted)', marginTop: '.4rem' }}>Shirt (PA4050) + short (PA1050) als matchend tenue</p>
             </div>
             <div>
               <Specs rows={[
@@ -340,20 +340,20 @@ export default function ClubsPage() {
                 ['Wassen', 'Op 40°C'],
                 ['Certificaten', 'OEKO-TEX Standard 100'],
               ]} />
-              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--dark)', marginBottom: '.5rem' }}>Maten</h3>
+              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text)', marginBottom: '.5rem' }}>Maten</h3>
               <SizeChips sizes={['S','M','L','XL','XXL','3XL','4XL']} />
-              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--dark)', marginBottom: '.75rem' }}>Kleuren</h3>
+              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text)', marginBottom: '.75rem' }}>Kleuren</h3>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.5rem', marginBottom: '.75rem' }}>
                 {PA1050_COLORS.map(c => (
                   <button key={c.key} title={c.label} onClick={() => setPa1050Color(c.key)} style={{
                     width: '32px', height: '32px', borderRadius: '50%', cursor: 'pointer', padding: 0, outline: 'none',
                     background: c.hex,
-                    border: pa1050Color === c.key ? '3px solid var(--accent)' : '2px solid rgba(0,0,0,.18)',
+                    border: pa1050Color === c.key ? '3px solid var(--gold)' : '2px solid rgba(0,0,0,.18)',
                   }} />
                 ))}
               </div>
-              <p style={{ fontSize: '.83rem', color: 'var(--muted)', marginBottom: '1.5rem' }}>
-                Geselecteerd: <strong style={{ color: 'var(--dark)' }}>{PA1050_COLORS.find(c => c.key === pa1050Color)?.label}</strong>
+              <p style={{ fontSize: '.83rem', color: 'var(--text-muted)', marginBottom: '1.5rem' }}>
+                Geselecteerd: <strong style={{ color: 'var(--text)' }}>{PA1050_COLORS.find(c => c.key === pa1050Color)?.label}</strong>
               </p>
               <OfferteBlok />
             </div>
@@ -362,12 +362,12 @@ export default function ClubsPage() {
       </section>
 
       {/* IB402 */}
-      <section style={{ background: 'var(--bg2)', padding: '5rem 2rem' }}>
+      <section style={{ background: 'var(--bg-sand)', padding: '5rem 2rem' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
           <p className="section-label">Hoodie · uniseks</p>
           <h2 className="section-title">IB402</h2>
           <div className="divider" />
-          <p style={{ color: 'var(--muted)', marginTop: '1rem', marginBottom: '3rem', maxWidth: '580px', lineHeight: 1.75 }}>
+          <p style={{ color: 'var(--text-muted)', marginTop: '1rem', marginBottom: '3rem', maxWidth: '580px', lineHeight: 1.75 }}>
             Uniseks sweater met capuchon in geborsteld fleece-molton. Kangoeroezak, gevoerde capuchon in jersey met toon-op-toon aantrekkoorden. Strakke look dankzij ingezette mouwen en 1×1 ribboord.
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '3rem', alignItems: 'start' }}>
@@ -383,20 +383,20 @@ export default function ClubsPage() {
                 ['Details', 'Kangoeroezak, gevoerde capuchon, afneembaar merklabel'],
                 ['Certificaten', 'OEKO-TEX Standard 100'],
               ]} />
-              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--dark)', marginBottom: '.5rem' }}>Maten</h3>
+              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text)', marginBottom: '.5rem' }}>Maten</h3>
               <SizeChips sizes={['XS','S','M','L','XL','XXL','3XL','4XL']} />
-              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--dark)', marginBottom: '.75rem' }}>Kleuren</h3>
+              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text)', marginBottom: '.75rem' }}>Kleuren</h3>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.5rem', marginBottom: '.75rem' }}>
                 {IB402_COLORS.map(c => (
                   <button key={c.key} title={c.label} onClick={() => setIb402Color(c.key)} style={{
                     width: '32px', height: '32px', borderRadius: '50%', cursor: 'pointer', padding: 0, outline: 'none',
                     background: c.hex,
-                    border: ib402Color === c.key ? '3px solid var(--accent)' : '2px solid rgba(0,0,0,.18)',
+                    border: ib402Color === c.key ? '3px solid var(--gold)' : '2px solid rgba(0,0,0,.18)',
                   }} />
                 ))}
               </div>
-              <p style={{ fontSize: '.83rem', color: 'var(--muted)', marginBottom: '1.5rem' }}>
-                Geselecteerd: <strong style={{ color: 'var(--dark)' }}>{IB402_COLORS.find(c => c.key === ib402Color)?.label}</strong>
+              <p style={{ fontSize: '.83rem', color: 'var(--text-muted)', marginBottom: '1.5rem' }}>
+                Geselecteerd: <strong style={{ color: 'var(--text)' }}>{IB402_COLORS.find(c => c.key === ib402Color)?.label}</strong>
               </p>
               <OfferteBlok />
             </div>
@@ -405,16 +405,16 @@ export default function ClubsPage() {
       </section>
 
       {/* OTHER PRODUCTS */}
-      <section style={{ background: 'var(--bg2)', padding: '3rem 2rem' }}>
+      <section style={{ background: 'var(--bg-sand)', padding: '3rem 2rem' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-          <div style={{ padding: '2rem 2.5rem', background: 'var(--bg)', border: '1px solid rgba(0,0,0,.07)', borderLeft: '4px solid var(--accent)' }}>
-            <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--dark)', marginBottom: '.75rem' }}>Andere producten ook mogelijk</h3>
-            <p style={{ color: 'var(--muted)', lineHeight: 1.75, fontSize: '.9rem', marginBottom: '1rem' }}>
+          <div style={{ padding: '2rem 2.5rem', background: 'var(--bg)', border: '1px solid rgba(0,0,0,.07)', borderLeft: '4px solid var(--gold)' }}>
+            <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text)', marginBottom: '.75rem' }}>Andere producten ook mogelijk</h3>
+            <p style={{ color: 'var(--text-muted)', lineHeight: 1.75, fontSize: '.9rem', marginBottom: '1rem' }}>
               Naast T-shirts en hoodies kunnen we ook andere kledingstukken en accessoires bedrukken:
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.5rem' }}>
               {['Werkbroeken', 'Shorten', 'Poloshirts', 'Sweaters', 'Softshells', 'Fleeces', 'Vesten', 'Zakjes / tassen', 'Schorten', 'Caps', 'Mutsen', 'Sokken'].map(item => (
-                <span key={item} style={{ padding: '.35rem .85rem', border: '1px solid rgba(201,75,45,.25)', color: 'var(--accent)', borderRadius: '3px', fontSize: '.8rem', fontWeight: 500 }}>{item}</span>
+                <span key={item} style={{ padding: '.35rem .85rem', border: '1px solid rgba(201,75,45,.25)', color: 'var(--gold)', borderRadius: '3px', fontSize: '.8rem', fontWeight: 500 }}>{item}</span>
               ))}
             </div>
           </div>
@@ -434,10 +434,10 @@ export default function ClubsPage() {
               { n: '03', title: 'Goedkeuring',       text: 'Je krijgt een digitaal voorbeeld ter goedkeuring voor we in productie gaan.' },
               { n: '04', title: 'Levering',          text: 'Jouw kledij wordt afgeleverd of kan worden afgehaald. Levertijd: 7–14 werkdagen.' },
             ].map(step => (
-              <div key={step.n} style={{ padding: '1.75rem', background: 'var(--bg2)', border: '1px solid rgba(0,0,0,.07)' }}>
-                <div style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--accent)', opacity: .4, lineHeight: 1, marginBottom: '1rem' }}>{step.n}</div>
-                <h3 style={{ fontSize: '.95rem', fontWeight: 700, color: 'var(--dark)', marginBottom: '.5rem' }}>{step.title}</h3>
-                <p style={{ fontSize: '.85rem', color: 'var(--muted)', lineHeight: 1.7 }}>{step.text}</p>
+              <div key={step.n} style={{ padding: '1.75rem', background: 'var(--bg-sand)', border: '1px solid rgba(0,0,0,.07)' }}>
+                <div style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--gold)', opacity: .4, lineHeight: 1, marginBottom: '1rem' }}>{step.n}</div>
+                <h3 style={{ fontSize: '.95rem', fontWeight: 700, color: 'var(--text)', marginBottom: '.5rem' }}>{step.title}</h3>
+                <p style={{ fontSize: '.85rem', color: 'var(--text-muted)', lineHeight: 1.7 }}>{step.text}</p>
               </div>
             ))}
           </div>
@@ -445,13 +445,13 @@ export default function ClubsPage() {
       </section>
 
       {/* CTA */}
-      <section style={{ background: 'var(--accent)', padding: '4rem 2rem', textAlign: 'center' }}>
+      <section style={{ background: 'var(--gold)', padding: '4rem 2rem', textAlign: 'center' }}>
         <h2 style={{ fontSize: '1.6rem', fontWeight: 700, color: '#fff', marginBottom: '1rem' }}>Klaar om te starten?</h2>
         <p style={{ color: 'rgba(255,255,255,.8)', marginBottom: '2rem', fontSize: '1rem' }}>
           Stuur ons een berichtje of bel gerust — we helpen je graag verder.
         </p>
         <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-          <Link href="/contact" style={{ background: '#fff', color: 'var(--accent)', padding: '.85rem 2rem', fontWeight: 700, fontSize: '.9rem', textDecoration: 'none', letterSpacing: '.04em' }}>
+          <Link href="/contact" style={{ background: '#fff', color: 'var(--gold)', padding: '.85rem 2rem', fontWeight: 700, fontSize: '.9rem', textDecoration: 'none', letterSpacing: '.04em' }}>
             Stuur een bericht
           </Link>
           <a href="tel:+32468574374" style={{ background: 'transparent', color: '#fff', border: '2px solid rgba(255,255,255,.5)', padding: '.85rem 2rem', fontWeight: 600, fontSize: '.9rem', textDecoration: 'none', letterSpacing: '.04em' }}>

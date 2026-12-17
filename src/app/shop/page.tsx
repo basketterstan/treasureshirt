@@ -50,8 +50,9 @@ function ShopInner() {
   return (
     <>
       <div className="page-hero">
-        <h1 className="section-title">Collectie</h1>
-        <p style={{ color: 'var(--text-muted)', maxWidth: '480px', marginTop: '.75rem', fontSize: '.95rem' }}>
+        <span className="section-label">Collectie</span>
+        <h1 className="page-hero-title">Handgeperst in Landen.<br />Jouw stijl, onze zorg.</h1>
+        <p style={{ color: 'var(--text-muted)', maxWidth: '520px', marginTop: '.75rem', fontSize: '.95rem', lineHeight: '1.7' }}>
           T-shirts, hoodies en accessoires — met de hand geperst in Landen, België.
         </p>
       </div>

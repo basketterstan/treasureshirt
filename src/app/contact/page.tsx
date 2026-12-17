@@ -50,8 +50,12 @@ export default function ContactPage() {
               <a href="mailto:contact@treasureshirt.com">contact@treasureshirt.com</a>
             </div>
             <div className="contact-detail-item">
+              <span>📞</span>
+              <a href="tel:+32468574374">0468 57 43 74</a>
+            </div>
+            <div className="contact-detail-item">
               <span>📍</span>
-              <p>België</p>
+              <p>Landen, België</p>
             </div>
             <div className="contact-detail-item">
               <span>📸</span>

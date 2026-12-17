@@ -741,6 +741,14 @@ footer {
   max-width: var(--max);
   margin: 0 auto;
 }
+.page-hero-title {
+  font-weight: 800;
+  font-size: clamp(28px, 3.5vw, 48px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  margin: 0 0 .5rem;
+}
 
 /* ── CONTACT ── */
 .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
