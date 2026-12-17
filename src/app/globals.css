@@ -66,16 +66,11 @@ nav {
   gap: 24px;
 }
 .nav-logo {
-  font-weight: 900;
-  font-size: 20px;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-  line-height: 1;
   display: flex;
   align-items: center;
+  line-height: 1;
 }
-.nav-logo img { height: 40px; width: auto; }
-.nav-logo span { font-weight: 400; }
+.nav-logo img { height: 36px; width: auto; display: block; }
 .nav-links {
   display: flex;
   gap: 32px;

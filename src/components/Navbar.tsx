@@ -17,8 +17,14 @@ export default function Navbar() {
   return (
     <nav>
       <div className="nav-inner">
-        <Link href="/" className="nav-logo">
-          Treasure<span>shirt</span>
+        <Link href="/" className="nav-logo" aria-label="Treasureshirt">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/logo-treasureshirt.jpg"
+            alt="Treasureshirt"
+            height={36}
+            style={{ height: '36px', width: 'auto', display: 'block' }}
+          />
         </Link>
 
         <ul className={`nav-links${menuOpen ? ' open' : ''}`}>

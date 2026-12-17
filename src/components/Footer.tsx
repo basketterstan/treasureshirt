@@ -6,7 +6,13 @@ export default function Footer() {
       <div className="footer-inner">
         <div className="footer-grid">
           <div className="footer-brand">
-            <span className="footer-logo">Treasure<strong>shirt</strong></span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/logo-treasureshirt.jpg"
+              alt="Treasureshirt"
+              height={32}
+              style={{ height: '32px', width: 'auto', display: 'block', marginBottom: '1rem', filter: 'invert(1)' }}
+            />
             <p className="footer-tagline">Handgeperst in Landen, België.<br />Maandelijkse drops. Altijd eerlijk gemaakt.</p>
             <a
               href="https://www.instagram.com/treasure.shirt"
