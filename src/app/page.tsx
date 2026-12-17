@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { collection, query, where, limit, onSnapshot } from 'firebase/firestore';
+import { collection, query, onSnapshot } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import ProductModal, { Product } from '@/components/ProductModal';
 
@@ -35,28 +35,15 @@ export default function HomePage() {
   const countdown = useCountdown(DROP_END);
 
   useEffect(() => {
-    const qDrop = query(collection(db, 'products'), where('isDrop', '==', true), limit(4));
-    const unsubDrop = onSnapshot(qDrop, snap => {
-      const docs = snap.docs.map(d => ({ id: d.id, ...d.data() } as Product));
-      docs.sort((a, b) => (b.createdAt?.seconds ?? 0) - (a.createdAt?.seconds ?? 0));
-      setDropProducts(docs);
+    const q = query(collection(db, 'products'));
+    const unsub = onSnapshot(q, snap => {
+      const all = snap.docs.map(d => ({ id: d.id, ...d.data() } as Product));
+      const byDate = (a: Product, b: Product) => (b.createdAt?.seconds ?? 0) - (a.createdAt?.seconds ?? 0);
+      setDropProducts(all.filter(p => p.isDrop).sort(byDate).slice(0, 4));
+      setOriginalProducts(all.filter(p => p.isOriginal).sort((a, b) => (a.createdAt?.seconds ?? 0) - (b.createdAt?.seconds ?? 0)).slice(0, 4));
+      setArchiveProducts(all.filter(p => p.isArchive).sort(byDate).slice(0, 4));
     });
-
-    const qOriginal = query(collection(db, 'products'), where('isOriginal', '==', true), limit(4));
-    const unsubOriginal = onSnapshot(qOriginal, snap => {
-      const docs = snap.docs.map(d => ({ id: d.id, ...d.data() } as Product));
-      docs.sort((a, b) => (a.createdAt?.seconds ?? 0) - (b.createdAt?.seconds ?? 0));
-      setOriginalProducts(docs);
-    });
-
-    const qArchive = query(collection(db, 'products'), where('isArchive', '==', true), limit(4));
-    const unsubArchive = onSnapshot(qArchive, snap => {
-      const docs = snap.docs.map(d => ({ id: d.id, ...d.data() } as Product));
-      docs.sort((a, b) => (b.createdAt?.seconds ?? 0) - (a.createdAt?.seconds ?? 0));
-      setArchiveProducts(docs);
-    });
-
-    return () => { unsubDrop(); unsubOriginal(); unsubArchive(); };
+    return unsub;
   }, []);
 
   const pad = (n: number) => String(n).padStart(2, '0');

@@ -176,7 +176,7 @@ export default function AccountPage() {
   const linkStyle: React.CSSProperties = {
     display: 'flex', alignItems: 'center', justifyContent: 'space-between',
     padding: '1rem 1.25rem', border: '1px solid rgba(201,168,76,.15)',
-    color: 'var(--white)', textDecoration: 'none', fontSize: '.82rem', letterSpacing: '.08em',
+    color: '#F2F0EB', textDecoration: 'none', fontSize: '.82rem', letterSpacing: '.08em',
     transition: 'border-color .2s, background .2s',
   };
 
@@ -185,11 +185,11 @@ export default function AccountPage() {
       <div style={boxStyle}>
         <div style={{ ...innerStyle, maxWidth: isAdmin ? '480px' : '420px' }}>
           <p style={{ textAlign: 'center', fontSize: '1.1rem', letterSpacing: '.35em', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '.4rem' }}>Treasureshirt</p>
-          <p style={{ textAlign: 'center', fontSize: '.65rem', letterSpacing: '.25em', textTransform: 'uppercase', color: 'var(--gray)', marginBottom: '2rem' }}>Mijn Account</p>
+          <p style={{ textAlign: 'center', fontSize: '.65rem', letterSpacing: '.25em', textTransform: 'uppercase', color: '#8A8680', marginBottom: '2rem' }}>Mijn Account</p>
           <p style={{ fontSize: '1.1rem', letterSpacing: '.1em', marginBottom: '.3rem' }}>
             Welkom, {user.displayName || user.email?.split('@')[0]}
           </p>
-          <p style={{ fontSize: '.78rem', color: 'var(--gray)', fontStyle: 'italic', marginBottom: '2rem' }}>{user.email}</p>
+          <p style={{ fontSize: '.78rem', color: '#8A8680', fontStyle: 'italic', marginBottom: '2rem' }}>{user.email}</p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '.75rem', marginBottom: '2rem' }}>
             {isAdmin && ADMIN_LINKS.map(l => (
               <Link key={l.href} href={l.href} style={linkStyle}>
@@ -220,7 +220,7 @@ export default function AccountPage() {
             </Link>
           </div>
           <button
-            style={{ width: '100%', padding: '.7rem', background: 'transparent', border: '1px solid rgba(255,255,255,.12)', color: 'var(--gray)', fontFamily: 'inherit', fontSize: '.65rem', letterSpacing: '.25em', textTransform: 'uppercase', cursor: 'pointer' }}
+            style={{ width: '100%', padding: '.7rem', background: 'transparent', border: '1px solid rgba(255,255,255,.12)', color: '#8A8680', fontFamily: 'inherit', fontSize: '.65rem', letterSpacing: '.25em', textTransform: 'uppercase', cursor: 'pointer' }}
             onClick={() => signOut(auth)}
           >
             Uitloggen
@@ -234,7 +234,7 @@ export default function AccountPage() {
     <div style={boxStyle}>
       <div style={innerStyle}>
         <p style={{ textAlign: 'center', fontSize: '1.1rem', letterSpacing: '.35em', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '.4rem' }}>Treasureshirt</p>
-        <p style={{ textAlign: 'center', fontSize: '.65rem', letterSpacing: '.25em', textTransform: 'uppercase', color: 'var(--gray)', marginBottom: '2rem' }}>Mijn Account</p>
+        <p style={{ textAlign: 'center', fontSize: '.65rem', letterSpacing: '.25em', textTransform: 'uppercase', color: '#8A8680', marginBottom: '2rem' }}>Mijn Account</p>
 
         {/* Tabs */}
         <div style={{ display: 'flex', borderBottom: '1px solid rgba(201,168,76,.15)', marginBottom: '2rem' }}>
@@ -246,7 +246,7 @@ export default function AccountPage() {
                 fontSize: '.68rem', letterSpacing: '.25em', textTransform: 'uppercase',
                 padding: '.75rem', cursor: 'pointer', marginBottom: '-1px',
                 borderBottom: tab === t ? '2px solid var(--gold)' : '2px solid transparent',
-                color: tab === t ? 'var(--gold)' : 'var(--gray)',
+                color: tab === t ? 'var(--gold)' : '#8A8680',
               }}
               onClick={() => setTab(t)}
             >
@@ -268,7 +268,7 @@ export default function AccountPage() {
             <button className="btn btn-filled" style={{ width: '100%', marginTop: '.5rem', textAlign: 'center' }} onClick={handleLogin}>Inloggen</button>
             {loginError && <p style={{ color: '#e74c3c', fontSize: '.78rem', textAlign: 'center', marginTop: '.75rem', fontStyle: 'italic' }}>{loginError}</p>}
             <p style={{ textAlign: 'center', marginTop: '1rem' }}>
-              <button onClick={handleForgot} style={{ background: 'none', border: 'none', color: 'var(--gray)', fontSize: '.72rem', fontStyle: 'italic', cursor: 'pointer', fontFamily: 'inherit' }}>
+              <button onClick={handleForgot} style={{ background: 'none', border: 'none', color: '#8A8680', fontSize: '.72rem', fontStyle: 'italic', cursor: 'pointer', fontFamily: 'inherit' }}>
                 Wachtwoord vergeten?
               </button>
             </p>
