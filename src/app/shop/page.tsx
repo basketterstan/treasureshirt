@@ -49,14 +49,14 @@ function ShopInner() {
 
   return (
     <>
-      <div className="page-hero" style={{ textAlign: 'left', paddingLeft: '5%', paddingRight: '5%' }}>
+      <div className="page-hero">
         <h1 className="section-title">Collectie</h1>
-        <p style={{ color: 'var(--muted)', maxWidth: '480px', marginTop: '.75rem', fontSize: '.95rem' }}>
+        <p style={{ color: 'var(--text-muted)', maxWidth: '480px', marginTop: '.75rem', fontSize: '.95rem' }}>
           T-shirts, hoodies en accessoires — met de hand geperst in Landen, België.
         </p>
       </div>
 
-      <section>
+      <section style={{ maxWidth: 'var(--max)', margin: '0 auto', padding: '0 var(--pad) 96px' }}>
         <div className="filter-bar">
           {categories.map(cat => (
             <button

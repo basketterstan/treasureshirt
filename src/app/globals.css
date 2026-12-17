@@ -736,7 +736,7 @@ footer {
 /* ── PAGE HERO ── */
 .page-hero {
   padding: 8rem var(--pad) 4rem;
-  text-align: center;
+  text-align: left;
   background: var(--bg);
   max-width: var(--max);
   margin: 0 auto;
@@ -1092,6 +1092,50 @@ footer {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-muted);
+}
+
+/* ── ORIGINAL BANNER ── */
+.original-banner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 21/9;
+  overflow: hidden;
+  min-height: 300px;
+}
+.original-banner-img {
+  position: absolute; inset: 0;
+  background-size: cover;
+  background-position: center top;
+  transition: transform .6s ease;
+}
+.original-banner:hover .original-banner-img { transform: scale(1.02); }
+.original-banner-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to right, rgba(17,17,16,.82) 0%, rgba(17,17,16,.4) 60%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 56px var(--pad);
+  gap: 16px;
+}
+.original-banner-title {
+  font-weight: 900;
+  font-size: clamp(40px, 6vw, 88px);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  color: #F2F0EB;
+  margin: 0;
+}
+.original-banner-desc {
+  font-size: 17px;
+  color: rgba(242,240,235,.72);
+  max-width: 400px;
+  line-height: 1.55;
+}
+@media (max-width: 768px) {
+  .original-banner { aspect-ratio: 4/3; }
+  .original-banner-overlay { background: linear-gradient(to bottom, rgba(17,17,16,.7) 0%, rgba(17,17,16,.85) 100%); }
 }
 
 /* ── ARCHIVE SECTION ── */

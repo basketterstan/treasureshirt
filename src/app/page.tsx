@@ -182,17 +182,17 @@ export default function HomePage() {
 
       {/* ── THE ORIGINAL ── */}
       <section className="original-section">
-        <div className="original-header">
-          <div>
-            <span className="section-label">Altijd beschikbaar</span>
-            <h2 className="section-title">The Original</h2>
+        <div className="original-banner">
+          <div className="original-banner-img" style={{ backgroundImage: `url('/images/original-hero.jpg')` }} />
+          <div className="original-banner-overlay">
+            <span className="section-label" style={{ color: 'rgba(242,240,235,.55)' }}>Altijd beschikbaar</span>
+            <h2 className="original-banner-title">The Original</h2>
+            <p className="original-banner-desc">Tijdloze basics. Altijd op voorraad. Geen countdown nodig.</p>
+            <Link href="/shop?cat=The+Original" className="btn btn-gold">Bekijk collectie</Link>
           </div>
-          <p className="original-desc">
-            Tijdloze basics. Altijd op voorraad. Geen countdown nodig.
-          </p>
         </div>
 
-        <div className="products-grid">
+        <div className="products-grid" style={{ marginTop: '48px' }}>
           {originalProducts.length > 0
             ? originalProducts.map(p => (
                 <ProductCard key={p.id} product={p} onClick={() => setModalProduct(p)} />
@@ -201,7 +201,7 @@ export default function HomePage() {
           }
         </div>
         <div className="section-footer">
-          <Link href="/shop?cat=The+Original" className="btn btn-outline">Bekijk The Original</Link>
+          <Link href="/shop?cat=The+Original" className="btn btn-outline">Alle Original producten</Link>
         </div>
       </section>
 
