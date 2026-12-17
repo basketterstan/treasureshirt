@@ -1,0 +1,14 @@
+DirectoryIndex index.html
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Stuur .txt RSC payloads nooit als hoofdpagina
+  RewriteRule ^(.+)/index\.txt$ - [F,L]
+
+  # Verwijder trailing slash voor bestaande bestanden
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(.*)/$ /$1 [R=301,L]
+</IfModule>
