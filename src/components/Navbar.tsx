@@ -22,8 +22,8 @@ export default function Navbar() {
           <img
             src="/images/logo-treasureshirt.png"
             alt="Treasureshirt"
-            height={48}
-            style={{ height: '48px', width: 'auto', display: 'block' }}
+            height={64}
+            style={{ height: '64px', width: 'auto', display: 'block' }}
           />
         </Link>
 
