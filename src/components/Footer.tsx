@@ -8,7 +8,7 @@ export default function Footer() {
           <div className="footer-brand">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/logo-treasureshirt.jpg"
+              src="/images/logo-treasureshirt.png"
               alt="Treasureshirt"
               height={32}
               style={{ height: '32px', width: 'auto', display: 'block', marginBottom: '1rem', filter: 'invert(1)' }}

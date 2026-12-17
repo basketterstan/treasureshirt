@@ -20,10 +20,10 @@ export default function Navbar() {
         <Link href="/" className="nav-logo" aria-label="Treasureshirt">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/images/logo-treasureshirt.jpg"
+            src="/images/logo-treasureshirt.png"
             alt="Treasureshirt"
-            height={36}
-            style={{ height: '36px', width: 'auto', display: 'block' }}
+            height={48}
+            style={{ height: '48px', width: 'auto', display: 'block' }}
           />
         </Link>
 
