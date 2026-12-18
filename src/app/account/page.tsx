@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import {
   signInWithEmailAndPassword,
@@ -10,97 +9,12 @@ import {
   signOut,
   sendPasswordResetEmail,
 } from 'firebase/auth';
-import { db } from '@/lib/firebase';
 import { auth } from '@/lib/firebase';
 import { useAuth } from '@/contexts/AuthContext';
 
 type Tab = 'login' | 'register';
 
 const ADMIN_EMAILS = ['daenen.stan@gmail.com', 'contact@treasureshirt.com'];
-
-const ADMIN_LINKS = [
-  { href: '/kassa.html',              label: '🧾 Kassa' },
-  { href: '/kassa.html#klant',        label: '📱 Klantscherm (iPad)' },
-  { href: '/kassa.html#bestellingen', label: '✂️ Te maken bestellingen' },
-  { href: '/admin',                   label: '🛒 Webshopbestellingen (admin)' },
-  { href: '/admin#voorraad',          label: '📦 Voorraad (webshop + kassa)' },
-];
-
-type KassaDesign = { id: string; name: string; img: string };
-type KassaProduct = { id: string; name: string; kind: string; price: number; sizes?: string[]; colors?: string[]; designs?: KassaDesign[]; sizePrices?: Record<string, number>; stock?: Record<string, number> };
-
-function modelImg(img: string, kind: string): string {
-  const modelKinds = ['tee', 'hoodie', 'sweater', 'apron'];
-  if (img.includes('-model') || !modelKinds.includes(kind)) return `/${img}`;
-  return `/${img.replace('.jpg', '-model.jpg')}`;
-}
-
-async function importKassaProducts(db: import('firebase/firestore').Firestore) {
-  const { writeBatch, doc, getDocs, collection, Timestamp } = await import('firebase/firestore');
-  const resp = await fetch('/data/kassa-catalog.json');
-  const catalog = await resp.json();
-
-  const kindToCategory: Record<string, string> = { tee: 'T-Shirts', kidtee: 'T-Shirts', hoodie: 'Hoodies', sweater: 'Hoodies', apron: 'Accessoires', tote: 'Accessoires', bear: 'Accessoires' };
-  const kindToEmoji: Record<string, string> = { tee: '👕', kidtee: '👕', hoodie: '🧥', sweater: '🧶', apron: '🧑‍🍳', tote: '🛍️', bear: '🐻' };
-
-  // Delete all existing products first
-  const existing = await getDocs(collection(db, 'products'));
-  if (existing.docs.length > 0) {
-    const delBatch = writeBatch(db);
-    existing.docs.forEach(d => delBatch.delete(d.ref));
-    await delBatch.commit();
-  }
-
-  const batch = writeBatch(db);
-  const now = Date.now();
-  let idx = 0;
-
-  for (const p of catalog.products as KassaProduct[]) {
-    const designs = p.designs || [];
-    const colors = p.colors || [];
-    const sizes = p.sizes || [];
-    const price = p.sizePrices ? Math.min(...Object.values(p.sizePrices)) : p.price;
-    const emoji = kindToEmoji[p.kind] || '👕';
-    const category = kindToCategory[p.kind] || 'Accessoires';
-
-    if (designs.length > 0) {
-      for (const design of designs) {
-        const docId = `${p.id}-${design.id}`;
-        const description = `${p.name} · Kleuren: ${colors.join(', ')}`;
-        const imageUrl = modelImg(design.img, p.kind);
-        batch.set(doc(db, 'products', docId), {
-          name: design.name,
-          description,
-          price,
-          badge: '',
-          emoji,
-          category,
-          sizes,
-          stock: 0,
-          imageUrl,
-          createdAt: Timestamp.fromDate(new Date(now + idx * 300)),
-        });
-        idx++;
-      }
-    } else {
-      const description = colors.length > 0 ? `Kleuren: ${colors.join(', ')}` : p.name;
-      batch.set(doc(db, 'products', p.id), {
-        name: p.name,
-        description,
-        price,
-        badge: '',
-        emoji,
-        category,
-        sizes,
-        stock: 0,
-        createdAt: Timestamp.fromDate(new Date(now + idx * 300)),
-      });
-      idx++;
-    }
-  }
-
-  await batch.commit();
-}
 
 function translateError(code: string): string {
   const map: Record<string, string> = {
@@ -117,7 +31,6 @@ function translateError(code: string): string {
 
 export default function AccountPage() {
   const { user, loading } = useAuth();
-  const router = useRouter();
   const [tab, setTab] = useState<Tab>('login');
   const [loginEmail, setLoginEmail] = useState('');
   const [loginPass, setLoginPass] = useState('');
@@ -191,26 +104,11 @@ export default function AccountPage() {
           </p>
           <p style={{ fontSize: '.78rem', color: '#8A8680', fontStyle: 'italic', marginBottom: '2rem' }}>{user.email}</p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '.75rem', marginBottom: '2rem' }}>
-            {isAdmin && ADMIN_LINKS.map(l => (
-              <Link key={l.href} href={l.href} style={linkStyle}>
-                {l.label} <span style={{ color: 'var(--gold)' }}>→</span>
-              </Link>
-            ))}
             {isAdmin && (
-              <button
-                style={{ ...linkStyle, background: 'transparent', border: '1px solid rgba(201,168,76,.3)', cursor: 'pointer', fontFamily: 'inherit', textAlign: 'left' }}
-                onClick={async () => {
-                  if (!confirm('Importeer alle kassa-producten naar de webshop? Bestaande producten worden overschreven.')) return;
-                  try {
-                    await importKassaProducts(db);
-                    alert('Klaar! Alle producten zijn bijgewerkt met afbeeldingen en voorraad.');
-                  } catch (e) {
-                    alert('Fout: ' + (e instanceof Error ? e.message : String(e)));
-                  }
-                }}
-              >
-                🔄 Importeer kassa-producten <span style={{ color: 'var(--gold)' }}>→</span>
-              </button>
+              <Link href="/admin" style={{ ...linkStyle, border: '1px solid rgba(201,168,76,.4)', background: 'rgba(201,168,76,.06)' }}>
+                <span>Admin Dashboard</span>
+                <span style={{ color: 'var(--gold)' }}>→</span>
+              </Link>
             )}
             <Link href="/mijn-bestellingen" style={linkStyle}>
               Mijn bestellingen <span style={{ color: 'var(--gold)' }}>→</span>

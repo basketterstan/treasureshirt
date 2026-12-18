@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import {
-  collection, query, orderBy, onSnapshot, doc, updateDoc,
+  collection, query, onSnapshot, doc, updateDoc,
   deleteDoc, addDoc, serverTimestamp, getDoc,
 } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
@@ -72,14 +72,24 @@ export default function AdminPage() {
 
   useEffect(() => {
     if (!loggedIn) return;
-    const q = query(collection(db, 'products'), orderBy('createdAt', 'desc'));
-    return onSnapshot(q, snap => setProducts(snap.docs.map(d => ({ id: d.id, ...d.data() } as Product))));
+    const q = query(collection(db, 'products'));
+    return onSnapshot(q, snap => {
+      const all = snap.docs.map(d => ({ id: d.id, ...d.data() } as Product));
+      setProducts(all.sort((a, b) => (b.createdAt?.seconds ?? 0) - (a.createdAt?.seconds ?? 0)));
+    });
   }, [loggedIn]);
 
   useEffect(() => {
     if (!loggedIn) return;
-    const q = query(collection(db, 'orders'), orderBy('createdAt', 'desc'));
-    return onSnapshot(q, snap => setOrders(snap.docs.map(d => ({ id: d.id, ...d.data() } as Order))));
+    const q = query(collection(db, 'orders'));
+    return onSnapshot(q, snap => {
+      const all = snap.docs.map(d => ({ id: d.id, ...d.data() } as Order));
+      setOrders(all.sort((a, b) => {
+        const ta = a.createdAt?.toDate?.().getTime() ?? 0;
+        const tb = b.createdAt?.toDate?.().getTime() ?? 0;
+        return tb - ta;
+      }));
+    });
   }, [loggedIn]);
 
   const handleLogin = async () => {
